@@ -63,6 +63,10 @@ main{position:relative;overflow:hidden}
 #map .gd circle{transition:stroke .2s,stroke-width .2s}
 #map .gd.sel circle{stroke:var(--gold);stroke-width:4}
 #map .gd text{fill:#fff;font-weight:700}
+#map.hist .gd,#map.hist .og,#map.hist #route{opacity:.2}
+.tline{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.tline::-webkit-scrollbar{display:none}
+.tline button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;height:36px;padding:0 12px;font-size:13px;font-weight:700}
+.tline button[aria-pressed=true]{background:#a8801a;border-color:#a8801a;color:#fff}
 #map .og{cursor:pointer;outline:none}#map .og text{fill:#fff;font-weight:700}#map .og:focus-visible rect{stroke:var(--gold);stroke-width:3}
 #map .gd:focus-visible circle,#map .lm:focus-visible>*:first-child{stroke:var(--gold);stroke-width:4}
 #pulse,#cpulse{fill:none;stroke:var(--gold);stroke-width:3;transform-box:fill-box;transform-origin:center;opacity:0}
@@ -151,6 +155,7 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
    <button class="press" data-f="m" aria-pressed="false">Men</button>
    <button class="press" data-f="w" aria-pressed="false">Women</button>
    <button class="press" data-r="1" aria-pressed="false">Salam route</button>
+   <button class="press" data-h="1">History</button>
   </div>
  </div>
  <div class="zoom" id="zoom"><button class="press" id="zin" aria-label="Zoom in">+</button><button class="press" id="zout" aria-label="Zoom out">−</button><button class="press" id="zfit" aria-label="Fit to screen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V3h4M17 7V3h-4M3 13v4h4M17 13v4h-4"/></svg></button><button class="press" id="zhot" aria-label="Show my hotel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V8l9-5 9 5v12M9 20v-6h6v6"/></svg></button></div>
@@ -387,6 +392,7 @@ const lms={
  prophet:{name:'The Prophet’s ﷺ mosque',x:396,y:425,txt:'The first mosque, built in 1 AH from palm trunks and mud brick, was about 30 × 35 m, enlarged to about 50 × 50 m after Khaybar. The Rawdah lies inside it and the blessed chamber, once Aishah’s house, adjoins it on the east. The dashed outline is only approximate.'},
  abubakrm:{name:'Masjid Abu Bakr',x:-112,y:600,txt:'A small Ottoman-era mosque beside al-Ghamamah, where Abu Bakr is said to have led the Eid prayer.'},
  alim:{name:'Masjid Ali ibn Abi Talib',x:-144,y:505,txt:'A small historic mosque west of the courtyards, near al-Ghamamah, linked by tradition to an Eid prayer site.'},
+ sahn:{name:'Inner courtyards',x:388,y:350,txt:'Two open-air courtyards inside the mosque: the southern one belongs to the Ottoman building, the northern one to the First Saudi expansion. Large umbrellas fold out over them for shade during the day. The official map draws them as these two squares.'},
  dome:{name:'Green Dome',x:428,y:440,txt:'Above the blessed chamber where the Prophet ﷺ is buried, with Abu Bakr and Umar beside him, in the south-east of the old mosque. Men give salam at the brass grille on the qibla-wall side.'},
  rawdah:{name:'The Rawdah',x:399,y:440,txt:'Between the Prophet’s ﷺ house and his minbar, just west of the chamber. Permit only, via Nusuk. Look for the green-and-white carpet.',tab:'rawdah'},
  rentry:{name:'Rawdah entrance',x:488,y:440,txt:'The official map marks the Rawdah entrance for men and women here, in the courtyard just east of the old mosque, by Gates 39–41 (Bab al-Nisa, Bab Jibril, Bab al-Baqi). Arrive at your slot with the live Nusuk QR code open, and follow the entrance on your permit.',tab:'rawdah'},
@@ -412,11 +418,11 @@ ${umb()}
 <path d="${BLD}" fill="#0f4d3a" fill-opacity=".12" stroke="#0f4d3a" stroke-opacity=".6" stroke-width="1.5"/>
 <g fill="#b03a74" fill-opacity=".13"><rect x="450" y="155" width="172" height="121"/><rect x="162.5" y="155" width="104" height="125"/></g>
 <g font-size="9" font-weight="600" text-anchor="middle" style="fill:#b03a74"><text x="536" y="182">Women’s</text><text x="536" y="193">eastern section</text><text x="214" y="182">Women’s</text><text x="214" y="193">western section</text></g>
-<g fill="none" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 3"><rect x="353.6" y="295.5" width="68.7" height="42.5"/><rect x="353.6" y="361" width="68.7" height="42.5"/></g>
+<g class="lm" data-l="sahn" tabindex="0" role="button" aria-label="Inner courtyards"><g fill="#fff" fill-opacity=".25" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"><rect x="353.6" y="295.5" width="68.7" height="42.5"/><rect x="353.6" y="361" width="68.7" height="42.5"/></g><g text-anchor="middle" font-size="6.5" opacity=".7"><text x="388" y="315">Open courtyard</text><text x="388" y="324">(umbrellas)</text><text x="388" y="380">Open courtyard</text><text x="388" y="389">(umbrellas)</text></g></g>
 <g class="lm" data-l="saudi1" tabindex="0" role="button" aria-label="First Saudi expansion"><rect x="339.2" y="256" width="104.7" height="92" fill="#2f6fb0" fill-opacity=".10" stroke="#2f6fb0" stroke-opacity=".35" stroke-dasharray="4 3"/></g>
 <g class="lm" data-l="ottoman" tabindex="0" role="button" aria-label="Ottoman mosque"><path d="M339.2 348H443.9V464.4H339.2Z" fill="#a8801a" fill-opacity=".16" stroke="#a8801a" stroke-opacity=".5" stroke-dasharray="4 3"/></g>
 <g class="lm" data-l="prophet" tabindex="0" role="button" aria-label="The Prophet's mosque, approximate outline"><rect x="370" y="398" width="51" height="54" fill="#fff" fill-opacity=".01" stroke="#0f4d3a" stroke-width="1.2" stroke-dasharray="2 2"/><text x="395.5" y="406" text-anchor="middle" font-size="6.5" font-weight="700">Prophet’s ﷺ mosque</text></g>
-<g text-anchor="middle" opacity=".7" style="pointer-events:none"><text x="391" y="358" font-size="8" font-weight="700">Ottoman mosque</text><text x="391" y="367" font-size="6.5">1849–1861</text><text x="391" y="268" font-size="8" font-weight="700">First Saudi expansion</text><text x="391" y="277" font-size="6.5">1951–1955</text></g><g class="lm" data-l="fahd" tabindex="0" role="button" aria-label="King Fahd expansion" text-anchor="middle" opacity=".7"><text x="240" y="340" font-size="11">Western expansion</text><text x="540" y="340" font-size="11">Eastern expansion</text><text x="392" y="215" font-size="11">Northern expansion</text><text x="240" y="352" font-size="7.5">King Fahd, 1985–1994</text><text x="540" y="352" font-size="7.5">King Fahd, 1985–1994</text><text x="392" y="227" font-size="7.5">King Fahd, 1985–1994</text></g>
+<g text-anchor="middle" opacity=".75" style="pointer-events:none"><text x="391" y="357" font-size="7.5" font-weight="700">Ottoman mosque</text><text x="391" y="268" font-size="8" font-weight="700">First Saudi expansion</text><text x="391" y="277" font-size="6.5">1951–1955</text></g><g class="lm" data-l="fahd" tabindex="0" role="button" aria-label="King Fahd expansion" text-anchor="middle"><text x="392" y="232" font-size="13" opacity=".8">King Fahd expansion</text><text x="392" y="245" font-size="8" opacity=".7">1985–1994 · tap for the mosque’s history</text></g>
 <g class="lm" data-l="rawdah" tabindex="0" role="button" aria-label="The Rawdah"><rect x="383" y="433" width="32" height="14" rx="2" fill="#c9a227" fill-opacity=".9"/><text x="399" y="443" text-anchor="middle" font-size="7.5" font-weight="700" style="fill:#2b2205">Rawdah</text></g>
 <g class="lm" data-l="dome" tabindex="0" role="button" aria-label="Green Dome"><circle cx="428" cy="440" r="7" fill="#3aa36f"/><path d="M424 442q4-9 8 0z" fill="#8fe0b4"/></g>
 <g class="lm" data-l="rentry" tabindex="0" role="button" aria-label="Rawdah entrance for men and women"><circle cx="488" cy="440" r="7" fill="#c9a227" stroke="var(--bg)" stroke-width="1.5"/><path d="M485 440h6m-3-3 3 3-3 3" stroke="#2b2205" stroke-width="1.4" fill="none"/><text x="498" y="443" font-size="8" font-weight="700">Rawdah entrance</text></g>
@@ -425,6 +431,7 @@ ${umb()}
 <g class="lm" data-l="seerah" tabindex="0" role="button" aria-label="Seerah museum"><rect x="160" y="676" width="12" height="12" rx="2" fill="#7d6a3a"/><text x="177" y="686" font-size="10" font-weight="600">Seerah museum</text></g>
 <path d="M596 -109L606 -20L612 8L470 128L424 150" fill="none" stroke="#b23a3a" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round" opacity=".8"/><text x="630" y="-62" font-size="9" font-weight="700" style="fill:#b23a3a">~7 min walk</text><g class="lm" data-l="hotel" tabindex="0" role="button" aria-label="Your hotel"><circle cx="596" cy="-109" r="10" fill="#b23a3a"/><path d="M591 -105v-6l5-3 5 3v6" fill="none" stroke="#fff" stroke-width="1.6"/><text x="610" y="-105" font-size="10" font-weight="700">Your hotel</text></g>
 ${Object.entries(OP).map(([n,[x,y]])=>`<g class="og" data-o="${n}" tabindex="0" role="button" aria-label="Outer gate ${n}"><rect x="${x-10}" y="${y-6}" width="20" height="12" rx="3" fill="${ocol[oside(+n)]}"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="7.5">${n}</text></g>`).join('')}
+<g id="eras" style="pointer-events:none"></g>
 <path id="route" class="ants" d="M398 539L336 500L333 470L345 455L436 455L444 456" fill="none" stroke="#c9a227" stroke-width="3.5" stroke-dasharray="8 6" marker-mid="url(#ar)" marker-end="url(#ar)" opacity="0"/>
 <g font-size="11" font-weight="700"><text x="-140" y="-100" text-anchor="middle">N</text><path d="M-140 -94 -146 -80 -140 -84 -134 -80z" fill="currentColor"/></g>
 <text x="392" y="750" text-anchor="middle" font-size="10" opacity=".7">▼ Qibla (south) · simplified from the official courtyard map</text>`;
@@ -651,13 +658,13 @@ function tagOf(w){return `<span class="tag ${w==='m'?'tm':w==='w'?'tw':'ti'}">${
 const ico={dir:'<svg viewBox="0 0 24 24"><path d="M12 2 2 12l10 10 10-10z"/><path d="M8 13v-2h6l-2-2m2 2-2 2"/></svg>',ext:'<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>'};
 function gListHTML(){return `<div class="glist">${gates.filter(shownG).map(g=>{const i=gates.indexOf(g);return `<button class="gi press" data-i="${i}"><span class="dot" style="background:${col[g.who]}">${g.n}</span><span><strong>${g.name}</strong><br><span class="small muted">${g.side} · ${lab[g.who]}</span></span><span class="chev">›</span></button>`}).join('')}</div>`}
 function pListHTML(list){return `<div class="glist">${list.map(p=>{const i=places.indexOf(p);return `<button class="gi press" data-pi="${i}"><span class="dot" style="background:${p.big?'#0f4d3a':pinCol[p.t]}">${p.t==='hotel'?'H':p.t==='museum'?'M':'•'}</span><span><strong>${p.name}</strong><br><span class="small muted">${travel(p)}</span></span><span class="chev">›</span></button>`}).join('')}</div>`}
-function renderHome(withList,anim=true){mode='home';let html;
+function renderHome(withList,anim=true){mode='home';histOff();let html;
  if(mview==='city'){const vis=places.filter(shownP).sort((a,b)=>dist(a)-dist(b));const n=places.find(p=>p.id==='nabawi');
   html=`<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">Madinah al-Munawwarah</h3><div class="small muted">${withList?`${vis.length} places · nearest first from your hotel`:`Hotel → Haram ${travel(n)}`}</div></div></div>
   ${withList?'':`<div class="row2"><button class="btn pri press" data-plist>List ${vis.length} places</button><button class="btn press" data-pi="${places.indexOf(places.find(p=>p.id==='hotel'))}">My hotel</button><button class="btn press" data-mv="masjid">Gate map</button></div>`}</div>${withList?pListHTML(vis):''}`}
  else{const n=gates.filter(shownG).length;
   html=`<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">Masjid an-Nabawi</h3><div class="small muted">${withList?`${n} gates · tap one to see it`:'Tap a gate or landmark · pinch to zoom'}</div></div></div>
-  ${withList?'':`<div class="legend"><span><i style="background:var(--men)"></i>Men</span><span><i style="background:var(--wom)"></i>Women</span><span><i style="background:#3aa36f"></i>Green Dome</span><span><i style="background:#c9a227"></i>Rawdah</span><span><i style="background:#c0284f;border-radius:3px"></i>Outer gates 3xx</span></div><div class="row2"><button class="btn pri press" data-list>List ${n} gates</button><button class="btn press" data-route>Salam route</button><button class="btn press" data-mv="city">City map</button></div>`}</div>${withList?gListHTML():''}`}
+  ${withList?'':`<div class="legend"><span><i style="background:var(--men)"></i>Men</span><span><i style="background:var(--wom)"></i>Women</span><span><i style="background:#3aa36f"></i>Green Dome</span><span><i style="background:#c9a227"></i>Rawdah</span><span><i style="background:#c0284f;border-radius:3px"></i>Outer gates 3xx</span></div><div class="row2"><button class="btn pri press" data-list>List ${n} gates</button><button class="btn press" data-route>Salam route</button><button class="btn press" data-hist>Mosque history</button><button class="btn press" data-mv="city">City map</button></div>`}</div>${withList?gListHTML():''}`}
  anim?swapIn(html):(sh.innerHTML=`<div class="cnt">${html}</div>`)}
 function placeHTML(i){const p=places[i];const vis=places.filter(shownP),k=vis.indexOf(p);const walkable=dist(p)<2.2;
  return `${artFor(p,i)}<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">${p.name}</h3><div class="facts"><span>${p.t==='hotel'?'Your hotel':p.t==='museum'?'Museum':p.t==='haram'?'Haram area':'Ziyarat'}</span><span>${travel(p)}</span></div></div><button class="x press" data-close aria-label="Close">×</button></div></div>
@@ -673,7 +680,7 @@ function lmHTML(k){const l=lms[k];const c=k==='dome'?'#3aa36f':k==='ottoman'?'#a
  const pa={dome:'nabawi',baqi:'baqi',ghamamah:'ghamamah',hotel:'hotel',fahd:'nabawi'}[k];
  return `${pa?artFor({art:pa},'l'+k):''}<div class="peek"><div class="sh-head">${pa?'':`<span class="badge" style="background:${c}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>`}<div style="flex:1"><h3 style="margin:0">${l.name}</h3><span class="tag tl">Landmark</span></div><button class="x press" data-close aria-label="Close">×</button></div></div>
  <p class="small" style="margin:12px 0 0">${l.txt}</p><div class="row2">${k==='dome'||k==='salam'?`<button class="btn pri press" data-route>Show salam route</button>`:''}${l.tab?`<button class="btn pri press" data-tab="${l.tab}">Rawdah info</button>`:''}${k==='dome'||k==='baqi'?`<button class="btn press" data-tab="rituals">Duas</button>`:''}</div>`}
-function paint(){map.querySelectorAll('.gd').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('dim',!shownG(gates[i]));e.classList.toggle('sel',sel===i)});
+function paint(){if(mode!=='hist')histOff();map.querySelectorAll('.gd').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('dim',!shownG(gates[i]));e.classList.toggle('sel',sel===i)});
  $('#route').setAttribute('opacity',route?1:0);document.querySelector('[data-r]').setAttribute('aria-pressed',route);
  const p=$('#pulse');if(sel!==null){p.setAttribute('cx',gates[sel].x);p.setAttribute('cy',gates[sel].y);p.classList.add('on')}else p.classList.remove('on');
  pinEls.forEach(el=>{const i=+el.dataset.p;el.classList.toggle('dim',!shownP(places[i]));el.classList.toggle('sel',psel===i)});
@@ -682,7 +689,7 @@ function pickGate(i,dir=0){if(mview!=='masjid')switchView('masjid',true);const p
  requestAnimationFrame(()=>{snap('open');ME.fly(ME.focus(g.x,g.y,300,'open'))})}
 function pickPlace(i,dir=0){if(mview!=='city')switchView('city',true);const prev=psel;psel=i;mode='place';const p=places[i];if(!shownP(p))setCF('all',false);paint();swapIn(placeHTML(i),prev!==null&&dir?dir:0);buzz();
  requestAnimationFrame(()=>{snap('open');const[x,y]=P(...p.ll);const span=p.t==='hotel'?95:p.t==='haram'?130:Math.max(220,Math.min(600,CE.vb.w));CE.fly(CE.focus(x,y-4,span,'open'))})}
-function showLM(k){sel=null;mode='lm';paint();swapIn(lmHTML(k));buzz();requestAnimationFrame(()=>{snap('open');const l=lms[k];if(l.x)ME.fly(ME.focus(l.x,l.y,320,'open'))})}
+function showLM(k){const ei={prophet:1,ottoman:7,saudi1:8,fahd:9}[k];if(ei!==undefined)return showEra(ei);sel=null;mode='lm';paint();swapIn(lmHTML(k));buzz();requestAnimationFrame(()=>{snap('open');const l=lms[k];if(l.x)ME.fly(ME.focus(l.x,l.y,320,'open'))})}
 function closeDetail(){sel=null;psel=null;paint();renderHome(false);requestAnimationFrame(()=>snap('peek'))}
 function setF(f,re=true){filt=f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));paint();if(re&&mode==='home')renderHome(state==='full');requestAnimationFrame(()=>snap(state))}
 function setCF(f,re=true){cf=f;document.querySelectorAll('[data-cf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cf===f));paint();if(re&&mode==='home')renderHome(state==='full');requestAnimationFrame(()=>snap(state));
@@ -694,6 +701,34 @@ const masjidFit=st=>ME.target(150,140,640,475,st);
 function showOut(n){if(mview!=='masjid')switchView('masjid',true);sel=null;mode='lm';paint();const[x,y]=OP[n],sd=oside(n);const p=$('#pulse');p.setAttribute('cx',x);p.setAttribute('cy',y);p.classList.add('on');buzz();
  swapIn(`<div class="peek"><div class="sh-head"><span class="badge" style="background:${ocol[sd]}">${n}</span><div style="flex:1"><h3 style="margin:0">Gate ${n}</h3><span class="small muted">Outer gate \u00B7 ${sd} courtyard edge</span></div><button class="x press" data-close aria-label="Close">\u00D7</button></div></div><p class="small" style="margin:12px 0 0">A three-digit gate into the outer courtyards. Cross the courtyard to the nearest numbered building gate (1\u201342).${n===338||n===339?' Guests at your hotel say this is the closest way in; head south to the King Fahd gate (20\u201322).':''}</p>`);
  requestAnimationFrame(()=>{snap('open');ME.fly(ME.focus(x,y,320,'open'))})}
+
+/* ---------- mosque history: eras, highlighted on the gate map ---------- */
+const OLDR=[339.2,348,443.9,464.4];
+const ERAS=[
+ {y:'622',t:'The Prophet’s ﷺ mosque',d:'1 AH · 622 CE',sz:'About 30 × 35 m',r:[388,414,421,452],txt:'Built by the Prophet ﷺ and his Companions on arriving in Madinah: mud-brick walls on stone footings, palm-trunk pillars and a roof of palm fronds. It first faced Jerusalem; the qibla turned to the Ka’bah in 2 AH. His wives’ rooms stood along the east wall.'},
+ {y:'629',t:'Enlarged by the Prophet ﷺ',d:'7 AH · 629 CE, after Khaybar',sz:'About 50 × 50 m',r:[370,398,421,452],txt:'As the community grew, the Prophet ﷺ roughly doubled the mosque, still in mud brick and palm. The Rawdah, between his house and his minbar, lies inside this mosque.'},
+ {y:'638',t:'Umar ibn al-Khattab',d:'17 AH · 638 CE',sz:'About 70 × 60 m',r:[358,384,436,458],txt:'The first expansion after the Prophet ﷺ, on the north, west and south, in the same simple materials. New doors were opened, among them Bab al-Nisa for women.'},
+ {y:'649',t:'Uthman ibn Affan',d:'29–30 AH · 649–650 CE',sz:'About 80 × 75 m',r:[352,376,437,461],txt:'Rebuilt in carved stone and lime plaster, with stone columns and a roof of teak, and extended again to the north, west and south.'},
+ {y:'707',t:'Umayyad: al-Walid I',d:'88–91 AH · 707–710 CE',sz:'About 100 × 85 m',r:[344,364,444,463],txt:'Rebuilt under the governor Umar ibn Abd al-Aziz. The wives’ rooms were taken into the mosque, enclosing the blessed chamber. The first four minarets and the concave mihrab were added, with marble and mosaic decoration.'},
+ {y:'778',t:'Abbasid: al-Mahdi',d:'161–165 AH · 778–781 CE',sz:'Extended about 50 m north',r:OLDR,txt:'The caliph al-Mahdi pushed the mosque north. Its outline then stayed much the same for over a thousand years.'},
+ {y:'1481',t:'Mamluk: Qalawun to Qaitbay',d:'678–888 AH · 1279–1483 CE',sz:'Same footprint',r:OLDR,txt:'Sultan Qalawun raised the first, wooden dome over the blessed chamber in 678 AH (1279). After fires in 654 AH (1256) and 886 AH (1481), Sultan Qaitbay rebuilt the mosque and the dome in brick.'},
+ {y:'1849',t:'Ottoman: Sultan Abdulmejid I',d:'1265–1277 AH · 1849–1861 CE',sz:'About 10,300 m²',r:OLDR,txt:'Rebuilt almost entirely, with rows of small domes over the prayer hall, red-stone columns, calligraphy and an inner courtyard. This is the Old Mosque you pray in today. The dome over the chamber had been painted green in 1253 AH (1837) under Sultan Mahmud II.'},
+ {y:'1951',t:'First Saudi expansion',d:'1370–1375 AH · 1951–1955 CE',sz:'About 6,000 m² added',r:[339.2,256,443.9,348],txt:'Begun by King Abdulaziz and finished under King Saud: concrete prayer halls north of the Ottoman building around a second open courtyard, with two new minarets. In the 1970s King Faisal added shaded prayer areas to the west.'},
+ {y:'1985',t:'King Fahd expansion',d:'1405–1414 AH · 1985–1994 CE',sz:'About 82,000 m² of halls',bld:1,txt:'Wrapped the older mosque on the west, north and east in one great building: 27 sliding roof domes, a prayer roof reached by escalators, six new minarets (ten in all), underground parking, and the marble courtyards around it.'},
+ {y:'2010',t:'King Abdullah: courtyard umbrellas',d:'1431–1432 AH · 2010–2011 CE',sz:'250 umbrellas',plaza:1,txt:'250 giant umbrellas were raised over the courtyards; they open in the heat of the day and fold away at night. The courtyards hold tens of thousands of worshippers at busy prayers.'}
+];
+let era=0;
+function eraShape(e,a){return e.bld?`<path d="${BLD}" ${a}/>`:e.plaza?`<path d="M633.7 655.5L21.8 655.5L21.8 10.8L761.3 10.8L761.3 370.8L653.3 397L633.7 416.6Z" ${a}/>`:`<rect x="${e.r[0]}" y="${e.r[1]}" width="${e.r[2]-e.r[0]}" height="${e.r[3]-e.r[1]}" ${a}/>`}
+function drawEra(i){$('#eras').innerHTML=ERAS.slice(0,i).filter(e=>!e.plaza).map(e=>eraShape(e,'fill="none" stroke="#7d5a2e" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 2"')).join('')+eraShape(ERAS[i],'fill="#c9a227" fill-opacity=".35" stroke="#c9a227" stroke-width="2.5"')}
+function eraHTML(i){const e=ERAS[i];return `<div class="peek"><div class="sh-head"><span class="badge" style="background:#a8801a">${e.y}</span><div style="flex:1"><h3 style="margin:0">${e.t}</h3><div class="small muted">${e.d}</div></div><button class="x press" data-close aria-label="Close">×</button></div></div>
+ <div class="tline" role="group" aria-label="Eras">${ERAS.map((x,k)=>`<button class="press" data-era="${k}" aria-pressed="${k===i}">${x.y}</button>`).join('')}</div>
+ <div class="facts"><span>${e.sz}</span><span>Gold: this era · dashed: earlier</span></div>
+ <p class="small" style="margin:10px 0 0">${e.txt}</p>
+ <div class="nav2"><button class="btn press" data-era="${i-1}" ${i<=0?'disabled style="opacity:.4"':''}>‹ Earlier</button><button class="btn press" data-era="${i+1}" ${i>=ERAS.length-1?'disabled style="opacity:.4"':''}>Later ›</button></div>
+ <p class="ref" style="margin-top:10px">Sizes and outlines before 1849 are approximate, from the historians of Madinah (as-Samhudi, Wafa’ al-Wafa) and published histories of the mosque.</p>`}
+function showEra(i){if(mview!=='masjid')switchView('masjid',true);const prev=era,was=mode==='hist';era=Math.max(0,Math.min(ERAS.length-1,i));sel=null;mode='hist';paint();map.classList.add('hist');drawEra(era);swapIn(eraHTML(era),was&&prev!==era?Math.sign(era-prev):0);buzz();
+ requestAnimationFrame(()=>{snap('open');const t=sh.querySelector('[data-era][aria-pressed=true]');t&&t.scrollIntoView({inline:'center',block:'nearest',behavior:RM?'auto':'smooth'});const e=ERAS[era];ME.fly(e.plaza?ME.target(10,0,780,670,'open'):e.bld?masjidFit('open'):ME.target(325,240,460,475,'open'))})}
+function histOff(){map.classList.remove('hist');const g=$('#eras');if(g)g.innerHTML=''}
 
 /* ---------- switching city <-> masjid ---------- */
 let switching=false;
@@ -721,10 +756,13 @@ $('#zout').addEventListener('click',()=>zoomBtn(1.6));
 $('#zfit').addEventListener('click',()=>mview==='city'?CE.fly(cityFitAll()):ME.fly(masjidFit()));
 $('#zhot').addEventListener('click',()=>pickPlace(places.findIndex(p=>p.id==='hotel')));
 document.getElementById('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;buzz();
+ if(b.dataset.h){showEra(era);return}
  if(b.dataset.r){if(route){route=false;paint()}else showRoute();return}
  setF(b.dataset.f);if(sel!==null&&!shownG(gates[sel]))closeDetail()});
 document.getElementById('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;buzz();setCF(b.dataset.cf);if(psel!==null&&!shownP(places[psel]))closeDetail()});
 sh.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;
+ if(t.dataset.era!==undefined){showEra(+t.dataset.era);return}
+ if(t.hasAttribute('data-hist')){showEra(era);return}
  if(t.dataset.i){pickGate(+t.dataset.i);return}
  if(t.dataset.pi){pickPlace(+t.dataset.pi);return}
  if(t.dataset.step){const vis=gates.filter(shownG),k=vis.indexOf(gates[sel])+ +t.dataset.step;if(vis[k])pickGate(gates.indexOf(vis[k]),+t.dataset.step);return}
