@@ -63,6 +63,7 @@ main{position:relative;overflow:hidden}
 #map .gd circle{transition:stroke .2s,stroke-width .2s}
 #map .gd.sel circle{stroke:var(--gold);stroke-width:4}
 #map .gd text{fill:#fff;font-weight:700}
+#map .og{cursor:pointer;outline:none}#map .og text{fill:#fff;font-weight:700}#map .og:focus-visible rect{stroke:var(--gold);stroke-width:3}
 #map .gd:focus-visible circle,#map .lm:focus-visible>*:first-child{stroke:var(--gold);stroke-width:4}
 #pulse,#cpulse{fill:none;stroke:var(--gold);stroke-width:3;transform-box:fill-box;transform-origin:center;opacity:0}
 #pulse.on,#cpulse.on{animation:pulse 1.6s ease-out infinite}
@@ -242,7 +243,7 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
   <li>In Nusuk, complete your profile with passport or visa details.</li>
   <li>Pick the men's or women's Rawdah permit, a date and a time slot.</li>
   <li>Arrive early with the <strong>live QR code</strong> open in the app; screenshots are reportedly refused.</li>
-  <li>Men queue in the south courtyard opposite <button class="lnk" data-go="37">Gate 37</button>. Women follow the entrance on the permit, often near <button class="lnk" data-go="24–26">Gate 25</button>.</li>
+  <li>The official mosque map marks one Rawdah entrance for men and women, in the courtyard east of the old mosque, between <button class="lnk" data-go="37">Gate 37</button> and <button class="lnk" data-go="41">Gate 41</button>. Follow the entrance shown on your permit.</li>
   <li>Pray two rak'ahs, make dua, and move on when staff ask.</li>
  </ol>
  <div class="note"><strong>No slot?</strong> Pray anywhere in the mosque: one prayer here is better than a thousand elsewhere except Masjid al-Haram (Bukhari 1190). Never pay anyone for a booking.</div>
@@ -305,7 +306,7 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
   <li><strong>December:</strong> nights drop to the low teens °C; bring a light jacket for Fajr.</li>
   <li><strong>Lost?</strong> Read the gate number above you and share it. Emergency: 911.</li>
  </ul>
- <p class="src">Gate details from published gate guides (Life in Saudi Arabia, Madain Project); Rawdah rules from Saudi announcements reported May 2026; hotel distance from Expedia. Access can change on site.</p>
+ <p class="src">Mosque layout, gate and courtyard-gate positions and women’s sections from the official Map of Al-Masjid An-Nabawi and Surrounding Courtyards (via Hajj Umrah Planner); gate names from published gate guides (Life in Saudi Arabia, Madain Project); Rawdah rules from Saudi announcements reported May 2026; hotel distance from Expedia. Access can change on site.</p>
 </div></section>
 
 
@@ -341,66 +342,86 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}};
 const col={m:'#2f6fb0',w:'#b03a74',i:'#8a8a8a'};
 const lab={m:'Men',w:'Women',i:'Imams'};
-const gates=[
- {n:'1',name:'Bab al-Salam',side:'West',who:'m',key:1,x:80,y:338,note:'The Gate of Peace, the most decorated gate. Start of the salam route: enter, walk east along the qibla wall, exit at Bab al-Baqi.'},
- {n:'2',name:'Bab Abu Bakr al-Siddiq',side:'West',who:'m',key:1,x:80,y:316,note:'Beside Bab al-Salam; recalls the small door (khukha) of Abu Bakr.'},
- {n:'3',name:'Bab al-Rahmah',side:'West',who:'m',key:1,x:80,y:294,note:'Gate of Mercy, one of the three original gates from the Prophet\u2019s ﷺ time.'},
- {n:'4',name:'Bab al-Hijrah',side:'West',who:'m',x:80,y:266},
- {n:'5',name:'Bab Quba',side:'South-west',who:'m',x:112,y:380},
- {n:'7–9',name:'King Saud gates',side:'South-west corner',who:'m',x:80,y:372,note:'Large three-portal gate on the south-west corner.'},
- {n:'10',name:'Imam al-Bukhari',side:'West',who:'m',x:80,y:205},
- {n:'11',name:'Bab al-Aqiq',side:'West',who:'m',x:80,y:140},
- {n:'12–14',name:'Sultan Abdul Majeed',side:'North-west',who:'w',key:1,x:90,y:64,note:'Women\u2019s entrances on the north-west corner.'},
- {n:'16–18',name:'Umar ibn al-Khattab',side:'North-west',who:'m',x:132,y:60,note:'Also gives access to the mosque library.'},
- {n:'19',name:'Bab Badr',side:'North',who:'m',x:170,y:60},
- {n:'20–22',name:'King Fahd gate',side:'North',who:'m',key:1,x:205,y:60,note:'Main northern entrance, the only gate crowned with domes and flanked by minarets. An easy meeting landmark.'},
- {n:'23',name:'Bab Uhud',side:'North-east',who:'w',x:246,y:60},
- {n:'24–26',name:'Uthman ibn Affan',side:'North-east',who:'w',key:1,x:290,y:60,note:'The best-known women\u2019s entrances. Women\u2019s Rawdah entry is often directed around Gate 25; follow your permit.'},
- {n:'28–30',name:'Ali ibn Abi Talib',side:'East',who:'w',key:1,x:320,y:120,note:'Women\u2019s entrances on the east side.'},
- {n:'31–32',name:'Abu Dharr al-Ghifari',side:'East',who:'m',x:320,y:185},
- {n:'33–35',name:'King Abdulaziz gate',side:'South-east',who:'m',x:320,y:250,note:'One of the largest gates, on the Baqi side.'},
- {n:'37',name:'Bab Makkah',side:'South (qibla side)',who:'m',key:1,x:205,y:380,note:'Men\u2019s Rawdah queue forms in the south courtyard opposite this gate.'},
- {n:'38',name:'Bab Bilal',side:'South',who:'m',x:240,y:380},
- {n:'39',name:'Bab al-Nisa',side:'East (old mosque)',who:'m',x:320,y:290,note:'Historic gate added in Umar\u2019s time for women; today listed for men.'},
- {n:'40',name:'Bab Jibril',side:'East (old mosque)',who:'m',key:1,x:320,y:316,note:'By tradition the gate Jibril used. Closest gate to the blessed chamber.'},
- {n:'41',name:'Bab al-Baqi',side:'East (old mosque)',who:'m',key:1,x:320,y:345,note:'Exit after giving salam; opens toward Jannat al-Baqi.'},
- {n:'42',name:'Bab al-A\u2019immah',side:'South',who:'i',x:272,y:380,note:'Reserved for the imams.'}
+/* Masjid map: traced from the official "Map of Al-Masjid An-Nabawi and Surrounding Courtyards", turned north-up. 1 unit ≈ 1 pt of that map. */
+const GP={1:[339,458],2:[339,441],3:[339,424],4:[326,411],5:[256,411],6:[195,411],7:[162,382],8:[162,356],9:[162,325],10:[162,293],11:[162,256],12:[162,235],13:[162,207],14:[162,179],15:[193,155],16:[225,155],17:[255,155],18:[287,155],19:[326,155],20:[364,155],21:[392,155],22:[422,155],23:[461,155],24:[504,155],25:[532,155],26:[562,155],27:[594,155],28:[622,179],29:[622,207],30:[622,235],31:[622,256],32:[622,293],33:[622,325],34:[622,356],35:[622,384],36:[592,411],37:[533,411],38:[476,411],39:[444,420],40:[444,437],41:[444,456],42:[392,464]};
+const WOMEN=new Set([11,12,13,14,15,16,17,23,24,25,26,27,28,29,30,31]);
+const GR=[
+ [[1],'Bab al-Salam','Old mosque, west side',1,'The Gate of Peace, the most decorated gate. Start of the salam route: enter, walk east along the qibla wall past the Rawdah, give salam at the grille, exit at Bab al-Baqi (41). The official map marks the men’s salam queue in the southern courtyard just south of here.'],
+ [[2],'Bab Abu Bakr al-Siddiq','Old mosque, west side',1,'Beside Bab al-Salam; recalls the small door (khukha) of Abu Bakr.'],
+ [[3],'Bab al-Rahmah','Old mosque, west side',1,'Gate of Mercy, one of the three original gates from the Prophet’s ﷺ time.'],
+ [[4],'Bab al-Hijrah','South side, west wing'],
+ [[5],'Bab Quba','South side, west wing'],
+ [[6],'Gate 6','South-west corner'],
+ [[7,8,9],'King Saud gates','West side',0,'Large three-portal gate at the south end of the west wall.'],
+ [[10],'Imam al-Bukhari','West side'],
+ [[11],'Bab al-Aqiq','West side'],
+ [[12,13,14],'Sultan Abdul Majeed','West side, north end',1,'Women’s entrances into the western women’s section.'],
+ [[15],'Gate 15','North-west corner'],
+ [[16,17,18],'Umar ibn al-Khattab','North side',0,'Also gives access to the mosque library. The official map places 15–17 inside the western women’s section.'],
+ [[19],'Bab Badr','North side'],
+ [[20,21,22],'King Fahd gate','North side, centre',1,'Main northern entrance, the only gate crowned with domes and flanked by minarets. Faces King Fahd Road and the Northern Courtyard; an easy meeting landmark.'],
+ [[23],'Bab Uhud','North side'],
+ [[24,25,26],'Uthman ibn Affan','North side, east end',1,'The best-known women’s entrances, into the eastern women’s section.'],
+ [[27],'Gate 27','North-east corner'],
+ [[28,29,30],'Ali ibn Abi Talib','East side, north end',1,'Women’s entrances on the east side.'],
+ [[31,32],'Abu Dharr al-Ghifari','East side'],
+ [[33,34,35],'King Abdulaziz gate','East side',0,'One of the largest gates, facing the Eastern Courtyard and King Abdulaziz Road.'],
+ [[36],'Gate 36','South-east corner'],
+ [[37],'Bab Makkah','South side, east wing',1,'South-facing gate on the Baqi side. The official map marks the Rawdah entrance for men and women just west of here, in the courtyard beside the old mosque.'],
+ [[38],'Bab Bilal','South side, east wing'],
+ [[39],'Bab al-Nisa','Old mosque, east side',0,'Historic gate added in Umar’s time for women; today listed for men.'],
+ [[40],'Bab Jibril','Old mosque, east side',1,'By tradition the gate Jibril used. Closest gate to the blessed chamber.'],
+ [[41],'Bab al-Baqi','Old mosque, east side',1,'Exit after giving salam; opens toward Jannat al-Baqi.'],
+ [[42],'Bab al-A’immah','Old mosque, south (qibla) wall',0,'Reserved for the imams.']
 ];
+const gates=GR.flatMap(([ns,name,side,key,note])=>ns.map(n=>({n:String(n),name,side,key:!!key,note,who:n===42?'i':WOMEN.has(n)?'w':'m',x:GP[n][0],y:GP[n][1]})));
+/* outer courtyard gates (300s), coloured by side as on the official map */
+const OP={301:[338,662],302:[322,662],303:[305,662],304:[272,662],305:[240,662],306:[195,662],307:[152,662],308:[101,662],309:[50,662],310:[14,628],311:[14,611],312:[14,552],313:[14,534],314:[14,498],315:[14,481],316:[14,465],317:[14,436],318:[14,369],319:[14,331],320:[14,282],321:[14,241],322:[14,209],323:[14,173],324:[14,118],325:[14,85],326:[14,52],327:[14,33],328:[86,8],329:[176,8],330:[254,8],331:[309,8],332:[362,8],333:[378,8],334:[393,8],335:[408,8],336:[423,8],337:[483,8],338:[538,8],339:[612,8],340:[652,8],341:[670,8],342:[704,8],343:[723,8],344:[773,59],345:[773,78],346:[773,166],347:[773,185],348:[773,280],349:[773,299],350:[773,335],351:[773,354],352:[738,381],353:[724,385],354:[710,389],355:[669,407],356:[662,417],357:[656,427],358:[649,437],359:[646,469],360:[646,488],361:[646,523],362:[646,540],363:[646,582],364:[646,600],365:[617,662],366:[565,662],367:[523,662],368:[472,662],369:[432,662],370:[380,662]};
+const oside=n=>n>=365||n<=308?'South':n<=311?'South-west':n<=327?'West':n<=343?'North':'East';
+const ocol={South:'#3d8b3d','South-west':'#7b3fa0',West:'#d9701c',North:'#c0284f',East:'#2f6fb0'};
 const lms={
- dome:{name:'Green Dome',x:296,y:350,txt:'Above the blessed chamber where the Prophet ﷺ is buried, with Abu Bakr and Umar beside him. Men give salam at the brass grille on the qibla-wall side.'},
- rawdah:{name:'The Rawdah',x:254,y:350,txt:'Between the Prophet\u2019s ﷺ house and his minbar. Permit only, via Nusuk. Look for the green-and-white carpet.',tab:'rawdah'},
- baqi:{name:'Jannat al-Baqi',x:390,y:340,txt:'Cemetery east of the mosque: Companions, the Prophet\u2019s ﷺ wives and daughters, Uthman ibn Affan. Men can enter for short windows, usually after Fajr and after Asr.'},
- queue:{name:'Men\u2019s Rawdah queue',x:205,y:408,txt:'South courtyard opposite Gate 37. Have your live Nusuk QR code open.',tab:'rawdah'},
- ghamamah:{name:'Masjid al-Ghamamah',x:52,y:452,txt:'About 500 m south-west, where the Prophet ﷺ prayed Eid and the rain prayer. The small mosques of Abu Bakr and Ali are close by.'},
- safiyyah:{name:'As-Safiyyah Museum & Park',x:240,y:455,txt:'South of the Haram: a garden plus the Khair al-Khalq museum on the Prophet\u2019s ﷺ life.'},
- hotel:{name:'Your hotel',x:0,y:0,txt:'Grand Plaza Al Madina, 5 Zayd bin Thabit St, about 7 minutes\u2019 walk. Guests say courtyard gates 338/339 are closest. Ask reception which building gate to use.'}
+ dome:{name:'Green Dome',x:428,y:440,txt:'Above the blessed chamber where the Prophet ﷺ is buried, with Abu Bakr and Umar beside him, in the south-east of the old mosque. Men give salam at the brass grille on the qibla-wall side.'},
+ rawdah:{name:'The Rawdah',x:399,y:440,txt:'Between the Prophet’s ﷺ house and his minbar, just west of the chamber. Permit only, via Nusuk. Look for the green-and-white carpet.',tab:'rawdah'},
+ rentry:{name:'Rawdah entrance',x:488,y:440,txt:'The official map marks the Rawdah entrance for men and women here, in the courtyard just east of the old mosque, by Gates 39–41 (Bab al-Nisa, Bab Jibril, Bab al-Baqi). Arrive at your slot with the live Nusuk QR code open, and follow the entrance on your permit.',tab:'rawdah'},
+ salam:{name:'Men’s salam entrance',x:398,y:548,txt:'Marked on the official map in the Southern Courtyard, south of the old mosque. The queue leads in by Bab al-Salam, along the qibla wall to the grille, and out by Bab al-Baqi.'},
+ baqi:{name:'Jannat al-Baqi',x:750,y:560,txt:'Cemetery east of the mosque, beyond the Southern Courtyard: Companions, the Prophet’s ﷺ wives and daughters, Uthman ibn Affan. Men can enter for short windows, usually after Fajr and after Asr.'},
+ ghamamah:{name:'Masjid al-Ghamamah',x:-70,y:672,txt:'South-west of the courtyards along Quba Avenue, where the Prophet ﷺ prayed Eid and the rain prayer. The small mosques of Abu Bakr and Ali are close by.'},
+ seerah:{name:'Seerah museum',x:166,y:696,txt:'International Museum of the Prophet’s Biography, just south of the Southern Courtyard on Abu Ayyub al-Ansari Road, next to the Prophet’s Mosque Expansion Exhibition.'},
+ hotel:{name:'Your hotel',x:576,y:-62,txt:'Grand Plaza Al Madina, 5 Zayd bin Thabit St, about 0.5 km north, roughly 7 minutes’ walk. Guests say outer gates 338/339 on King Fahd Road are closest; from there cross the Northern Courtyard to the King Fahd gate (20–22).'}
 };
 
 const map=$('#map'),city=$('#city'),sheet=$('#sheet'),sh=$('#sh'),main=$('main');
+const umb=()=>{let u='';for(let x=40;x<=750;x+=30)for(let y=26;y<=645;y+=30){if(x>140&&x<644&&y>140&&y<426)continue;if(x>320&&x<580&&y<482&&y>140)continue;if(x>330&&x<470&&y>50&&y<90)continue;if(x>220&&x<380&&y>600&&y<645)continue;if((x<100||x>670)&&y>130&&y<380)continue;if(x>632&&y>372)continue;if(x>350&&x<446&&y>532&&y<566)continue;u+=`<g transform="translate(${x} ${y})" opacity=".4"><circle r="9" fill="#fbfaf6" stroke="#c9bfa6" stroke-width=".8"/><path d="M-9 0H9M0-9V9M-6.4-6.4 6.4 6.4M-6.4 6.4 6.4-6.4" stroke="#d8cfb9" stroke-width=".6"/></g>`}return u};
+const BLD='M604.2 411.4L443.9 411.4L443.9 464.4L339.2 464.4L339.2 411.4L178.8 411.4L162.5 390.4L162.5 171.2L178.8 154.8L604.2 154.8L621.9 171.2L621.9 390.4Z';
 map.innerHTML=`
-<defs><pattern id="tile" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 12 0" stroke="currentColor" stroke-opacity=".06"/></pattern>
+<defs><pattern id="tile" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14 14 0" stroke="currentColor" stroke-opacity=".06"/></pattern>
 <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c9a227"/></marker></defs>
-<rect x="28" y="18" width="334" height="408" rx="18" fill="url(#tile)" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="6 6"/>
-<text x="195" y="34" text-anchor="middle" font-size="10" opacity=".7">Outer courtyards · gates 300+</text>
-<rect x="80" y="60" width="240" height="320" rx="4" fill="#0f4d3a" fill-opacity=".12" stroke="#0f4d3a" stroke-opacity=".6" stroke-width="1.5"/>
-<rect x="150" y="288" width="170" height="92" fill="#0f4d3a" fill-opacity=".14"/>
-<text x="200" y="282" text-anchor="middle" font-size="10" opacity=".75">Old Ottoman section</text>
-<text x="200" y="175" text-anchor="middle" font-size="12" opacity=".55">Prayer halls</text>
-<text x="200" y="191" text-anchor="middle" font-size="10" opacity=".45">(Saudi expansions)</text>
-<g class="lm" data-l="rawdah" tabindex="0" role="button" aria-label="The Rawdah"><rect x="232" y="340" width="44" height="22" rx="3" fill="#c9a227" fill-opacity=".9"/><text x="254" y="355" text-anchor="middle" font-size="9" font-weight="700" style="fill:#2b2205">Rawdah</text></g>
-<g class="lm" data-l="dome" tabindex="0" role="button" aria-label="Green Dome"><circle cx="296" cy="350" r="13" fill="#3aa36f"/><path d="M290 352q6-14 12 0z" fill="#8fe0b4"/></g>
-<g class="lm" data-l="baqi" tabindex="0" role="button" aria-label="Jannat al-Baqi"><rect x="366" y="292" width="48" height="96" rx="6" fill="#a89f88" fill-opacity=".4" stroke="#7d7461" stroke-opacity=".5"/><text x="390" y="336" text-anchor="middle" font-size="10" font-weight="700">Al-</text><text x="390" y="349" text-anchor="middle" font-size="10" font-weight="700">Baqi</text></g>
-<g class="lm" data-l="queue" tabindex="0" role="button" aria-label="Men's Rawdah queue"><rect x="148" y="398" width="114" height="18" rx="9" fill="#2f6fb0" fill-opacity=".18" stroke="#2f6fb0" stroke-opacity=".6"/><text x="205" y="411" text-anchor="middle" font-size="9" font-weight="600">Men's Rawdah queue</text></g>
-<g class="lm" data-l="ghamamah" tabindex="0" role="button" aria-label="Masjid al-Ghamamah"><circle cx="52" cy="452" r="9" fill="#7d6a3a"/><text x="66" y="456" font-size="10" font-weight="600">Ghamamah</text></g>
-<g class="lm" data-l="safiyyah" tabindex="0" role="button" aria-label="As-Safiyyah Museum and Park"><rect x="214" y="444" width="16" height="16" rx="3" fill="#7d6a3a"/><text x="236" y="456" font-size="10" font-weight="600">Safiyyah Museum</text></g>
-<path id="route" class="ants" d="M80 338 L102 368 L282 368 L300 362 L320 345" fill="none" stroke="#c9a227" stroke-width="4" stroke-dasharray="8 6" marker-mid="url(#ar)" marker-end="url(#ar)" opacity="0"/>
-<g font-size="11" font-weight="700"><text x="392" y="34" text-anchor="middle">N</text><path d="M392 40 386 54 392 50 398 54z" fill="currentColor"/></g>
-<text x="200" y="474" text-anchor="middle" font-size="10" opacity=".7">▼ Qibla (south) · schematic, not to scale</text>`;
-map.insertAdjacentHTML('afterbegin',(()=>{let u='';for(let x=40;x<=350;x+=22)for(let y=26;y<=424;y+=22){if(x>70&&x<330&&y>50&&y<390)continue;u+=`<g transform="translate(${x} ${y})" opacity=".55"><circle r="7.5" fill="#fbfaf6" stroke="#c9bfa6" stroke-width=".8"/><path d="M-7.5 0H7.5M0-7.5V7.5M-5.3-5.3 5.3 5.3M-5.3 5.3 5.3-5.3" stroke="#d8cfb9" stroke-width=".6"/></g>`}
- const mins=[[80,60],[320,60],[80,380],[320,380],[190,60],[220,60],[150,288],[300,288],[175,380],[235,380]];return u+mins.map(([x,y])=>`<g transform="translate(${x} ${y})"><rect x="-3" y="-3" width="6" height="6" fill="#f4efe2" stroke="#a89f88" stroke-width=".8"/></g>`).join('')})());
-map.insertAdjacentHTML('beforeend','<circle id="pulse" cx="0" cy="0" r="11"/>');
+<g fill="var(--road)" stroke="var(--roadc)" stroke-width="2"><rect x="-140" y="-46" width="1000" height="26"/><rect x="-140" y="708" width="1000" height="24"/><rect x="788" y="-46" width="24" height="420"/><rect x="-140" y="462" width="160" height="20"/></g>
+<g font-size="10" font-weight="600" opacity=".6" text-anchor="middle"><text x="392" y="-29">King Fahd Road</text><text x="392" y="724">Abu Ayyub al-Ansari Road</text><text x="-62" y="476">As-Salam Rd</text><text transform="translate(804 170) rotate(90)">King Abdulaziz Road</text></g>
+<path d="M633.7 655.5L21.8 655.5L21.8 10.8L761.3 10.8L761.3 370.8L653.3 397L633.7 416.6Z" fill="url(#tile)" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="6 6"/>
+${umb()}
+<g font-size="12" opacity=".6" text-anchor="middle" font-style="italic" style="paint-order:stroke;stroke:var(--sand);stroke-width:3px"><text x="392" y="70">Northern Courtyard</text><text x="300" y="625">Southern Courtyard</text><text transform="translate(80 300) rotate(-90)">Western Courtyard</text><text transform="translate(705 200) rotate(90)">Eastern Courtyard</text></g>
+<g class="lm" data-l="baqi" tabindex="0" role="button" aria-label="Jannat al-Baqi"><path d="M666 700L835 700L835 384L791 387L666 423Z" fill="#a89f88" fill-opacity=".4" stroke="#7d7461" stroke-opacity=".5"/><text x="750" y="556" text-anchor="middle" font-size="12" font-weight="700">Jannat</text><text x="750" y="571" text-anchor="middle" font-size="12" font-weight="700">al-Baqi</text></g>
+<path d="${BLD}" fill="#0f4d3a" fill-opacity=".12" stroke="#0f4d3a" stroke-opacity=".6" stroke-width="1.5"/>
+<g fill="#b03a74" fill-opacity=".13"><rect x="450" y="155" width="172" height="121"/><rect x="162.5" y="155" width="104" height="125"/></g>
+<g font-size="9" font-weight="600" text-anchor="middle" style="fill:#b03a74"><text x="536" y="180">Women’s eastern section</text><text x="214" y="180">Women’s western section</text></g>
+<g fill="none" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 3"><rect x="353.6" y="295.5" width="68.7" height="42.5"/><rect x="353.6" y="361" width="68.7" height="42.5"/></g>
+<rect x="339.2" y="411.4" width="104.7" height="53" fill="#0f4d3a" fill-opacity=".16"/>
+<g text-anchor="middle" opacity=".6"><text x="391" y="423" font-size="9" font-weight="700">Old Mosque</text><text x="388" y="353" font-size="9">First Saudi expansion</text><text x="240" y="345" font-size="11">Western expansion</text><text x="540" y="345" font-size="11">Eastern expansion</text><text x="392" y="215" font-size="11">Northern expansion</text></g>
+<g class="lm" data-l="rawdah" tabindex="0" role="button" aria-label="The Rawdah"><rect x="383" y="433" width="32" height="14" rx="2" fill="#c9a227" fill-opacity=".9"/><text x="399" y="443" text-anchor="middle" font-size="7.5" font-weight="700" style="fill:#2b2205">Rawdah</text></g>
+<g class="lm" data-l="dome" tabindex="0" role="button" aria-label="Green Dome"><circle cx="428" cy="440" r="7" fill="#3aa36f"/><path d="M424 442q4-9 8 0z" fill="#8fe0b4"/></g>
+<g class="lm" data-l="rentry" tabindex="0" role="button" aria-label="Rawdah entrance for men and women"><circle cx="488" cy="440" r="7" fill="#c9a227" stroke="var(--bg)" stroke-width="1.5"/><path d="M485 440h6m-3-3 3 3-3 3" stroke="#2b2205" stroke-width="1.4" fill="none"/><text x="498" y="443" font-size="8" font-weight="700">Rawdah entrance</text></g>
+<g class="lm" data-l="salam" tabindex="0" role="button" aria-label="Men's salam entrance"><rect x="355" y="539" width="86" height="18" rx="9" fill="#c9a227" fill-opacity=".25" stroke="#c9a227"/><text x="398" y="551" text-anchor="middle" font-size="8" font-weight="700">Men’s salam entrance</text></g>
+<g class="lm" data-l="ghamamah" tabindex="0" role="button" aria-label="Masjid al-Ghamamah"><circle cx="-70" cy="672" r="9" fill="#7d6a3a"/><text x="-58" y="676" font-size="10" font-weight="600">Ghamamah</text></g>
+<g class="lm" data-l="seerah" tabindex="0" role="button" aria-label="Seerah museum"><rect x="160" y="676" width="12" height="12" rx="2" fill="#7d6a3a"/><text x="177" y="686" font-size="10" font-weight="600">Seerah museum</text></g>
+<g class="lm" data-l="hotel" tabindex="0" role="button" aria-label="Your hotel"><circle cx="576" cy="-62" r="10" fill="#b23a3a"/><path d="M571 -58v-6l5-3 5 3v6" fill="none" stroke="#fff" stroke-width="1.6"/><text x="590" y="-58" font-size="10" font-weight="700">Your hotel ↑ ~0.5 km</text></g>
+${Object.entries(OP).map(([n,[x,y]])=>`<g class="og" data-o="${n}" tabindex="0" role="button" aria-label="Outer gate ${n}"><rect x="${x-10}" y="${y-6}" width="20" height="12" rx="3" fill="${ocol[oside(+n)]}"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="7.5">${n}</text></g>`).join('')}
+<path id="route" class="ants" d="M398 539L336 500L333 470L345 455L436 455L444 456" fill="none" stroke="#c9a227" stroke-width="3.5" stroke-dasharray="8 6" marker-mid="url(#ar)" marker-end="url(#ar)" opacity="0"/>
+<g font-size="11" font-weight="700"><text x="-100" y="-62" text-anchor="middle">N</text><path d="M-100 -56 -106 -42 -100 -46 -94 -42z" fill="currentColor"/></g>
+<text x="392" y="750" text-anchor="middle" font-size="10" opacity=".7">▼ Qibla (south) · simplified from the official courtyard map</text>`;
+map.insertAdjacentHTML('beforeend','<circle id="pulse" cx="0" cy="0" r="10"/>');
 gates.forEach((g,i)=>{const a=document.createElementNS(ns,'g');a.setAttribute('class','gd');a.setAttribute('tabindex','0');a.setAttribute('role','button');a.setAttribute('aria-label','Gate '+g.n+', '+g.name);a.dataset.i=i;
- const t=g.n.split('–')[0];a.innerHTML=`<circle cx="${g.x}" cy="${g.y}" r="11" fill="${col[g.who]}" stroke="var(--bg)" stroke-width="2"/><text x="${g.x}" y="${g.y+3.5}" text-anchor="middle" font-size="${t.length>1?9:10}">${t}</text>`;map.appendChild(a)});
+ a.innerHTML=`<circle cx="${g.x}" cy="${g.y}" r="8.5" fill="${col[g.who]}" stroke="var(--bg)" stroke-width="1.5"/><text x="${g.x}" y="${g.y+3}" text-anchor="middle" font-size="${g.n.length>1?8:9}">${g.n}</text>`;map.appendChild(a)});
 
 /* ================= geography ================= */
 const LON0=39.55,LAT0=24.565,KX=10130,KY=11060; // 1 unit = 10 m
@@ -530,7 +551,7 @@ function Engine(svg,bounds,onSet){const E={svg,vb:{x:0,y:0,w:100,h:100},fid:0,mo
  return E}
 const [CX0,CY0]=P(24.56,39.548),[CX1,CY1]=P(24.425,39.712);
 const CE=Engine(city,[CX0,CY0,CX1,CY1],updCity);CE.minW=40;CE.maxW=2200;
-const ME=Engine(map,[0,0,420,480],null);ME.minW=80;ME.maxW=900;
+const ME=Engine(map,[-100,-60,830,740],null);ME.minW=110;ME.maxW=1400;
 const pinEls=[...city.querySelectorAll('.pin')],tlEls=[...city.querySelectorAll('.tlg')];
 function updCity(E){const s=E.vb.w/W(city);for(const el of pinEls){const m=+el.dataset.min;const hide=E.vb.w>m;el.classList.toggle('hide',hide);el.setAttribute('transform',`translate(${el.dataset.x} ${el.dataset.y}) scale(${s})`)}
  for(const el of tlEls){el.style.display=E.vb.w>+el.dataset.min?'none':'';el.setAttribute('transform',`translate(${el.dataset.x} ${el.dataset.y}) scale(${s})`)}
@@ -609,7 +630,7 @@ function renderHome(withList,anim=true){mode='home';let html;
   ${withList?'':`<div class="row2"><button class="btn pri press" data-plist>List ${vis.length} places</button><button class="btn press" data-pi="${places.indexOf(places.find(p=>p.id==='hotel'))}">My hotel</button><button class="btn press" data-mv="masjid">Gate map</button></div>`}</div>${withList?pListHTML(vis):''}`}
  else{const n=gates.filter(shownG).length;
   html=`<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">Masjid an-Nabawi</h3><div class="small muted">${withList?`${n} gates · tap one to see it`:'Tap a gate or landmark · pinch to zoom'}</div></div></div>
-  ${withList?'':`<div class="legend"><span><i style="background:var(--men)"></i>Men</span><span><i style="background:var(--wom)"></i>Women</span><span><i style="background:#3aa36f"></i>Green Dome</span><span><i style="background:#c9a227"></i>Rawdah</span></div><div class="row2"><button class="btn pri press" data-list>List ${n} gates</button><button class="btn press" data-route>Salam route</button><button class="btn press" data-mv="city">City map</button></div>`}</div>${withList?gListHTML():''}`}
+  ${withList?'':`<div class="legend"><span><i style="background:var(--men)"></i>Men</span><span><i style="background:var(--wom)"></i>Women</span><span><i style="background:#3aa36f"></i>Green Dome</span><span><i style="background:#c9a227"></i>Rawdah</span><span><i style="background:#c0284f;border-radius:3px"></i>Outer gates 3xx</span></div><div class="row2"><button class="btn pri press" data-list>List ${n} gates</button><button class="btn press" data-route>Salam route</button><button class="btn press" data-mv="city">City map</button></div>`}</div>${withList?gListHTML():''}`}
  anim?swapIn(html):(sh.innerHTML=`<div class="cnt">${html}</div>`)}
 function placeHTML(i){const p=places[i];const vis=places.filter(shownP),k=vis.indexOf(p);const walkable=dist(p)<2.2;
  return `${artFor(p,i)}<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">${p.name}</h3><div class="facts"><span>${p.t==='hotel'?'Your hotel':p.t==='museum'?'Museum':p.t==='haram'?'Haram area':'Ziyarat'}</span><span>${travel(p)}</span></div></div><button class="x press" data-close aria-label="Close">×</button></div></div>
@@ -621,28 +642,31 @@ function gateHTML(i){const g=gates[i],vis=gates.filter(shownG),k=vis.indexOf(g);
  ${g.note?`<p class="small" style="margin:12px 0 0">${g.note}</p>`:'<p class="small muted" style="margin:12px 0 0">A regular entrance; follow the signs for men\u2019s and women\u2019s areas.</p>'}
  <div class="row2">${g.n==='1'||g.n==='41'?`<button class="btn pri press" data-route>Show salam route</button>`:''}${g.n==='37'||g.n==='24–26'?`<button class="btn pri press" data-tab="rawdah">Rawdah info</button>`:''}</div>
  <div class="nav2"><button class="btn press" data-step="-1" ${k<=0?'disabled style="opacity:.4"':''}>‹ Previous gate</button><button class="btn press" data-step="1" ${k>=vis.length-1?'disabled style="opacity:.4"':''}>Next gate ›</button></div>`}
-function lmHTML(k){const l=lms[k];const c=k==='dome'?'#3aa36f':k==='rawdah'||k==='queue'?'#c9a227':'#7d6a3a';
+function lmHTML(k){const l=lms[k];const c=k==='dome'?'#3aa36f':k==='rawdah'||k==='rentry'||k==='salam'?'#c9a227':'#7d6a3a';
  const pa={dome:'nabawi',baqi:'baqi',ghamamah:'ghamamah',safiyyah:'safiyyah',hotel:'hotel'}[k];
  return `${pa?artFor({art:pa},'l'+k):''}<div class="peek"><div class="sh-head">${pa?'':`<span class="badge" style="background:${c}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>`}<div style="flex:1"><h3 style="margin:0">${l.name}</h3><span class="tag tl">Landmark</span></div><button class="x press" data-close aria-label="Close">×</button></div></div>
- <p class="small" style="margin:12px 0 0">${l.txt}</p><div class="row2">${k==='dome'?`<button class="btn pri press" data-route>Show salam route</button>`:''}${l.tab?`<button class="btn pri press" data-tab="${l.tab}">Rawdah info</button>`:''}${k==='dome'||k==='baqi'?`<button class="btn press" data-tab="rituals">Duas</button>`:''}</div>`}
+ <p class="small" style="margin:12px 0 0">${l.txt}</p><div class="row2">${k==='dome'||k==='salam'?`<button class="btn pri press" data-route>Show salam route</button>`:''}${l.tab?`<button class="btn pri press" data-tab="${l.tab}">Rawdah info</button>`:''}${k==='dome'||k==='baqi'?`<button class="btn press" data-tab="rituals">Duas</button>`:''}</div>`}
 function paint(){map.querySelectorAll('.gd').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('dim',!shownG(gates[i]));e.classList.toggle('sel',sel===i)});
  $('#route').setAttribute('opacity',route?1:0);document.querySelector('[data-r]').setAttribute('aria-pressed',route);
  const p=$('#pulse');if(sel!==null){p.setAttribute('cx',gates[sel].x);p.setAttribute('cy',gates[sel].y);p.classList.add('on')}else p.classList.remove('on');
  pinEls.forEach(el=>{const i=+el.dataset.p;el.classList.toggle('dim',!shownP(places[i]));el.classList.toggle('sel',psel===i)});
  const cp=$('#cpulse');if(psel!==null){const[x,y]=P(...places[psel].ll);cp.dataset.x=x;cp.dataset.y=y-14*CE.vb.w/W(city)*0;cp.classList.add('on')}else cp.classList.remove('on');updCity(CE)}
 function pickGate(i,dir=0){if(mview!=='masjid')switchView('masjid',true);const prev=sel;sel=i;mode='gate';const g=gates[i];if(!shownG(g))setF('all',false);paint();swapIn(gateHTML(i),prev!==null&&dir?dir:0);buzz();
- requestAnimationFrame(()=>{snap('open');ME.fly(ME.focus(g.x,g.y,260,'open'))})}
+ requestAnimationFrame(()=>{snap('open');ME.fly(ME.focus(g.x,g.y,300,'open'))})}
 function pickPlace(i,dir=0){if(mview!=='city')switchView('city',true);const prev=psel;psel=i;mode='place';const p=places[i];if(!shownP(p))setCF('all',false);paint();swapIn(placeHTML(i),prev!==null&&dir?dir:0);buzz();
  requestAnimationFrame(()=>{snap('open');const[x,y]=P(...p.ll);const span=p.t==='hotel'?95:p.t==='haram'?130:Math.max(220,Math.min(600,CE.vb.w));CE.fly(CE.focus(x,y-4,span,'open'))})}
-function showLM(k){sel=null;mode='lm';paint();swapIn(lmHTML(k));buzz();requestAnimationFrame(()=>{snap('open');const l=lms[k];if(l.x)ME.fly(ME.focus(l.x,l.y,280,'open'))})}
+function showLM(k){sel=null;mode='lm';paint();swapIn(lmHTML(k));buzz();requestAnimationFrame(()=>{snap('open');const l=lms[k];if(l.x)ME.fly(ME.focus(l.x,l.y,320,'open'))})}
 function closeDetail(){sel=null;psel=null;paint();renderHome(false);requestAnimationFrame(()=>snap('peek'))}
 function setF(f,re=true){filt=f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));paint();if(re&&mode==='home')renderHome(state==='full');requestAnimationFrame(()=>snap(state))}
 function setCF(f,re=true){cf=f;document.querySelectorAll('[data-cf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cf===f));paint();if(re&&mode==='home')renderHome(state==='full');requestAnimationFrame(()=>snap(state));
  if(re){const vis=places.filter(shownP);if(f==='haram')CE.fly(cityFitHaram());else if(vis.length){const xs=vis.map(p=>P(...p.ll));CE.fly(CE.target(Math.min(...xs.map(a=>a[0]))-40,Math.min(...xs.map(a=>a[1]))-60,Math.max(...xs.map(a=>a[0]))+40,Math.max(...xs.map(a=>a[1]))+30))}}}
-function showRoute(){if(mview!=='masjid')switchView('masjid',true);route=true;paint();if(mode!=='home'){sel=null;paint();renderHome(false)}requestAnimationFrame(()=>{snap('peek');ME.fly(ME.target(70,290,330,385,'peek'))})}
+function showRoute(){if(mview!=='masjid')switchView('masjid',true);route=true;paint();if(mode!=='home'){sel=null;paint();renderHome(false)}requestAnimationFrame(()=>{snap('peek');ME.fly(ME.target(310,425,480,565,'peek'))})}
 const cityFitAll=st=>{const[a,b]=P(24.524,39.566),[c,d]=P(24.435,39.664);return CE.target(a,b,c,d,st)};
 const cityFitHaram=st=>{const[a,b]=P(24.4775,39.6045),[c,d]=P(24.4625,39.6195);return CE.target(a,b,c,d,st)};
-const masjidFit=st=>ME.target(30,18,415,470,st);
+const masjidFit=st=>ME.target(150,140,640,475,st);
+function showOut(n){if(mview!=='masjid')switchView('masjid',true);sel=null;mode='lm';paint();const[x,y]=OP[n],sd=oside(n);const p=$('#pulse');p.setAttribute('cx',x);p.setAttribute('cy',y);p.classList.add('on');buzz();
+ swapIn(`<div class="peek"><div class="sh-head"><span class="badge" style="background:${ocol[sd]}">${n}</span><div style="flex:1"><h3 style="margin:0">Gate ${n}</h3><span class="small muted">Outer gate \u00B7 ${sd} courtyard edge</span></div><button class="x press" data-close aria-label="Close">\u00D7</button></div></div><p class="small" style="margin:12px 0 0">A three-digit gate into the outer courtyards. Cross the courtyard to the nearest numbered building gate (1\u201342).${n===338||n===339?' Guests at your hotel say this is the closest way in; head south to the King Fahd gate (20\u201322).':''}</p>`);
+ requestAnimationFrame(()=>{snap('open');ME.fly(ME.focus(x,y,320,'open'))})}
 
 /* ---------- switching city <-> masjid ---------- */
 let switching=false;
@@ -661,9 +685,9 @@ city.addEventListener('click',e=>{if(CE.moved>8)return;const el=document.element
  if(Math.abs(X-hx)<35&&Math.abs(Y-hy)<40&&CE.vb.w<500){switchView('masjid');return}
  if(mode!=='home')closeDetail();else if(state!=='peek'){renderHome(false);snap('peek')}});
 city.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const p=e.target.closest('.pin');if(p){e.preventDefault();pickPlace(+p.dataset.p)}});
-map.addEventListener('click',e=>{if(ME.moved>8)return;const el=document.elementFromPoint(e.clientX,e.clientY)||e.target;const g=el.closest&&el.closest('.gd'),l=el.closest&&el.closest('.lm');
- if(g)pickGate(+g.dataset.i);else if(l)showLM(l.dataset.l);else if(mode!=='home')closeDetail();else if(state!=='peek'){renderHome(false);snap('peek')}});
-map.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.gd'),l=e.target.closest('.lm');if(g){e.preventDefault();pickGate(+g.dataset.i)}else if(l){e.preventDefault();showLM(l.dataset.l)}});
+map.addEventListener('click',e=>{if(ME.moved>8)return;const el=document.elementFromPoint(e.clientX,e.clientY)||e.target;const g=el.closest&&el.closest('.gd'),l=el.closest&&el.closest('.lm'),o=el.closest&&el.closest('.og');
+ if(g)pickGate(+g.dataset.i);else if(o)showOut(+o.dataset.o);else if(l)showLM(l.dataset.l);else if(mode!=='home')closeDetail();else if(state!=='peek'){renderHome(false);snap('peek')}});
+map.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const o=e.target.closest('.og');if(o){e.preventDefault();showOut(+o.dataset.o);return}const g=e.target.closest('.gd'),l=e.target.closest('.lm');if(g){e.preventDefault();pickGate(+g.dataset.i)}else if(l){e.preventDefault();showLM(l.dataset.l)}});
 function zoomBtn(f){const E=EN(),R=region(state,E.svg),s0={...E.vb};E.zoomAt(f,(R.l+R.r)/2,(R.t+R.b)/2,E.minW,E.maxW);const e={...E.vb};E.vb=s0;E.set();E.fly(e,300)}
 $('#zin').addEventListener('click',()=>zoomBtn(.6));
 $('#zout').addEventListener('click',()=>zoomBtn(1.6));
@@ -689,7 +713,8 @@ const q=$('#q'),sbox=$('#sbox');let qT;
 q.addEventListener('input',()=>{sbox.classList.toggle('has',!!q.value);clearTimeout(qT);qT=setTimeout(()=>{const v=q.value.trim();if(!v)return;const n=parseInt(v,10);
  if(!isNaN(n)&&/^\d+$/.test(v)){const i=gates.findIndex(g=>{const [a,b]=g.n.split('–').map(Number);return b?n>=a&&n<=b:n===a});
   if(i>=0){pickGate(i);return}
-  if(mview!=='masjid')switchView('masjid',true);sel=null;mode='lm';paint();swapIn(`<div class="peek"><div class="sh-head"><span class="badge" style="background:#7d6a3a">${n}</span><div style="flex:1"><h3 style="margin:0">Gate ${n}</h3><span class="small muted">${n>=300?'Outer courtyard gate':'Not on this map'}</span></div><button class="x press" data-close aria-label="Close">×</button></div></div><p class="small" style="margin:12px 0 0">${n>=300?'Three-digit gates are on the outer plaza. Walk across to the nearest numbered building gate (1–42).':[6,15,27,36].includes(n)?'A smaller door between its neighbours; check the signs on site.':'The building gates run from 1 to 42.'}</p>`);requestAnimationFrame(()=>snap('open'));return}
+  if(OP[n]){showOut(n);return}
+  if(mview!=='masjid')switchView('masjid',true);sel=null;mode='lm';paint();swapIn(`<div class="peek"><div class="sh-head"><span class="badge" style="background:#7d6a3a">${n}</span><div style="flex:1"><h3 style="margin:0">Gate ${n}</h3><span class="small muted">${n>=300?'Outer courtyard gate':'Not on this map'}</span></div><button class="x press" data-close aria-label="Close">×</button></div></div><p class="small" style="margin:12px 0 0">${n>=300?'This number is not on the official courtyard map. Walk across to the nearest numbered building gate (1–42).':[6,15,27,36].includes(n)?'A smaller door between its neighbours; check the signs on site.':'The building gates run from 1 to 42.'}</p>`);requestAnimationFrame(()=>snap('open'));return}
  const t=v.toLowerCase();const hits=places.filter(p=>(p.name+' '+(p.short||'')+' '+p.art).toLowerCase().includes(t));
  if(hits.length===1){pickPlace(places.indexOf(hits[0]));return}
  if(mview!=='city')switchView('city',true);psel=null;mode='lm';paint();swapIn(`<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">${hits.length?hits.length+' matches':'No matches'}</h3><span class="small muted">${hits.length?'Tap one to fly there':'Try Quba, Uhud, Baqi or a gate number'}</span></div><button class="x press" data-close aria-label="Close">×</button></div></div>${pListHTML(hits)}`);requestAnimationFrame(()=>snap('open'))},280)});
