@@ -127,6 +127,12 @@ main{position:relative;overflow:hidden}
 .sh-in{flex:1;overflow:hidden;padding:0 16px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 .sheet.full .sh-in,.sheet.open .sh-in{overflow-y:auto}
 .peek{touch-action:none}
+.row2.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;margin-right:-16px;padding-right:16px}
+.hs::-webkit-scrollbar{display:none}
+.hs .btn{flex:none}
+.sheet.mini .sh-head{cursor:pointer}
+.sheet .sh-in>.cnt>*:not(.peek){transition:opacity .25s}
+.sheet.mini .sh-in>.cnt>*:not(.peek),.sheet.mini .peek>*:not(.sh-head){opacity:0}
 .grab,.peek{user-select:none;-webkit-user-select:none}
 body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .cnt{padding-bottom:4px}
@@ -636,32 +642,37 @@ const EN=()=>mview==='city'?CE:ME;
 
 /* ================= sheet ================= */
 let sel=null,psel=null,filt='all',cf='all',route=false,state='peek',mode='home';
+let rest='peek';try{if(localStorage.getItem('mz-rest')==='mini')rest='mini'}catch(_){}
+function setRest(v){rest=v;try{localStorage.setItem('mz-rest',v)}catch(_){}}
 function region(st,svg){const top=$('#top').offsetHeight+10;const Hh=H(svg||city);const bottom=Hh-sheetVis(st??state)-10;return{l:14,r:W(svg||city)-14,t:top,b:Math.max(top+80,bottom)}}
 function sheetH(){return sheet.offsetHeight}
 function peekVis(){const p=sh.querySelector('.peek');return(p?p.offsetHeight+(p.offsetTop||0):90)+$('#grab').offsetHeight+18}
 function openVis(){const c=(sh.firstElementChild?sh.firstElementChild.offsetHeight:0)+$('#grab').offsetHeight+22;return Math.min(Math.max(c,peekVis()),Math.round(main.clientHeight*.58))}
-function sheetVis(st){return st==='full'?sheetH():st==='open'?openVis():peekVis()}
+function miniVis(){const h=sh.querySelector('.sh-head');return(h?h.offsetHeight:44)+$('#grab').offsetHeight+16+(parseFloat(getComputedStyle(sheet).paddingBottom)||0)}
+function sheetVis(st){return st==='full'?sheetH():st==='open'?openVis():st==='mini'?Math.min(miniVis(),peekVis()):peekVis()}
 function ty(st){return sheetH()-sheetVis(st)}
-function snap(st,animate=true){state=st;sheet.classList.toggle('anim',animate&&!RM);sheet.classList.toggle('full',st==='full');sheet.classList.toggle('open',st==='open');
+function snap(st,animate=true){state=st;sheet.classList.toggle('anim',animate&&!RM);sheet.classList.toggle('full',st==='full');sheet.classList.toggle('open',st==='open');sheet.classList.toggle('mini',st==='mini');
  sheet.style.transform=`translateY(${ty(st)}px)`;$('#scrim').classList.toggle('on',st==='full');$('#top').classList.toggle('hide',st==='full');{const z=$('#zoom');z.style.top=($('#top').offsetHeight+8)+'px';z.classList.toggle('hide',st==='full'||z.offsetTop+z.offsetHeight>main.clientHeight-sheetVis(st)-8)}
  $('#scale').style.bottom=(sheetVis(st)+10)+'px';$('#scale').style.opacity=mview==='city'&&st!=='full'?1:0;if(st!=='full')sh.scrollTop=0}
 let drag=null;
 function dStart(e){if(e.button>0||drag)return;addEventListener('pointermove',dMove);addEventListener('pointerup',dEnd);addEventListener('pointercancel',dEnd);drag={y:e.clientY,ty0:ty(state),cur:ty(state),v:0,lastY:e.clientY,lastT:performance.now(),moved:false,id:e.pointerId}}
 function dMove(e){if(!drag||e.pointerId!==drag.id)return;const dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dy)<6)return;
  if(!drag.moved){drag.moved=true;sheet.classList.remove('anim');document.body.classList.add('dragging')}
- const max=sheetH()-70;let n=drag.ty0+dy;if(n<0)n=n*.25;if(n>max)n=max+(n-max)*.25;drag.cur=n;sheet.style.transform=`translateY(${n}px)`;
+ const max=ty('mini');let n=drag.ty0+dy;if(n<0)n=n*.25;if(n>max)n=max+(n-max)*.25;drag.cur=n;sheet.style.transform=`translateY(${n}px)`;
  const now=performance.now();drag.v=(e.clientY-drag.lastY)/Math.max(1,now-drag.lastT);drag.lastY=e.clientY;drag.lastT=now}
 function dEnd(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;removeEventListener('pointermove',dMove);removeEventListener('pointerup',dEnd);removeEventListener('pointercancel',dEnd);document.body.classList.remove('dragging');if(!d.moved)return;
- const opts=mode==='home'?['peek','full']:['peek','open','full'];
+ const opts=mode==='home'?['mini','peek','full']:['mini','peek','open','full'];
  let best=opts.reduce((a,o)=>Math.abs(ty(o)-d.cur)<Math.abs(ty(a)-d.cur)?o:a,opts[0]);
  if(Math.abs(d.v)>.5){const sorted=opts.slice().sort((a,b)=>ty(b)-ty(a));const cur=sorted.findIndex(o=>ty(o)<=d.cur+1);const i=d.v<0?Math.min(sorted.length-1,Math.max(cur,0)):Math.max(0,(cur<0?sorted.length:cur)-1);best=sorted[i]}
- if(mode==='home'&&best==='full')renderHome(true);if(mode==='home'&&best==='peek'&&state==='full')renderHome(false);snap(best);buzz();
+ if(mode==='home'&&best==='full')renderHome(true);if(mode==='home'&&best!=='full'&&state==='full')renderHome(false,false);if(mode==='home'&&(best==='mini'||best==='peek'))setRest(best);snap(best);buzz();
  const sw=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',sw,{capture:true,once:true});setTimeout(()=>removeEventListener('click',sw,{capture:true}),50)}
 $('#grab').addEventListener('pointerdown',dStart);
-sh.addEventListener('pointerdown',e=>{if(e.target.closest('.peek')||state==='peek')dStart(e)});
-$('#grab').addEventListener('click',()=>{const order=mode==='home'?['peek','full']:['peek','open','full'];const n=order[(order.indexOf(state)+1)%order.length];if(mode==='home')renderHome(n==='full');snap(n)});
+sh.addEventListener('pointerdown',e=>{if(e.target.closest('.peek')||state==='peek'||state==='mini')dStart(e)});
+// tapping the collapsed bar opens it again
+sh.addEventListener('click',e=>{if(state!=='mini'||e.target.closest('button,a'))return;e.stopPropagation();if(mode==='home')setRest('peek');snap(mode==='home'?'peek':'open');buzz()},true);
+$('#grab').addEventListener('click',()=>{const order=mode==='home'?['mini','peek','full']:['mini','open','full'];let i=order.indexOf(state);if(i<0)i=0;const n=order[(i+1)%order.length];if(mode==='home'){renderHome(n==='full',false);if(n!=='full')setRest(n)}snap(n)});
 $('#grab').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#grab').click()}});
-$('#scrim').addEventListener('click',()=>{if(mode==='home')renderHome(false);snap('peek')});
+$('#scrim').addEventListener('click',()=>{if(mode==='home')renderHome(false);snap(mode==='home'?rest:'peek')});
 function swapIn(html,dir=0){sh.innerHTML=`<div class="cnt">${html}</div>`;if(RM)return;sh.firstElementChild.animate([{opacity:0,transform:`translate(${dir*24}px,${dir?0:10}px)`},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.22,.9,.24,1)'})}
 
 /* ---------- illustrations ---------- */
@@ -700,10 +711,10 @@ function pListHTML(list){return `<div class="glist">${list.map(p=>{const i=place
 function renderHome(withList,anim=true){mode='home';histOff();let html;
  if(mview==='city'){const vis=places.filter(shownP).sort((a,b)=>dist(a)-dist(b));const n=places.find(p=>p.id==='nabawi');
   html=`<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">Madinah al-Munawwarah</h3><div class="small muted">${withList?`${vis.length} places · nearest first from your hotel`:`Hotel → Haram ${travel(n)}`}</div></div></div>
-  ${withList?'':`<div class="row2"><button class="btn pri press" data-plist>List ${vis.length} places</button><button class="btn press" data-pi="${places.indexOf(places.find(p=>p.id==='hotel'))}">My hotel</button><button class="btn press" data-mv="masjid">Gate map</button></div>`}</div>${withList?pListHTML(vis):''}`}
+  ${withList?'':`<div class="row2 hs"><button class="btn pri press" data-plist>List ${vis.length} places</button><button class="btn press" data-pi="${places.indexOf(places.find(p=>p.id==='hotel'))}">My hotel</button><button class="btn press" data-mv="masjid">Gate map</button></div>`}</div>${withList?pListHTML(vis):''}`}
  else{const n=gates.filter(shownG).length;
   html=`<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">Masjid an-Nabawi</h3><div class="small muted">${withList?`${n} gates · tap one to see it`:'Tap a gate or landmark · pinch to zoom'}</div></div></div>
-  ${withList?'':`<div class="legend"><span><i style="background:var(--men)"></i>Men</span><span><i style="background:var(--wom)"></i>Women</span><span><i style="background:#3aa36f"></i>Green Dome</span><span><i style="background:#c9a227"></i>Rawdah</span><span><i style="background:#c0284f;border-radius:3px"></i>Outer gates 3xx</span></div><div class="row2"><button class="btn pri press" data-list>List ${n} gates</button><button class="btn press" data-route>Salam route</button><button class="btn press" data-l="inside">Old mosque</button><button class="btn press" data-hist>Mosque history</button><button class="btn press" data-mv="city">City map</button></div>`}</div>${withList?gListHTML():''}`}
+  ${withList?'':`<div class="legend"><span><i style="background:var(--men)"></i>Men</span><span><i style="background:var(--wom)"></i>Women</span><span><i style="background:#3aa36f"></i>Green Dome</span><span><i style="background:#c9a227"></i>Rawdah</span><span><i style="background:#c0284f;border-radius:3px"></i>Outer gates 3xx</span></div><div class="row2 hs"><button class="btn pri press" data-list>List ${n} gates</button><button class="btn press" data-route>Salam route</button><button class="btn press" data-l="inside">Old mosque</button><button class="btn press" data-hist>Mosque history</button><button class="btn press" data-mv="city">City map</button></div>`}</div>${withList?gListHTML():''}`}
  anim?swapIn(html):(sh.innerHTML=`<div class="cnt">${html}</div>`)}
 function placeHTML(i){const p=places[i];const vis=places.filter(shownP),k=vis.indexOf(p);const walkable=dist(p)<2.2;
  return `${artFor(p,i)}<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">${p.name}</h3><div class="facts"><span>${p.t==='hotel'?'Your hotel':p.t==='museum'?'Museum':p.t==='haram'?'Haram area':'Ziyarat'}</span><span>${travel(p)}</span></div></div><button class="x press" data-close aria-label="Close">×</button></div></div>
@@ -731,7 +742,7 @@ function pickPlace(i,dir=0){if(mview!=='city')switchView('city',true);const prev
 function showLM(k){const ei={prophet:1,ottoman:7,saudi1:8,fahd:9}[k];if(ei!==undefined)return showEra(ei);sel=null;mode='lm';paint();swapIn(k==='inside'?insideHTML():lmHTML(k));buzz();requestAnimationFrame(()=>{snap('open');const l=lms[k];if(l.x)ME.fly(ME.focus(l.x,l.y,l.span||320,'open'))})}
 const INSIDE=[['Places','chamber','fatimah','wives','suffah','rawdah','muballigh'],['Minbar & mihrabs','minbar','mnabawi','muthmani','msulay','mtahajjud'],['Pillars of the Rawdah','p_hannanah','p_aishah','p_tawbah','p_sarir','p_haras','p_wufud']];
 function insideHTML(){return `<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">Inside the old mosque</h3><div class="small muted">Zoom in to see the details · tap any item</div></div><button class="x press" data-close aria-label="Close">\u00d7</button></div></div>${INSIDE.map(([h,...ks])=>`<h3 style="margin:14px 0 0;font-size:16px">${h}</h3><div class="ilist">${ks.map(k=>`<button class="gi press" data-l="${k}"><span><strong>${lms[k].name}</strong><br><span class="small muted">${lms[k].sub||''}</span></span><span class="chev">\u203a</span></button>`).join('')}</div>`).join('')}<div class="row2"><button class="btn press" data-hist>Minbar & mihrab through the ages</button></div><p class="ref" style="margin-top:10px">Positions are schematic and approximate, after the classical descriptions of the mosque.</p>`}
-function closeDetail(){sel=null;psel=null;paint();renderHome(false);requestAnimationFrame(()=>snap('peek'))}
+function closeDetail(){sel=null;psel=null;paint();renderHome(false);requestAnimationFrame(()=>snap(rest))}
 function setF(f,re=true){filt=f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));paint();if(re&&mode==='home')renderHome(state==='full');requestAnimationFrame(()=>snap(state))}
 function setCF(f,re=true){cf=f;document.querySelectorAll('[data-cf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cf===f));paint();if(re&&mode==='home')renderHome(state==='full');requestAnimationFrame(()=>snap(state));
  if(re){const vis=places.filter(shownP);if(f==='haram')CE.fly(cityFitHaram());else if(vis.length){const xs=vis.map(p=>P(...p.ll));CE.fly(CE.target(Math.min(...xs.map(a=>a[0]))-40,Math.min(...xs.map(a=>a[1]))-60,Math.max(...xs.map(a=>a[0]))+40,Math.max(...xs.map(a=>a[1]))+30))}}}
@@ -824,7 +835,7 @@ async function switchView(v,quick){if(v===mview||switching)return;switching=true
  $('#cchips').hidden=v!=='city';$('#mchips').hidden=v!=='masjid';$('#zhot').style.display=v==='city'?'':'none';
  if(v==='masjid'){if(!quick){const[x,y]=P(...HARAM);await CE.fly(CE.focus(x,y,90),520)}mview='masjid';ME.vb=masjidFit(quick?'open':'peek');ME.set();city.classList.add('off');map.classList.remove('off')}
  else{mview='city';map.classList.add('off');city.classList.remove('off');if(!quick){const[x,y]=P(...HARAM);CE.vb=CE.focus(x,y,90);CE.set();setTimeout(()=>CE.fly(cityFitHaram('peek')),60)}}
- psel=null;sel=null;paint();if(!quick)renderHome(false);requestAnimationFrame(()=>snap(quick?state:'peek'));setTimeout(()=>switching=false,quick?0:400)}
+ psel=null;sel=null;paint();if(!quick)renderHome(false);requestAnimationFrame(()=>snap(quick?state:rest));setTimeout(()=>switching=false,quick?0:400)}
 document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{buzz();switchView(b.dataset.mv)}));
 
 /* ---------- map taps ---------- */
@@ -833,10 +844,11 @@ city.addEventListener('click',e=>{if(CE.moved>8)return;const el=document.element
  // tapping the Haram footprint while zoomed in opens the gate map
  const r=city.getBoundingClientRect(),s=CE.vb.w/W(city),X=CE.vb.x+(e.clientX-r.left)*s,Y=CE.vb.y+(e.clientY-r.top)*s,[hx,hy]=P(...HARAM);
  if(Math.abs(X-hx)<35&&Math.abs(Y-hy)<40&&CE.vb.w<500){switchView('masjid');return}
- if(mode!=='home')closeDetail();else if(state!=='peek'){renderHome(false);snap('peek')}});
+ if(mode!=='home')closeDetail();else homeTap()});
 city.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const p=e.target.closest('.pin');if(p){e.preventDefault();pickPlace(+p.dataset.p)}});
 map.addEventListener('click',e=>{if(ME.moved>8)return;const el=document.elementFromPoint(e.clientX,e.clientY)||e.target;const g=el.closest&&el.closest('.gd'),l=el.closest&&el.closest('.lm'),o=el.closest&&el.closest('.og');
- if(g)pickGate(+g.dataset.i);else if(o)showOut(+o.dataset.o);else if(l)showLM(l.dataset.l);else if(mode!=='home')closeDetail();else if(state!=='peek'){renderHome(false);snap('peek')}});
+ if(g)pickGate(+g.dataset.i);else if(o)showOut(+o.dataset.o);else if(l)showLM(l.dataset.l);else if(mode!=='home')closeDetail();else homeTap()});
+function homeTap(){if(state==='full'){renderHome(false);snap(rest)}else if(state==='peek'){setRest('mini');snap('mini')}}
 map.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const o=e.target.closest('.og');if(o){e.preventDefault();showOut(+o.dataset.o);return}const g=e.target.closest('.gd'),l=e.target.closest('.lm');if(g){e.preventDefault();pickGate(+g.dataset.i)}else if(l){e.preventDefault();showLM(l.dataset.l)}});
 function zoomBtn(f){const E=EN(),R=region(state,E.svg),s0={...E.vb};E.zoomAt(f,(R.l+R.r)/2,(R.t+R.b)/2,E.minW,E.maxW);const e={...E.vb};E.vb=s0;E.set();E.fly(e,300)}
 $('#zin').addEventListener('click',()=>zoomBtn(.6));
@@ -1021,7 +1033,7 @@ new ResizeObserver(()=>{if(cur==='map')resizeAll()}).observe(main);
 /* boot */
 paint();renderHome(false,false);go(location.hash.slice(1)||'map',true);
 requestAnimationFrame(()=>{$('#zoom').style.top=($('#top').offsetHeight+8)+'px';CE.lw=W(city);ME.lw=W(map);CE.vb=cityFitAll('peek');CE.set();ME.vb=masjidFit('peek');ME.set();snap('peek',false);
- if(!RM){sheet.style.transform='translateY(100%)';const t=cityFitHaram('peek');setTimeout(()=>{snap('peek');CE.fly(t,1400)},350)}else{CE.vb=cityFitHaram('peek');CE.set()}});
+ if(!RM){sheet.style.transform='translateY(100%)';const t=cityFitHaram('peek');setTimeout(()=>{snap(rest);CE.fly(t,1400)},350)}else{CE.vb=cityFitHaram('peek');CE.set()}});
 }
 </script>
 <script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
