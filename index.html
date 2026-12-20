@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Madinah Ziyarah guide</title>
-<meta name="claude:search" content="A phone-first, app-like guide for a Ziyarah visit to Madinah. A zoomable city map and a detailed gate map show the Prophet's Mosque with its true outline, 42 gates, courtyard gates and women's sections; zooming into the old mosque reveals the Rawdah, its pillars, the minbar, mihrabs and the blessed chamber, and an illustrated timeline traces each expansion since 622. Tabs hold sourced duas with longer forms and Malay translation, Rawdah timings and prayer times.">
+<meta name="claude:search" content="A phone-first, app-like guide for a Ziyarah visit to Madinah. One zoomable map runs from the whole city down into the Prophet's Mosque: as you zoom in, its 42 gates, courtyard gates and women's sections appear at their true places; zooming into the old mosque reveals the Rawdah, its pillars, the minbar, mihrabs and the blessed chamber, and an illustrated timeline traces each expansion since 622. Tabs hold sourced duas with longer forms and Malay translation, Rawdah timings and prayer times.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f4d3a">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -18,9 +18,9 @@
 <style>
 :root{color-scheme:light dark;--bg:var(--ld0);--ink:var(--ld1);--soft:var(--ld2);--g:#0f4d3a;--g2:var(--ld3);--gold:var(--ld4);--line:var(--ld5);--card:var(--ld6);--mapbg:var(--ld7);--men:#2f6fb0;--wom:#b03a74}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root{--ld0:#ffffff;--ld1:#14211c;--ld2:#55665e;--ld3:#e7f0ea;--ld4:#a8801a;--ld5:#dbe3de;--ld6:#f5f8f6;--ld7:#efeadc;--ld8:#efe5cf;--ld9:#57504a;--ld10:#b9744f;--ld11:#7fae6a;--ld12:#ffffff;--ld13:#d9cdb2;--ld14:#e6dac0;--ld15:#ddcfb2;--ld16:#8a7b5c;--ld17:#8b4a2c;--ld18:#9cc3b4;--ld19:#fff6dc;--ld20:#f7f4ec;--ld21:#d8ceb5;--ld22:#a39778;--ld23:#b9ad90;--ld24:#e9e4d8;--ld25:#bdb39b;--ld26:#d9c9a0;--ld27:#cfdcd2;--ld28:#a89f88;--lg:#0f4d3a;--br:#7d5a2e;--pk:#b03a74;--rd:#b23a3a;--umb:#fbfaf6;--umbs:#c9bfa6;--p1:#cbbd9b;--p2:#e9e4d8;--p3:#d9c9a0;--bldc:#0f4d3a;--grill:#a8801a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ld0:#0b1713;--ld1:#e9efe9;--ld2:#a9b8b0;--ld3:#16301f;--ld4:#d8b54a;--ld5:#25402f;--ld6:#11231b;--ld7:#14201b;--ld8:#1a1d17;--ld9:#0c0c0b;--ld10:#7a4a33;--ld11:#2f5a35;--ld12:#3a3f38;--ld13:#111;--ld14:#22261f;--ld15:#2a2f27;--ld16:#9a9a88;--ld17:#d39a78;--ld18:#2b5248;--ld19:#4a4a3a;--ld20:#3a3d36;--ld21:#3b3a32;--ld22:#555;--ld23:#5a5a4e;--ld24:#4a4e45;--ld25:#222;--ld26:#5a5340;--ld27:#3f4d44;--ld28:#777;--lg:#7fd3a6;--br:#d9b98a;--pk:#ec9ac2;--rd:#f29090;--umb:#2c322b;--umbs:#4a5145;--p1:#4d4636;--p2:#3a3f37;--p3:#5a5340;--bldc:#5fbf8f;--grill:#d8b54a}}
-:root[data-theme=dark]{--ld0:#0b1713;--ld1:#e9efe9;--ld2:#a9b8b0;--ld3:#16301f;--ld4:#d8b54a;--ld5:#25402f;--ld6:#11231b;--ld7:#14201b;--ld8:#1a1d17;--ld9:#0c0c0b;--ld10:#7a4a33;--ld11:#2f5a35;--ld12:#3a3f38;--ld13:#111;--ld14:#22261f;--ld15:#2a2f27;--ld16:#9a9a88;--ld17:#d39a78;--ld18:#2b5248;--ld19:#4a4a3a;--ld20:#3a3d36;--ld21:#3b3a32;--ld22:#555;--ld23:#5a5a4e;--ld24:#4a4e45;--ld25:#222;--ld26:#5a5340;--ld27:#3f4d44;--ld28:#777;--lg:#7fd3a6;--br:#d9b98a;--pk:#ec9ac2;--rd:#f29090;--umb:#2c322b;--umbs:#4a5145;--p1:#4d4636;--p2:#3a3f37;--p3:#5a5340;--bldc:#5fbf8f;--grill:#d8b54a}
+:root{--ld0:#ffffff;--ld1:#14211c;--ld2:#55665e;--ld3:#e7f0ea;--ld4:#a8801a;--ld5:#dbe3de;--ld6:#f5f8f6;--ld7:#efeadc;--ld8:#efe5cf;--ld9:#57504a;--ld10:#b9744f;--ld11:#7fae6a;--ld12:#ffffff;--ld13:#d9cdb2;--ld14:#e6dac0;--ld15:#ddcfb2;--ld16:#8a7b5c;--ld17:#8b4a2c;--ld18:#9cc3b4;--ld19:#fff6dc;--ld20:#f7f4ec;--ld21:#d8ceb5;--ld22:#a39778;--ld23:#b9ad90;--ld24:#e9e4d8;--ld25:#bdb39b;--ld26:#d9c9a0;--ld27:#cfdcd2;--ld28:#a89f88;--lg:#0f4d3a;--br:#7d5a2e;--pk:#b03a74;--rd:#b23a3a;--umb:#fbfaf6;--umbs:#c9bfa6;--p1:#cbbd9b;--p2:#e9e4d8;--p3:#d9c9a0;--bldc:#0f4d3a;--grill:#a8801a;--plz:#f7f4ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ld0:#0b1713;--ld1:#e9efe9;--ld2:#a9b8b0;--ld3:#16301f;--ld4:#d8b54a;--ld5:#25402f;--ld6:#11231b;--ld7:#14201b;--ld8:#1a1d17;--ld9:#0c0c0b;--ld10:#7a4a33;--ld11:#2f5a35;--ld12:#3a3f38;--ld13:#111;--ld14:#22261f;--ld15:#2a2f27;--ld16:#9a9a88;--ld17:#d39a78;--ld18:#2b5248;--ld19:#4a4a3a;--ld20:#3a3d36;--ld21:#3b3a32;--ld22:#555;--ld23:#5a5a4e;--ld24:#4a4e45;--ld25:#222;--ld26:#5a5340;--ld27:#3f4d44;--ld28:#777;--lg:#7fd3a6;--br:#d9b98a;--pk:#ec9ac2;--rd:#f29090;--umb:#2c322b;--umbs:#4a5145;--p1:#4d4636;--p2:#3a3f37;--p3:#5a5340;--bldc:#5fbf8f;--grill:#d8b54a;--plz:#2e322b}}
+:root[data-theme=dark]{--ld0:#0b1713;--ld1:#e9efe9;--ld2:#a9b8b0;--ld3:#16301f;--ld4:#d8b54a;--ld5:#25402f;--ld6:#11231b;--ld7:#14201b;--ld8:#1a1d17;--ld9:#0c0c0b;--ld10:#7a4a33;--ld11:#2f5a35;--ld12:#3a3f38;--ld13:#111;--ld14:#22261f;--ld15:#2a2f27;--ld16:#9a9a88;--ld17:#d39a78;--ld18:#2b5248;--ld19:#4a4a3a;--ld20:#3a3d36;--ld21:#3b3a32;--ld22:#555;--ld23:#5a5a4e;--ld24:#4a4e45;--ld25:#222;--ld26:#5a5340;--ld27:#3f4d44;--ld28:#777;--lg:#7fd3a6;--br:#d9b98a;--pk:#ec9ac2;--rd:#f29090;--umb:#2c322b;--umbs:#4a5145;--p1:#4d4636;--p2:#3a3f37;--p3:#5a5340;--bldc:#5fbf8f;--grill:#d8b54a;--plz:#2e322b}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,Amiri,sans-serif;overflow:hidden}
@@ -75,7 +75,7 @@ main{position:relative;overflow:hidden}
 #map .gd.sel circle{stroke:var(--gold);stroke-width:4}
 #map .gd text{fill:#fff;font-weight:700}
 #map.hist .gd,#map.hist .og,#map.hist #route{opacity:.2}
-#map .gd{transform-box:fill-box;transform-origin:center;transition:transform .3s}#map.zoomed .gd{transform:scale(.35)}
+#map:not(.z1) text,#map:not(.z1) .gd,#map:not(.z1) #oldd,#map:not(.z1) #route,#map:not(.z2) .og{display:none}
 #map path,#map rect,#map circle,#map line{vector-effect:non-scaling-stroke}
 #map [stroke-dasharray]:not(#route){stroke-dasharray:5 4}
 #oldd [stroke-dasharray]{stroke-dasharray:4 3}
@@ -164,10 +164,8 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .scale i{display:block;height:5px;border:2px solid var(--soft);border-top:0;margin-top:2px}
 </style>
 <section class="view" id="v-map" aria-label="Map">
- <svg id="city" class="mp" role="img" aria-label="Illustrated map of Madinah, north at top"></svg>
- <svg id="map" class="mp off" role="img" aria-label="Schematic map of Masjid an-Nabawi, north at top"></svg>
+ <svg id="city" class="mp" role="img" aria-label="Illustrated map of Madinah with Masjid an-Nabawi, north at top. Zoom in on the mosque for its gates."></svg>
  <div class="top" id="top">
-  <div class="seg" id="seg"><i></i><button data-mv="city" aria-pressed="true">Madinah city</button><button data-mv="masjid" aria-pressed="false">Masjid gates</button></div>
   <div class="search" id="sbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Search a place or gate number" aria-label="Search a place or gate number" autocomplete="off"><button class="clr" id="qclr" aria-label="Clear search">×</button></div>
   <div class="chips" id="cchips" role="group" aria-label="City filters">
    <button class="press" data-cf="all" aria-pressed="true">All places</button>
@@ -447,7 +445,7 @@ const lms={
  hotel:{name:'Your hotel',x:596,y:-109,txt:'Grand Plaza Al Madina, Zayd bin Thabit St, about 0.5 km north-east, roughly 7 minutes’ walk. The red dashes show the usual way: cross King Fahd Road to outer gate 339 (338 is next to it), then cross the Northern Courtyard to the King Fahd gate (20–22).'}
 };
 
-const map=$('#map'),city=$('#city'),sheet=$('#sheet'),sh=$('#sh'),main=$('main');
+const map=document.createElementNS(ns,'g');map.id='map';const city=$('#city'),sheet=$('#sheet'),sh=$('#sh'),main=$('main');
 const umb=()=>{let u='';for(let x=40;x<=750;x+=30)for(let y=26;y<=645;y+=30){if(x>140&&x<644&&y>140&&y<426)continue;if(x>320&&x<580&&y<482&&y>140)continue;if(x>330&&x<470&&y>50&&y<90)continue;if(x>220&&x<380&&y>600&&y<645)continue;if((x<100||x>670)&&y>130&&y<380)continue;if(x>632&&y>372)continue;if(x>350&&x<446&&y>532&&y<566)continue;u+=`<g transform="translate(${x} ${y})" opacity=".55"><circle r="9" fill="var(--umb)" stroke="var(--umbs)" stroke-width=".8"/><path d="M-9 0H9M0-9V9M-6.4-6.4 6.4 6.4M-6.4 6.4 6.4-6.4" stroke="var(--umbs)" stroke-width=".6"/></g>`}return u};
 const BLD='M604.2 411.4L443.9 411.4L443.9 464.4L339.2 464.4L339.2 411.4L178.8 411.4L162.5 390.4L162.5 171.2L178.8 154.8L604.2 154.8L621.9 171.2L621.9 390.4Z';
 map.innerHTML=`
@@ -455,7 +453,7 @@ map.innerHTML=`
 <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c9a227"/></marker></defs>
 <g fill="var(--road)" stroke="var(--roadc)" stroke-width="2"><rect x="-180" y="-46" width="1480" height="26"/><rect x="-180" y="708" width="940" height="24"/><rect x="788" y="-46" width="24" height="395"/><rect x="-140" y="462" width="160" height="20"/></g>
 <g font-size="10" font-weight="600" opacity=".6" text-anchor="middle"><text x="392" y="-29">King Fahd Road</text><text x="392" y="724">Abu Ayyub al-Ansari Road</text><text x="-90" y="476">As-Salam Rd</text><text transform="translate(804 170) rotate(90)">King Abdulaziz Road</text></g>
-<path d="M633.7 655.5L21.8 655.5L21.8 10.8L761.3 10.8L761.3 370.8L653.3 397L633.7 416.6Z" fill="url(#tile)" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="6 6"/>
+<path d="M633.7 655.5L21.8 655.5L21.8 10.8L761.3 10.8L761.3 370.8L653.3 397L633.7 416.6Z" fill="var(--plz)"/><path d="M633.7 655.5L21.8 655.5L21.8 10.8L761.3 10.8L761.3 370.8L653.3 397L633.7 416.6Z" fill="url(#tile)" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="6 6"/>
 ${umb()}
 <g font-size="12" opacity=".6" text-anchor="middle" font-style="italic" style="paint-order:stroke;stroke:var(--sand);stroke-width:3px"><text x="392" y="70">Northern Courtyard</text><text x="300" y="625">Southern Courtyard</text><text transform="translate(80 300) rotate(-90)">Western Courtyard</text><text transform="translate(705 200) rotate(90)">Eastern Courtyard</text></g>
 <g class="lm" data-l="baqi" tabindex="0" role="button" aria-label="Jannat al-Baqi"><path d="M769 657L769 628L748 628L712 564L650 552L651 404L858 342L1259 316L1276 324L1283 337L1275 446L1239 561L1216 603L1152 689L1072 768L936 667L884 659Z" fill="#a89f88" fill-opacity=".4" stroke="#7d7461" stroke-opacity=".5"/><text x="960" y="512" text-anchor="middle" font-size="16" font-weight="700">Jannat al-Baqi</text><text x="960" y="530" text-anchor="middle" font-size="10" opacity=".7">Cemetery of Madinah</text></g>
@@ -471,18 +469,18 @@ ${umb()}
 <g class="lm lo" data-l="dome" tabindex="0" role="button" aria-label="Green Dome"><circle cx="428" cy="440" r="7" fill="#3aa36f"/><path d="M424 442q4-9 8 0z" fill="#8fe0b4"/></g>
 <g class="lm" data-l="rentry" tabindex="0" role="button" aria-label="Rawdah entrance for men and women"><circle cx="488" cy="440" r="7" fill="#c9a227" stroke="var(--bg)" stroke-width="1.5"/><path d="M485 440h6m-3-3 3 3-3 3" stroke="#2b2205" stroke-width="1.4" fill="none"/><text x="498" y="443" font-size="8" font-weight="700">Rawdah entrance</text></g>
 <g class="lm" data-l="salam" tabindex="0" role="button" aria-label="Men's salam entrance"><rect x="355" y="539" width="86" height="18" rx="9" fill="#c9a227" fill-opacity=".25" stroke="#c9a227"/><text x="398" y="551" text-anchor="middle" font-size="8" font-weight="700">Men’s salam entrance</text></g>
-<g class="lm" data-l="ghamamah" tabindex="0" role="button" aria-label="Masjid al-Ghamamah"><circle cx="-77" cy="643" r="9" fill="#7d6a3a"/><text x="-65" y="647" font-size="10" font-weight="600">Ghamamah</text></g><g class="lm" data-l="abubakrm" tabindex="0" role="button" aria-label="Masjid Abu Bakr"><circle cx="-112" cy="600" r="6" fill="#7d6a3a"/><text x="-102" y="603" font-size="9" font-weight="600">Abu Bakr mosque</text></g><g class="lm" data-l="alim" tabindex="0" role="button" aria-label="Masjid Ali ibn Abi Talib"><circle cx="-144" cy="505" r="6" fill="#7d6a3a"/><text x="-134" y="508" font-size="9" font-weight="600">Ali mosque</text></g>
+<g class="lm" data-l="abubakrm" tabindex="0" role="button" aria-label="Masjid Abu Bakr"><circle cx="-112" cy="600" r="6" fill="#7d6a3a"/><text x="-102" y="603" font-size="9" font-weight="600">Abu Bakr mosque</text></g><g class="lm" data-l="alim" tabindex="0" role="button" aria-label="Masjid Ali ibn Abi Talib"><circle cx="-144" cy="505" r="6" fill="#7d6a3a"/><text x="-134" y="508" font-size="9" font-weight="600">Ali mosque</text></g>
 <g class="lm" data-l="seerah" tabindex="0" role="button" aria-label="Seerah museum"><rect x="160" y="676" width="12" height="12" rx="2" fill="#7d6a3a"/><text x="177" y="686" font-size="10" font-weight="600">Seerah museum</text></g>
-<path d="M596 -109L606 -20L612 8L470 128L424 150" fill="none" stroke="#b23a3a" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round" opacity=".8"/><text x="630" y="-62" font-size="9" font-weight="700" style="fill:var(--rd)">~7 min walk</text><g class="lm" data-l="hotel" tabindex="0" role="button" aria-label="Your hotel"><circle cx="596" cy="-109" r="10" fill="#b23a3a"/><path d="M591 -105v-6l5-3 5 3v6" fill="none" stroke="#fff" stroke-width="1.6"/><text x="610" y="-105" font-size="10" font-weight="700">Your hotel</text></g>
-${Object.entries(OP).map(([n,[x,y]])=>`<g class="og" data-o="${n}" tabindex="0" role="button" aria-label="Outer gate ${n}"><rect x="${x-10}" y="${y-6}" width="20" height="12" rx="3" fill="${ocol[oside(+n)]}"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="7.5">${n}</text></g>`).join('')}
+<path d="M596 -109L606 -20L612 8L470 128L424 150" fill="none" stroke="#b23a3a" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round" opacity=".8"/><text x="630" y="-62" font-size="9" font-weight="700" style="fill:var(--rd)">~7 min walk</text>
+${Object.entries(OP).map(([n,[x,y]])=>`<g class="og" data-o="${n}" tabindex="0" role="button" aria-label="Outer gate ${n}" transform="translate(${x} ${y})"><g class="gs"><rect x="-10" y="-6" width="20" height="12" rx="3" fill="${ocol[oside(+n)]}"/><text y="3" text-anchor="middle" font-size="7.5">${n}</text></g></g>`).join('')}
 <g class="hi" id="oldd"><path d="M370 447H418" stroke="var(--br)" stroke-width="1" stroke-dasharray="1.4 1"/><text x="370.6" y="452.8" font-size="1.4" font-weight="600" style="fill:var(--lg)">↑ Prophet’s ﷺ qibla wall, 2–17 AH (approx.)</text><g class="lm" data-l="wives" tabindex="0" role="button" aria-label="Sites of the wives’ rooms"><rect x="418.5" y="398" width="22" height="7" fill="#fff" fill-opacity=".2" stroke="var(--br)" stroke-width="1" stroke-dasharray="1 .8"/><text x="429.5" y="402.2" text-anchor="middle" font-size="1.6" font-weight="600">Wives’ rooms (sites)</text></g><g class="lm" data-l="suffah" tabindex="0" role="button" aria-label="As-Suffah platform"><rect x="420" y="406.5" width="19" height="5" rx=".6" fill="var(--p1)" stroke="var(--br)" stroke-width=".3"/><text x="429.5" y="409.7" text-anchor="middle" font-size="1.8" font-weight="700">As-Suffah</text></g><g class="lm" data-l="muballigh" tabindex="0" role="button" aria-label="Muballigh platform"><rect x="393" y="424" width="9" height="3.6" fill="var(--p1)" stroke="var(--br)" stroke-width=".3"/><text x="397.5" y="426.4" text-anchor="middle" font-size="1.2" font-weight="600">Muballigh platform</text></g><g class="lm" data-l="chamber" tabindex="0" role="button" aria-label="The blessed chamber"><rect x="418" y="418" width="23" height="35" fill="#fff" fill-opacity=".06" stroke="var(--grill)" stroke-width="1.6"/><rect x="419.5" y="419" width="20" height="5.5" fill="var(--p3)" stroke="var(--br)" stroke-width="1" stroke-dasharray="1 .6"/><path d="M421 450H438V431L429.5 426L421 431Z" fill="var(--p2)" stroke="var(--br)" stroke-width="1.2"/><g fill="var(--br)"><rect x="422.5" y="443.6" width="5.5" height="1.5" rx=".5"/><rect x="424.5" y="441" width="5.5" height="1.5" rx=".5"/><rect x="426.5" y="438.4" width="5.5" height="1.5" rx=".5"/></g><text x="425.3" y="447.4" text-anchor="middle" font-size="1.2" font-weight="600">The Prophet ﷺ</text><text x="432.5" y="443.8" text-anchor="middle" font-size="1.2" font-weight="600">Abu Bakr</text><text x="434" y="436.6" text-anchor="middle" font-size="1.2" font-weight="600">Umar</text><g fill="#3aa36f" stroke="#c9a227" stroke-width=".35"><circle cx="424" cy="453" r="1.15"/><circle cx="429.5" cy="453" r=".85"/><circle cx="434" cy="453" r=".85"/></g><text x="429.5" y="433" text-anchor="middle" font-size="1.5" font-weight="700">Blessed chamber</text></g><g class="lm" data-l="fatimah" tabindex="0" role="button" aria-label="Site of Fatimah’s house"><rect x="419.5" y="419" width="20" height="5.5" fill="#fff" fill-opacity=".01"/><text x="429.5" y="422.6" text-anchor="middle" font-size="1.4" font-weight="600">Fatimah’s house (site)</text></g><g class="lm" data-l="mtahajjud" tabindex="0" role="button" aria-label="Mihrab at-Tahajjud"><path d="M427.5 418v-2.4a2 2 0 0 1 4 0v2.4z" fill="#c9a227" stroke="#7d5a2e" stroke-width=".3"/><text x="429.5" y="414.6" text-anchor="middle" font-size="1.4" font-weight="600">Mihrab at-Tahajjud</text></g><g class="lm" data-l="minbar" tabindex="0" role="button" aria-label="The minbar"><path d="M386 448.4h4.4v-6.4h-1.4v1.6h-1.4v1.6h-1.6z" fill="#6b4a2b" stroke="#fff" stroke-width=".3"/><text x="388" y="441" text-anchor="middle" font-size="1.7" font-weight="700">Minbar</text></g><g class="lm" data-l="mnabawi" tabindex="0" role="button" aria-label="Mihrab an-Nabawi"><path d="M396 447v-2.4a2 2 0 0 1 4 0v2.4z" fill="#c9a227" stroke="#7d5a2e" stroke-width=".3"/><text x="398" y="450" text-anchor="middle" font-size="1.4" font-weight="600">Mihrab an-Nabawi</text></g><g class="lm" data-l="msulay" tabindex="0" role="button" aria-label="Mihrab Sulaymani"><path d="M379 447v-2.4a2 2 0 0 1 4 0v2.4z" fill="#c9a227" stroke="#7d5a2e" stroke-width=".3"/><text x="381" y="450" text-anchor="middle" font-size="1.4" font-weight="600">Mihrab Sulaymani</text></g><g class="lm" data-l="muthmani" tabindex="0" role="button" aria-label="Mihrab Uthmani"><path d="M403 464.4v-2.4a2 2 0 0 1 4 0v2.4z" fill="#c9a227" stroke="#7d5a2e" stroke-width=".3"/><text x="411" y="461" text-anchor="middle" font-size="1.4" font-weight="700">Mihrab Uthmani · imam</text></g><text x="402" y="434.8" text-anchor="middle" font-size="2.2" font-weight="700" style="fill:var(--lg)">Rawdah</text><g class="lm" data-l="p_hannanah" tabindex="0" role="button" aria-label="Pillar of Hannanah"><circle cx="400.8" cy="444.6" r=".85" fill="#fff" stroke="#3aa36f" stroke-width=".45"/><text x="400.8" y="446.70000000000005" text-anchor="middle" font-size="1.15" font-weight="600">Hannanah</text></g><g class="lm" data-l="p_aishah" tabindex="0" role="button" aria-label="Pillar of Aishah"><circle cx="406" cy="440.5" r=".85" fill="#fff" stroke="#3aa36f" stroke-width=".45"/><text x="406" y="442.6" text-anchor="middle" font-size="1.15" font-weight="600">Aishah</text></g><g class="lm" data-l="p_tawbah" tabindex="0" role="button" aria-label="Pillar of Tawbah"><circle cx="411.5" cy="440.5" r=".85" fill="#fff" stroke="#3aa36f" stroke-width=".45"/><text x="411.5" y="442.6" text-anchor="middle" font-size="1.15" font-weight="600">Tawbah</text></g><g class="lm" data-l="p_sarir" tabindex="0" role="button" aria-label="Pillar of Sarir"><circle cx="415.8" cy="445" r=".85" fill="#fff" stroke="#3aa36f" stroke-width=".45"/><text x="415.8" y="447.1" text-anchor="middle" font-size="1.15" font-weight="600">Sarir</text></g><g class="lm" data-l="p_haras" tabindex="0" role="button" aria-label="Pillar of Haras"><circle cx="415.8" cy="438.2" r=".85" fill="#fff" stroke="#3aa36f" stroke-width=".45"/><text x="415.8" y="440.3" text-anchor="middle" font-size="1.15" font-weight="600">Haras</text></g><g class="lm" data-l="p_wufud" tabindex="0" role="button" aria-label="Pillar of Wufud"><circle cx="415.8" cy="433.6" r=".85" fill="#fff" stroke="#3aa36f" stroke-width=".45"/><text x="415.8" y="435.70000000000005" text-anchor="middle" font-size="1.15" font-weight="600">Wufud</text></g><text x="429.5" y="457.6" text-anchor="middle" font-size="1.25" font-weight="600" style="fill:var(--br)">Salam corridor · windows: Prophet ﷺ, Abu Bakr, Umar</text></g>
 <g id="eras" style="pointer-events:none"></g>
 <path id="route" class="ants" d="M398 539L336 500L333 470L345 455L436 455L444 456" fill="none" stroke="#c9a227" stroke-width="3.5" stroke-dasharray="8 6" marker-mid="url(#ar)" marker-end="url(#ar)" opacity="0"/>
-<g font-size="11" font-weight="700"><text x="-140" y="-100" text-anchor="middle">N</text><path d="M-140 -94 -146 -80 -140 -84 -134 -80z" fill="currentColor"/></g>
+
 <text x="392" y="750" text-anchor="middle" font-size="10" opacity=".7">▼ Qibla (south) · simplified from the official courtyard map</text>`;
 map.insertAdjacentHTML('beforeend','<circle id="pulse" cx="0" cy="0" r="10"/>');
 gates.forEach((g,i)=>{const a=document.createElementNS(ns,'g');a.setAttribute('class','gd');a.setAttribute('tabindex','0');a.setAttribute('role','button');a.setAttribute('aria-label','Gate '+g.n+', '+g.name);a.dataset.i=i;
- a.innerHTML=`<circle cx="${g.x}" cy="${g.y}" r="8.5" fill="${col[g.who]}" stroke="var(--bg)" stroke-width="1.5"/><text x="${g.x}" y="${g.y+3}" text-anchor="middle" font-size="${g.n.length>1?8:9}">${g.n}</text>`;map.appendChild(a)});
+ a.setAttribute('transform',`translate(${g.x} ${g.y})`);a.innerHTML=`<g class="gs"><circle r="8.5" fill="${col[g.who]}" stroke="var(--bg)" stroke-width="1.5"/><text y="3" text-anchor="middle" font-size="${g.n.length>1?8:9}">${g.n}</text></g>`;map.appendChild(a)});
 
 /* ================= geography ================= */
 const LON0=39.55,LAT0=24.565,KX=10130,KY=11060; // 1 unit = 10 m
@@ -498,9 +496,9 @@ const gq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponen
 
 /* places on the city map: type = haram | ziyarat | museum | hotel ; min = show when view narrower than (units) */
 const places=[
- {id:'nabawi',name:'Masjid an-Nabawi',ll:[24.4683,39.6111],t:'haram',art:'nabawi',q:'Al Masjid an Nabawi',big:1,txt:'The Prophet\u2019s Mosque ﷺ, home of the Rawdah and the Green Dome. Switch to the gate map to find your entrance.'},
+ {id:'nabawi',name:'Masjid an-Nabawi',ll:[24.4683,39.6111],t:'haram',art:'nabawi',q:'Al Masjid an Nabawi',big:1,max:60,txt:'The Prophet\u2019s Mosque ﷺ, home of the Rawdah and the Green Dome. Switch to the gate map to find your entrance.'},
  {id:'hotel',name:'Grand Plaza Al Madina',short:'Your hotel',ll:HOTEL,t:'hotel',min:1000,art:'hotel',q:'Grand Plaza Al Madina Hotel Madinah',txt:'Your base: 5 Zayd bin Thabit St, in the north central area, listed about 0.6 km from the mosque. Guests mention courtyard gates 338/339 as the nearest way in. Pin is approximate; use Google Maps for the exact door.'},
- {id:'baqi',name:'Jannat al-Baqi',ll:[24.4672,39.6166],t:'haram',art:'baqi',q:'Jannat al-Baqi',min:900,txt:'The cemetery of Madinah: Companions, the Prophet\u2019s ﷺ wives and daughters, Uthman ibn Affan. Men can enter for short windows, usually after Fajr and after Asr.',duas:1},
+ {id:'baqi',name:'Jannat al-Baqi',ll:[24.4672,39.6166],t:'haram',art:'baqi',q:'Jannat al-Baqi',min:900,max:60,txt:'The cemetery of Madinah: Companions, the Prophet\u2019s ﷺ wives and daughters, Uthman ibn Affan. Men can enter for short windows, usually after Fajr and after Asr.',duas:1},
  {id:'ghamamah',name:'Masjid al-Ghamamah',ll:[24.4658,39.6070],t:'haram',art:'ghamamah',q:'Masjid Al Ghamamah Madinah',min:420,txt:'Where the Prophet ﷺ prayed Eid and the rain prayer. The small mosques of Abu Bakr, Umar and Ali stand close by.'},
  {id:'safiyyah',name:'As-Safiyyah Museum & Park',ll:[24.4640,39.6106],t:'museum',art:'safiyyah',q:'Al Safiyyah Museum and Park Madinah',min:420,txt:'Garden and museum south of the Haram, home of the Khair al-Khalq museum on the Prophet\u2019s ﷺ life.'},
  {id:'abudharr',name:'Masjid Abu Dharr',ll:[24.4757,39.6146],t:'haram',art:'small',q:'Masjid Abu Dhar Madinah',min:600,txt:'Also called Masjid al-Sajdah, linked to a long prostration of the Prophet ﷺ. A short walk north of your hotel.'},
@@ -556,7 +554,7 @@ ${roads.map(r=>`<path d="${pth(r.p,false)}" fill="none" stroke="var(--roadc)" st
 ${roads.map(r=>`<path d="${pth(r.p,false)}" fill="none" stroke="var(--road)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
 <path d="${smooth(ring1)}" fill="none" stroke="var(--roadc)" stroke-width="8"/><path d="${smooth(ring1)}" fill="none" stroke="var(--ld19)" stroke-width="5.5"/>
 <path d="${pth(walk,false)}" fill="none" stroke="#3aa36f" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
-<g id="haramArt">${haramDetail()}</g>`;
+<g id="haramArt"></g>`;
  return s}
 /* Haram at city scale: same geometry as the gate map (U units), placed with the OpenStreetMap outline of the mosque */
 const U2L=(X,Y)=>[24.46996-(Y-154.8)/309.6*0.00263,39.60911+(X-162.5)/459.4*0.00412];
@@ -568,23 +566,13 @@ const WALK=[[596,-109],[606,-20],[612,8],[470,128],[424,150]];
 const upath=(pts,close=true)=>pts.map((p,i)=>{const[x,y]=MU(...p);return(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}).join('')+(close?'Z':'');
 const inPoly=(x,y,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
 const urect=(x0,y0,x1,y1,a)=>{const[ax,ay]=MU(x0,y0),[bx,by]=MU(x1,y1);return `<rect x="${ax.toFixed(2)}" y="${ay.toFixed(2)}" width="${(bx-ax).toFixed(2)}" height="${(by-ay).toFixed(2)}" ${a}/>`};
-function haramDetail(){
- const bq=BAQILL.map(p=>P(...p));let u='',gr='';
- for(let X=40;X<=750;X+=30)for(let Y=26;Y<=645;Y+=30){if(!inPoly(X,Y,PLAZA)||(X>150&&X<635&&Y>145&&Y<472))continue;const[x,y]=MU(X,Y);u+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.1" fill="var(--umb)" stroke="var(--umbs)" stroke-width=".2"/>`}
- const xs=bq.map(p=>p[0]),ys=bq.map(p=>p[1]);for(let x=Math.min(...xs)+1;x<Math.max(...xs);x+=2.4)for(let y=Math.min(...ys)+1;y<Math.max(...ys);y+=1.7)if(inPoly(x,y,bq))gr+=`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="1.1" height=".45"/>`;
- const road=pts=>{const d=upath(pts,false);return `<path d="${d}" fill="none" stroke="var(--roadc)" stroke-width="3.4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--road)" stroke-width="2.6" stroke-linecap="round"/>`};
- return `${road([[-180,-33],[1290,-33]])}${road([[800,-33],[800,350]])}${road([[-180,720],[700,720]])}${road([[-180,472],[21,472]])}
- <path d="${upath(PLAZA)}" fill="var(--ld20)"/>${u}
- <path d="${pth(BAQILL)}" fill="var(--ld21)" stroke="var(--ld22)" stroke-width=".5"/><g fill="var(--ld23)">${gr}</g>
- <path d="${pth(BLDLL)}" fill="var(--ld24)" stroke="var(--ld25)" stroke-width=".4"/>
- <g fill="#b03a74" fill-opacity=".14">${urect(450,155,622,276,'')}${urect(162.5,155,266,280,'')}</g>
- ${urect(339.2,348,443.9,464.4,'fill="var(--ld26)"')}${urect(339.2,256,443.9,348,'fill="var(--ld27)"')}
- <g fill="none" stroke="var(--ld28)" stroke-width=".25">${urect(353.6,295.5,422.3,338,'')}${urect(353.6,361,422.3,403.5,'')}</g>
- ${(([x,y])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.5" fill="#3aa36f"/>`)(MU(428,440))}
- ${Object.entries(OP).map(([n,[X,Y]])=>{const[x,y]=MU(X,Y);return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".5" fill="${ocol[oside(+n)]}"/>`}).join('')}
- ${gates.map(g=>{const[x,y]=MU(g.x,g.y);return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".75" fill="${col[g.who]}" stroke="#fff" stroke-width=".2"/>`}).join('')}
- <path d="${upath(WALK,false)}" fill="none" stroke="#b23a3a" stroke-width=".7" stroke-dasharray="1.6 1" stroke-linecap="round"/>`}
 city.innerHTML=cityArt()+`<g id="tl"></g><circle id="cpulse" cx="0" cy="0" r="16"/><g id="pins"></g>`;
+/* the gate map lives inside the city map, at its real place and scale */
+const [MQX,MQY]=MU(0,0),SX=MU(1,0)[0]-MQX,SY=MU(0,1)[1]-MQY;
+const U2C=(X,Y)=>[MQX+X*SX,MQY+Y*SY];
+map.setAttribute('transform',`translate(${MQX} ${MQY}) scale(${SX} ${SY})`);$('#haramArt').appendChild(map);
+const gsG=[...map.querySelectorAll('.gd>.gs')],gsO=[...map.querySelectorAll('.og>.gs')];
+const MZ=60,MO=34,MD=12; /* view widths (10 m units): gates and labels, outer gates, old-mosque detail */
 /* terrain labels (counter-scaled) */
 const tl=[
  {n:'Mount Uhud',ll:[24.522,39.628],c:'big'},{n:'Jabal Sal\u2019',ll:[24.4805,39.5985],c:'big',min:1400},
@@ -592,11 +580,7 @@ const tl=[
  {n:'Wadi al-Aqiq',ll:[24.455,39.5765],c:''},{n:'Quba palm groves',ll:[24.432,39.628],c:'',min:1500},
  {n:'King Faisal Rd · 1st ring',ll:[24.4752,39.6046],c:'rd',min:700},{n:'Second ring road',ll:[24.4683,39.6358],c:'rd'},
  {n:'Quba walkway',ll:[24.448,39.6175],c:'rd',min:900},
- ...roads.filter(r=>r.lbl).map(r=>({n:r.n,ll:r.lbl,c:'rd',min:1100})),
- {n:'King Fahd Rd',ll:U2L(250,-33),c:'rd',min:220},{n:'King Abdulaziz Rd',ll:U2L(800,120),c:'rd',min:220},{n:'Abu Ayyub al-Ansari Rd',ll:U2L(330,720),c:'rd',min:220},{n:'As-Salam Rd',ll:U2L(-90,472),c:'rd',min:220},
- {n:'Northern Courtyard',ll:U2L(392,75),c:'',min:120},{n:'Southern Courtyard',ll:U2L(250,600),c:'',min:120},{n:'Jannat al-Baqi',ll:U2L(980,520),c:'',min:400},
- {n:'Ottoman mosque',ll:U2L(391,430),c:'rd',min:75},{n:'First Saudi exp.',ll:U2L(391,280),c:'rd',min:75},{n:'Women\u2019s section',ll:U2L(536,215),c:'rd',min:75},{n:'Women\u2019s section',ll:U2L(214,215),c:'rd',min:75},
- {n:'7 min walk',ll:U2L(640,-60),c:'rd',min:220}
+ ...roads.filter(r=>r.lbl).map(r=>({n:r.n,ll:r.lbl,c:'rd',min:1100}))
 ];
 $('#tl').innerHTML=tl.map((t,i)=>{const[x,y]=P(...t.ll);return `<g class="tlg" data-x="${x}" data-y="${y}" data-min="${t.min||99999}"><text class="tlbl ${t.c}" text-anchor="middle">${t.n}</text></g>`}).join('');
 /* pins */
@@ -604,7 +588,7 @@ const pinCol={haram:'#0f4d3a',ziyarat:'#0f4d3a',museum:'#7d5a2e',hotel:'#b23a3a'
 function pinIcon(p){if(p.big)return `<g filter="url(#sh)"><circle class="ring" r="20" fill="#fff" stroke="#0f4d3a" stroke-width="2"/><path d="M-11 9V2h22v7z" fill="#e9e4d8"/><path d="M-6 3q6-15 12 0z" fill="#3aa36f"/><rect x="-14" y="-12" width="2.6" height="21" fill="#e9e4d8" stroke="#9a907a" stroke-width=".5"/><rect x="11.4" y="-12" width="2.6" height="21" fill="#e9e4d8" stroke="#9a907a" stroke-width=".5"/><circle cx="-12.7" cy="-13.5" r="1.4" fill="#c9a227"/><circle cx="12.7" cy="-13.5" r="1.4" fill="#c9a227"/><line x1="0" y1="-12" x2="0" y2="-7" stroke="#c9a227" stroke-width="1.2"/></g>`;
  const c=pinCol[p.t];const g=p.t==='hotel'?`<path d="M-6 5V-3l6-4 6 4v8M-2 5V1h4v4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>`:p.t==='museum'?`<path d="M-6 5h12M-5 3V-2M0 3V-2M5 3V-2M-7-3 0-7l7 4z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>`:p.art==='uhud'?`<path d="M-7 5 -2-4 1 0 3-3 7 5z" fill="#fff"/>`:p.art==='baqi'?`<path d="M-5 5V-1M0 5V-3M5 5V-1M-7 5h14" stroke="#fff" stroke-width="1.8" fill="none"/>`:`<path d="M-6 5V0h12v5zM-4 0q4-9 8 0z" fill="#fff"/><rect x="6.5" y="-6" width="1.6" height="11" fill="#fff"/>`;
  return `<g filter="url(#sh)"><path d="M0 16 -9 5a12 12 0 1 1 18 0z" transform="translate(0 -14)" fill="${c}"/><circle class="ring" cy="-14" r="13" fill="none" stroke="#fff" stroke-width="2"/></g><g transform="translate(0 -14)">${g}</g>`}
-$('#pins').innerHTML=places.map((p,i)=>{const[x,y]=P(...p.ll);return `<g class="pin" tabindex="0" role="button" aria-label="${p.name}" data-p="${i}" data-x="${x}" data-y="${y}" data-min="${p.min||99999}">${pinIcon(p)}<text class="lbl" x="${p.big?0:0}" y="${p.big?38:15}" text-anchor="middle">${p.short||p.name}</text></g>`}).join('');
+$('#pins').innerHTML=places.map((p,i)=>{const[x,y]=P(...p.ll);return `<g class="pin" tabindex="0" role="button" aria-label="${p.name}" data-p="${i}" data-x="${x}" data-y="${y}" data-min="${p.min||99999}" data-max="${p.max||0}">${pinIcon(p)}<text class="lbl" x="${p.big?0:0}" y="${p.big?38:15}" text-anchor="middle">${p.short||p.name}</text></g>`}).join('');
 
 /* ================= map engine ================= */
 function W(el){return el.clientWidth||1}function H(el){return el.clientHeight||1}
@@ -629,16 +613,21 @@ function Engine(svg,bounds,onSet){const E={svg,vb:{x:0,y:0,w:100,h:100},fid:0,mo
  svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();E.zoomAt(e.deltaY>0?1.12:.89,e.clientX-r.left,e.clientY-r.top,E.minW,E.maxW)},{passive:false});
  return E}
 const [CX0,CY0]=P(24.56,39.548),[CX1,CY1]=P(24.425,39.712);
-const CE=Engine(city,[CX0,CY0,CX1,CY1],updCity);CE.minW=40;CE.maxW=2200;
-const ME=Engine(map,[-170,-130,1150,780],E=>map.classList.toggle('zoomed',E.vb.w<130));ME.minW=30;ME.maxW=1700;
+const CE=Engine(city,[CX0,CY0,CX1,CY1],updCity);CE.minW=2.5;CE.maxW=2200;
+const ME={focus:(x,y,span,st)=>{const[a,b]=U2C(x,y);return CE.focus(a,b,span*SX,st)},target:(x0,y0,x1,y1,st)=>{const[a,b]=U2C(x0,y0),[c,d]=U2C(x1,y1);return CE.target(a,b,c,d,st)},fly:(e,d)=>CE.fly(e,d)};
 const pinEls=[...city.querySelectorAll('.pin')],tlEls=[...city.querySelectorAll('.tlg')];
-function updCity(E){const s=E.vb.w/W(city);for(const el of pinEls){const m=+el.dataset.min;const hide=E.vb.w>m;el.classList.toggle('hide',hide);el.setAttribute('transform',`translate(${el.dataset.x} ${el.dataset.y}) scale(${s})`)}
+function updCity(E){const s=E.vb.w/W(city),w=E.vb.w;for(const el of pinEls){const m=+el.dataset.min;const hide=w>m||w<+el.dataset.max;el.classList.toggle('hide',hide);el.setAttribute('transform',`translate(${el.dataset.x} ${el.dataset.y}) scale(${s})`)}
  for(const el of tlEls){el.style.display=E.vb.w>+el.dataset.min?'none':'';el.setAttribute('transform',`translate(${el.dataset.x} ${el.dataset.y}) scale(${s})`)}
  const cp=$('#cpulse');if(cp)cp.setAttribute('transform',`translate(${cp.dataset.x||0} ${cp.dataset.y||0}) scale(${s})`);
+ // mosque level of detail: gate markers keep a steady on-screen size
+ map.classList.toggle('z1',w<=MZ);map.classList.toggle('z2',w<=MO);map.classList.toggle('zoomed',w<=MD);
+ const u=s/SX,kg=Math.min(2.2,7.5*u/8.5),ko=Math.min(2,1.1*u);for(const g of gsG)g.setAttribute('transform',`scale(${kg})`);for(const g of gsO)g.setAttribute('transform',`scale(${ko})`);
+ const pu=$('#pulse');if(pu)pu.setAttribute('r',10*kg);
+ const nv=w<=MZ?'masjid':'city';if(nv!==mview){mview=nv;$('#cchips').hidden=nv!=='city';$('#mchips').hidden=nv!=='masjid';if(mode==='home')renderHome(state==='full',false)}
  // scale bar
  const m=s*10;const opts=[50,100,200,500,1000,2000,5000];let len=opts[0];for(const o of opts)if(o/m<=110)len=o;$('#scl').textContent=len>=1000?len/1000+' km':len+' m';$('#scb').style.width=Math.round(len/m)+'px'}
 let mview='city';
-const EN=()=>mview==='city'?CE:ME;
+const EN=()=>CE;
 
 /* ================= sheet ================= */
 let sel=null,psel=null,filt='all',cf='all',route=false,state='peek',mode='home';
@@ -653,7 +642,7 @@ function sheetVis(st){return st==='full'?sheetH():st==='open'?openVis():st==='mi
 function ty(st){return sheetH()-sheetVis(st)}
 function snap(st,animate=true){state=st;sheet.classList.toggle('anim',animate&&!RM);sheet.classList.toggle('full',st==='full');sheet.classList.toggle('open',st==='open');sheet.classList.toggle('mini',st==='mini');
  sheet.style.transform=`translateY(${ty(st)}px)`;$('#scrim').classList.toggle('on',st==='full');$('#top').classList.toggle('hide',st==='full');{const z=$('#zoom');z.style.top=($('#top').offsetHeight+8)+'px';z.classList.toggle('hide',st==='full'||z.offsetTop+z.offsetHeight>main.clientHeight-sheetVis(st)-8)}
- $('#scale').style.bottom=(sheetVis(st)+10)+'px';$('#scale').style.opacity=mview==='city'&&st!=='full'?1:0;if(st!=='full')sh.scrollTop=0}
+ $('#scale').style.bottom=(sheetVis(st)+10)+'px';$('#scale').style.opacity=st!=='full'?1:0;if(st!=='full')sh.scrollTop=0}
 let drag=null;
 function dStart(e){if(e.button>0||drag)return;addEventListener('pointermove',dMove);addEventListener('pointerup',dEnd);addEventListener('pointercancel',dEnd);drag={y:e.clientY,ty0:ty(state),cur:ty(state),v:0,lastY:e.clientY,lastT:performance.now(),moved:false,id:e.pointerId}}
 function dMove(e){if(!drag||e.pointerId!==drag.id)return;const dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dy)<6)return;
@@ -738,7 +727,7 @@ function paint(){if(mode!=='hist')histOff();map.querySelectorAll('.gd').forEach(
 function pickGate(i,dir=0){if(mview!=='masjid')switchView('masjid',true);const prev=sel;sel=i;mode='gate';const g=gates[i];if(!shownG(g))setF('all',false);paint();swapIn(gateHTML(i),prev!==null&&dir?dir:0);buzz();
  requestAnimationFrame(()=>{snap('open');ME.fly(ME.focus(g.x,g.y,300,'open'))})}
 function pickPlace(i,dir=0){if(mview!=='city')switchView('city',true);const prev=psel;psel=i;mode='place';const p=places[i];if(!shownP(p))setCF('all',false);paint();swapIn(placeHTML(i),prev!==null&&dir?dir:0);buzz();
- requestAnimationFrame(()=>{snap('open');const[x,y]=P(...p.ll);const span=p.t==='hotel'?95:p.t==='haram'?130:Math.max(220,Math.min(600,CE.vb.w));CE.fly(CE.focus(x,y-4,span,'open'))})}
+ requestAnimationFrame(()=>{snap('open');const[x,y]=P(...p.ll);const span=p.t==='hotel'?95:p.t==='haram'?130:Math.max(220,Math.min(600,CE.vb.w));CE.fly(p.id==='nabawi'?masjidFit('open'):CE.focus(x,y-4,span,'open'))})}
 function showLM(k){const ei={prophet:1,ottoman:7,saudi1:8,fahd:9}[k];if(ei!==undefined)return showEra(ei);sel=null;mode='lm';paint();swapIn(k==='inside'?insideHTML():lmHTML(k));buzz();requestAnimationFrame(()=>{snap('open');const l=lms[k];if(l.x)ME.fly(ME.focus(l.x,l.y,l.span||320,'open'))})}
 const INSIDE=[['Places','chamber','fatimah','wives','suffah','rawdah','muballigh'],['Minbar & mihrabs','minbar','mnabawi','muthmani','msulay','mtahajjud'],['Pillars of the Rawdah','p_hannanah','p_aishah','p_tawbah','p_sarir','p_haras','p_wufud']];
 function insideHTML(){return `<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">Inside the old mosque</h3><div class="small muted">Zoom in to see the details · tap any item</div></div><button class="x press" data-close aria-label="Close">\u00d7</button></div></div>${INSIDE.map(([h,...ks])=>`<h3 style="margin:14px 0 0;font-size:16px">${h}</h3><div class="ilist">${ks.map(k=>`<button class="gi press" data-l="${k}"><span><strong>${lms[k].name}</strong><br><span class="small muted">${lms[k].sub||''}</span></span><span class="chev">\u203a</span></button>`).join('')}</div>`).join('')}<div class="row2"><button class="btn press" data-hist>Minbar & mihrab through the ages</button></div><p class="ref" style="margin-top:10px">Positions are schematic and approximate, after the classical descriptions of the mosque.</p>`}
@@ -831,29 +820,23 @@ function histOff(){map.classList.remove('hist');const g=$('#eras');if(g)g.innerH
 
 /* ---------- switching city <-> masjid ---------- */
 let switching=false;
-async function switchView(v,quick){if(v===mview||switching)return;switching=true;const seg=$('#seg');seg.classList.toggle('m',v==='masjid');seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mv===v));
- $('#cchips').hidden=v!=='city';$('#mchips').hidden=v!=='masjid';$('#zhot').style.display=v==='city'?'':'none';
- if(v==='masjid'){if(!quick){const[x,y]=P(...HARAM);await CE.fly(CE.focus(x,y,90),520)}mview='masjid';ME.vb=masjidFit(quick?'open':'peek');ME.set();city.classList.add('off');map.classList.remove('off')}
- else{mview='city';map.classList.add('off');city.classList.remove('off');if(!quick){const[x,y]=P(...HARAM);CE.vb=CE.focus(x,y,90);CE.set();setTimeout(()=>CE.fly(cityFitHaram('peek')),60)}}
- psel=null;sel=null;paint();if(!quick)renderHome(false);requestAnimationFrame(()=>snap(quick?state:rest));setTimeout(()=>switching=false,quick?0:400)}
-document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{buzz();switchView(b.dataset.mv)}));
+function switchView(v,quick){if(quick)return;CE.fly(v==='masjid'?masjidFit(state==='full'?rest:state):cityFitHaram(state==='full'?rest:state))}
 
 /* ---------- map taps ---------- */
 city.addEventListener('click',e=>{if(CE.moved>8)return;const el=document.elementFromPoint(e.clientX,e.clientY)||e.target;const p=el.closest&&el.closest('.pin');
  if(p&&!p.classList.contains('hide')){pickPlace(+p.dataset.p);return}
- // tapping the Haram footprint while zoomed in opens the gate map
- const r=city.getBoundingClientRect(),s=CE.vb.w/W(city),X=CE.vb.x+(e.clientX-r.left)*s,Y=CE.vb.y+(e.clientY-r.top)*s,[hx,hy]=P(...HARAM);
- if(Math.abs(X-hx)<35&&Math.abs(Y-hy)<40&&CE.vb.w<500){switchView('masjid');return}
+ const z1=map.classList.contains('z1'),q=c=>el.closest&&el.closest(c);const g=z1&&q('.gd'),o=map.classList.contains('z2')&&q('.og'),l=z1&&q('.lm');
+ if(g){pickGate(+g.dataset.i);return}if(o){showOut(+o.dataset.o);return}if(l){showLM(l.dataset.l);return}
+ // tapping the mosque from further out zooms to it
+ if(!z1&&q('#map')){CE.fly(masjidFit(state==='full'?rest:state));return}
  if(mode!=='home')closeDetail();else homeTap()});
 city.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const p=e.target.closest('.pin');if(p){e.preventDefault();pickPlace(+p.dataset.p)}});
-map.addEventListener('click',e=>{if(ME.moved>8)return;const el=document.elementFromPoint(e.clientX,e.clientY)||e.target;const g=el.closest&&el.closest('.gd'),l=el.closest&&el.closest('.lm'),o=el.closest&&el.closest('.og');
- if(g)pickGate(+g.dataset.i);else if(o)showOut(+o.dataset.o);else if(l)showLM(l.dataset.l);else if(mode!=='home')closeDetail();else homeTap()});
 function homeTap(){if(state==='full'){renderHome(false);snap(rest)}else if(state==='peek'){setRest('mini');snap('mini')}}
 map.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const o=e.target.closest('.og');if(o){e.preventDefault();showOut(+o.dataset.o);return}const g=e.target.closest('.gd'),l=e.target.closest('.lm');if(g){e.preventDefault();pickGate(+g.dataset.i)}else if(l){e.preventDefault();showLM(l.dataset.l)}});
 function zoomBtn(f){const E=EN(),R=region(state,E.svg),s0={...E.vb};E.zoomAt(f,(R.l+R.r)/2,(R.t+R.b)/2,E.minW,E.maxW);const e={...E.vb};E.vb=s0;E.set();E.fly(e,300)}
 $('#zin').addEventListener('click',()=>zoomBtn(.6));
 $('#zout').addEventListener('click',()=>zoomBtn(1.6));
-$('#zfit').addEventListener('click',()=>mview==='city'?CE.fly(cityFitAll()):ME.fly(masjidFit()));
+$('#zfit').addEventListener('click',()=>CE.fly(mview==='masjid'?masjidFit():cityFitAll()));
 $('#zhot').addEventListener('click',()=>pickPlace(places.findIndex(p=>p.id==='hotel')));
 document.getElementById('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;buzz();
  if(b.dataset.h){showEra(era);return}
@@ -1028,11 +1011,11 @@ $('#pill').addEventListener('click',()=>go('more'));
 
 addEventListener('claude:export',e=>e.detail.setRows('#v-map',places.map(p=>({Place:p.name,Type:p.t,Distance:travel(p),About:p.txt,Map:gq(p.q)}))));
 $('#v-map').addEventListener('scroll',e=>{e.currentTarget.scrollTop=0;e.currentTarget.scrollLeft=0});
-function resizeAll(){CE.resize();ME.resize();$('#zoom').style.top=($('#top').offsetHeight+8)+'px';snap(state,false)}
+function resizeAll(){CE.resize();$('#zoom').style.top=($('#top').offsetHeight+8)+'px';snap(state,false)}
 new ResizeObserver(()=>{if(cur==='map')resizeAll()}).observe(main);
 /* boot */
 paint();renderHome(false,false);go(location.hash.slice(1)||'map',true);
-requestAnimationFrame(()=>{$('#zoom').style.top=($('#top').offsetHeight+8)+'px';CE.lw=W(city);ME.lw=W(map);CE.vb=cityFitAll('peek');CE.set();ME.vb=masjidFit('peek');ME.set();snap('peek',false);
+requestAnimationFrame(()=>{$('#zoom').style.top=($('#top').offsetHeight+8)+'px';CE.lw=W(city);CE.vb=cityFitAll('peek');CE.set();snap('peek',false);
  if(!RM){sheet.style.transform='translateY(100%)';const t=cityFitHaram('peek');setTimeout(()=>{snap(rest);CE.fly(t,1400)},350)}else{CE.vb=cityFitHaram('peek');CE.set()}});
 }
 </script>

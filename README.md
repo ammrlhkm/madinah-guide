@@ -6,8 +6,7 @@ A phone-first, app-like guide for a Ziyarah visit to Madinah, in a single HTML p
 
 ## What's inside
 
-- **City map:** an illustrated, zoomable map of Madinah with Masjid an-Nabawi, Quba, Qiblatain, Uhud, al-Baqi, museums and the hotel, each with a drawn scene, distance and Google Maps directions. Zoomed in, the Haram shows its real outline, gates, courtyards and a walking route from the hotel.
-- **Gate map:** all 42 building gates, the 300-series courtyard gates, the women's sections, the Rawdah and salam entrances, and the salam route.
+- **One map, city to gates:** an illustrated, zoomable map of Madinah with Masjid an-Nabawi, Quba, Qiblatain, Uhud, al-Baqi, museums and the hotel, each with a drawn scene, distance and Google Maps directions. Zoom in on the Haram and its 42 building gates, women's sections and courtyard labels appear at their true places; closer still come the 300-series courtyard gates, the Rawdah and salam entrances, and the salam route.
 - **Inside the old mosque:** zoom in to see the Rawdah and its pillars, the minbar, the four mihrabs, the blessed chamber, Fatimah's house, as-Suffah and the sites of the wives' rooms. Every item can be tapped.
 - **History timeline:** 11 eras from 622 to 2010. Each highlights its footprint on the map and shows a drawing, the qibla wall, minbar and mihrab of the time.
 - **Rituals:** duas in Arabic with transliteration, English, an optional Malay translation, the source of each, and longer versions where they exist.
