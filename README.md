@@ -14,6 +14,15 @@ A phone-first, app-like guide for a Ziyarah visit to Madinah, in a single HTML p
 - **Rawdah:** Nusuk permit steps and the men's and women's hours.
 - **Places, prayer times and tips.**
 
+## Install it on your phone
+
+Open https://ammrlhkm.github.io/madinah-guide/ in the phone's browser:
+
+- **iPhone (Safari):** tap Share, then **Add to Home Screen**.
+- **Android (Chrome):** tap the menu (⋮), then **Install app** or **Add to Home screen**.
+
+Once opened, it works offline, which helps with weak signal inside the Haram. Updates arrive the next time you open it online, after one reload. Directions still need data because they open Google Maps.
+
 ## Sources
 
 - Mosque layout, gates, courtyard gates and women's sections: the official *Map of Al-Masjid An-Nabawi and Surrounding Courtyards*.
@@ -27,4 +36,4 @@ This is a personal guide, not an official one. Rawdah hours and gate access chan
 
 ## Running it
 
-It is one self-contained file, `index.html`. Open it in a browser, or serve the folder with any static server. GitHub Pages publishes the `main` branch from the repository root.
+The app is `index.html`, plus `manifest.webmanifest`, `sw.js` (offline cache) and `icons/` for installing it. Open it in a browser, or serve the folder with any static server. GitHub Pages publishes the `main` branch from the repository root.

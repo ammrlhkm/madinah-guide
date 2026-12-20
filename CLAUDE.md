@@ -13,6 +13,10 @@ It is published in two places, which must stay identical:
 
 After changing `index.html`: syntax-check, commit, push, then republish the artifact from the file (`publish_files` with the live `base_version` and `shared_live: "org"`). Update the `<meta name="claude:search">` description when features change; keep it under 600 characters.
 
+## Installable app (GitHub Pages only)
+
+`manifest.webmanifest`, `icons/` (drawn from `icons/icon.svg` with ImageMagick) and `sw.js` make the GitHub Pages copy installable and usable offline. The service worker registers only on `*.github.io`; the claude.ai sandbox refuses service workers. `sw.js` serves from cache and refreshes in the background, so a new version shows on the second load. Bump `CACHE` in `sw.js` only when the list of core files changes. When republishing the artifact, send these files along with `index.html` so the copies stay identical.
+
 ## Layout of index.html
 
 Search for these comment markers:

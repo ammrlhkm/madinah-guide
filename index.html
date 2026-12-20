@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Madinah Ziyarah guide</title>
 <meta name="claude:search" content="A phone-first, app-like guide for a Ziyarah visit to Madinah. A zoomable city map and a detailed gate map show the Prophet's Mosque with its true outline, 42 gates, courtyard gates and women's sections; zooming into the old mosque reveals the Rawdah, its pillars, the minbar, mihrabs and the blessed chamber, and an illustrated timeline traces each expansion since 622. Tabs hold sourced duas with longer forms and Malay translation, Rawdah timings and prayer times.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f4d3a">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ziyarah">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -1008,5 +1016,6 @@ requestAnimationFrame(()=>{$('#zoom').style.top=($('#top').offsetHeight+8)+'px';
  if(!RM){sheet.style.transform='translateY(100%)';const t=cityFitHaram('peek');setTimeout(()=>{snap('peek');CE.fly(t,1400)},350)}else{CE.vb=cityFitHaram('peek');CE.set()}});
 }
 </script>
+<script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
