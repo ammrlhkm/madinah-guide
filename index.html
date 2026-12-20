@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Madinah Ziyarah guide</title>
-<meta name="claude:search" content="A phone-first, app-like guide for a Ziyarah visit to Madinah. An illustrated, zoomable map of the whole city places the Prophet's Mosque, Quba, Qiblatain, Uhud, al-Baqi, museums and the visitor's hotel at real positions, each with a drawn landmark scene, distance and Google Maps directions; a second map, traced from the official courtyard map, shows the mosque's 42 gates, the numbered outer courtyard gates, women's sections and the salam route. Tabs hold rituals with Arabic duas, Rawdah timings, prayer times and a checklist, in deep green and gold.">
+<meta name="claude:search" content="A phone-first, app-like guide for a Ziyarah visit to Madinah. An illustrated, zoomable city map places the Prophet's Mosque, Quba, Qiblatain, Uhud, al-Baqi and museums at real positions, with the mosque's true outline, gates and courtyards; a detailed gate map shows the 42 gates, outer courtyard gates, Ottoman and Saudi expansions, women's sections and the salam route. Tabs hold duas with hadith sources, longer forms and optional Malay translation, Rawdah timings and prayer times.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -172,6 +172,14 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .dua{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
 .dua .tr{font-style:italic;color:var(--soft);font-size:15px}
 .dua .en{font-size:14px;margin-top:6px}
+.dua .ms{display:none;font-size:14px;margin-top:6px;padding-left:10px;border-left:3px solid var(--gold)}
+p.ms{display:none}body.ms-on .dua .ms,body.ms-on p.ms{display:block}
+.dua .ref{margin-top:6px}
+.lv{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+.lv>summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--g);min-height:40px;display:flex;align-items:center}
+:root[data-theme=dark] .lv>summary{color:#7fd3a6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lv>summary{color:#7fd3a6}}
+#mstog[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .ref{font-size:13px;color:var(--soft)}
 .cp{margin-top:8px;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:40px;padding:0 14px;font-size:13px;font-weight:600}
 .lnk{color:var(--g);font-weight:700;background:none;border:0;padding:0;text-decoration:underline;font-size:inherit}
@@ -201,12 +209,10 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .pt div.now{background:var(--g);color:#fff;border-color:var(--g)}
 .pt b{display:block;font-size:20px;font-family:Marcellus,serif;font-weight:400}
 .pt span{font-size:13px}
-.cl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.cl label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:50px}
-.cl input{width:22px;height:22px;accent-color:#0f4d3a;flex:none;margin-top:1px}
-.cl input:checked+span{text-decoration:line-through;color:var(--soft)}
-.prog{height:10px;background:var(--g2);border-radius:999px;overflow:hidden;margin-top:6px}
-.prog i{display:block;height:100%;background:var(--gold);width:0}
+
+
+
+
 .tips{padding-left:20px;margin:8px 0 20px}.tips li{margin-bottom:8px;font-size:15px}
 .hotel{background:var(--g);color:#e8f1ec;border-radius:16px;padding:16px;margin-bottom:20px}
 .hotel h3{color:#fff}
@@ -215,8 +221,10 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 
 <section class="view" id="v-rituals" hidden><div class="pad">
  <h2>Rituals &amp; duas</h2>
- <p class="muted small">Ziyarah has no fixed rites like Umrah. These are the Sunnah practices and the adab of the visit, in the order most visitors follow.</p>
- <div id="acc"></div>
+ <p class="muted small">Ziyarah has no fixed rites like Umrah. These are the Sunnah practices and the adab of the visit, in the order most visitors follow. Each dua shows its source; open "Longer version" for the fuller wording where one exists.</p>
+ <button class="btn press" id="mstog" aria-pressed="false">Show Malay translation (Bahasa Melayu)</button>
+ <p class="small muted ms" style="margin:8px 0 0">Malay translations are written from the Arabic and checked line by line against the English, using standard Malaysian religious terms. Ask a trusted ustaz if any wording matters to you.</p>
+ <div id="acc" style="margin-top:12px"></div>
 </div></section>
 
 <style>
@@ -272,12 +280,10 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .pt div.now{background:var(--g);color:#fff;border-color:var(--g)}
 .pt b{display:block;font-size:20px;font-family:Marcellus,serif;font-weight:400}
 .pt span{font-size:13px}
-.cl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.cl label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:50px}
-.cl input{width:22px;height:22px;accent-color:#0f4d3a;flex:none;margin-top:1px}
-.cl input:checked+span{text-decoration:line-through;color:var(--soft)}
-.prog{height:10px;background:var(--g2);border-radius:999px;overflow:hidden;margin-top:6px}
-.prog i{display:block;height:100%;background:var(--gold);width:0}
+
+
+
+
 .tips{padding-left:20px;margin:8px 0 20px}.tips li{margin-bottom:8px;font-size:15px}
 .hotel{background:var(--g);color:#e8f1ec;border-radius:16px;padding:16px;margin-bottom:20px}
 .hotel h3{color:#fff}
@@ -291,11 +297,6 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
  <h2>Prayer times</h2>
  <p class="small muted">Approximate for late December (Umm al-Qura method). Confirm on the mosque screens or a prayer app.</p>
  <div class="pt" id="pt"></div>
- <h2 style="margin-top:22px">Checklist</h2>
- <p class="small muted" id="cnt"></p>
- <div class="prog"><i id="bar"></i></div>
- <ul class="cl" id="cl"></ul>
- <button class="btn" id="reset" style="margin-top:10px">Clear ticks</button>
  <h2 style="margin-top:24px">Adab &amp; tips</h2>
  <ul class="tips">
   <li>Lower your voice in the mosque, above all near the Prophet's ﷺ grave. Give salam, then move on.</li>
@@ -380,14 +381,20 @@ const OP={301:[338,662],302:[322,662],303:[305,662],304:[272,662],305:[240,662],
 const oside=n=>n>=365||n<=308?'South':n<=311?'South-west':n<=327?'West':n<=343?'North':'East';
 const ocol={South:'#3d8b3d','South-west':'#7b3fa0',West:'#d9701c',North:'#c0284f',East:'#2f6fb0'};
 const lms={
+ ottoman:{name:'Ottoman mosque',x:391,y:400,txt:'Rebuilt by Sultan Abdulmejid I in 1849–1861 (1265–1277 AH): the domed prayer hall on the qibla side, with the Rawdah, the minbar, the mihrab and the blessed chamber, and its inner courtyard. It stands over the Prophet’s ﷺ own mosque and the expansions of Umar, Uthman, the Umayyads, the Abbasids and the Mamluks. The boundary drawn here is approximate.'},
+ saudi1:{name:'First Saudi expansion',x:391,y:300,txt:'Built 1951–1955 under King Abdulaziz and King Saud, extending the mosque north of the Ottoman building around a second open courtyard. The large umbrellas in both inner courtyards open in the heat. The boundary drawn here is approximate.'},
+ fahd:{name:'King Fahd expansion',x:392,y:215,txt:'Built 1985–1994: the great prayer halls on the west, north and east, with 27 sliding roof domes, escalators to the roof, underground parking and the marble courtyards around the mosque. The 250 courtyard umbrellas were added under King Abdullah around 2010.'},
+ prophet:{name:'The Prophet’s ﷺ mosque',x:396,y:425,txt:'The first mosque, built in 1 AH from palm trunks and mud brick, was about 30 × 35 m, enlarged to about 50 × 50 m after Khaybar. The Rawdah lies inside it and the blessed chamber, once Aishah’s house, adjoins it on the east. The dashed outline is only approximate.'},
+ abubakrm:{name:'Masjid Abu Bakr',x:-112,y:600,txt:'A small Ottoman-era mosque beside al-Ghamamah, where Abu Bakr is said to have led the Eid prayer.'},
+ alim:{name:'Masjid Ali ibn Abi Talib',x:-144,y:505,txt:'A small historic mosque west of the courtyards, near al-Ghamamah, linked by tradition to an Eid prayer site.'},
  dome:{name:'Green Dome',x:428,y:440,txt:'Above the blessed chamber where the Prophet ﷺ is buried, with Abu Bakr and Umar beside him, in the south-east of the old mosque. Men give salam at the brass grille on the qibla-wall side.'},
  rawdah:{name:'The Rawdah',x:399,y:440,txt:'Between the Prophet’s ﷺ house and his minbar, just west of the chamber. Permit only, via Nusuk. Look for the green-and-white carpet.',tab:'rawdah'},
  rentry:{name:'Rawdah entrance',x:488,y:440,txt:'The official map marks the Rawdah entrance for men and women here, in the courtyard just east of the old mosque, by Gates 39–41 (Bab al-Nisa, Bab Jibril, Bab al-Baqi). Arrive at your slot with the live Nusuk QR code open, and follow the entrance on your permit.',tab:'rawdah'},
  salam:{name:'Men’s salam entrance',x:398,y:548,txt:'Marked on the official map in the Southern Courtyard, south of the old mosque. The queue leads in by Bab al-Salam, along the qibla wall to the grille, and out by Bab al-Baqi.'},
- baqi:{name:'Jannat al-Baqi',x:750,y:560,txt:'Cemetery east of the mosque, beyond the Southern Courtyard: Companions, the Prophet’s ﷺ wives and daughters, Uthman ibn Affan. Men can enter for short windows, usually after Fajr and after Asr.'},
- ghamamah:{name:'Masjid al-Ghamamah',x:-70,y:672,txt:'South-west of the courtyards along Quba Avenue, where the Prophet ﷺ prayed Eid and the rain prayer. The small mosques of Abu Bakr and Ali are close by.'},
+ baqi:{name:'Jannat al-Baqi',x:960,y:520,txt:'Cemetery east of the mosque, beyond the Southern Courtyard: Companions, the Prophet’s ﷺ wives and daughters, Uthman ibn Affan. Men can enter for short windows, usually after Fajr and after Asr.'},
+ ghamamah:{name:'Masjid al-Ghamamah',x:-77,y:643,txt:'South-west of the courtyards along Quba Avenue, where the Prophet ﷺ prayed Eid and the rain prayer. The small mosques of Abu Bakr and Ali are close by.'},
  seerah:{name:'Seerah museum',x:166,y:696,txt:'International Museum of the Prophet’s Biography, just south of the Southern Courtyard on Abu Ayyub al-Ansari Road, next to the Prophet’s Mosque Expansion Exhibition.'},
- hotel:{name:'Your hotel',x:576,y:-62,txt:'Grand Plaza Al Madina, 5 Zayd bin Thabit St, about 0.5 km north, roughly 7 minutes’ walk. Guests say outer gates 338/339 on King Fahd Road are closest; from there cross the Northern Courtyard to the King Fahd gate (20–22).'}
+ hotel:{name:'Your hotel',x:596,y:-109,txt:'Grand Plaza Al Madina, Zayd bin Thabit St, about 0.5 km north-east, roughly 7 minutes’ walk. The red dashes show the usual way: cross King Fahd Road to outer gate 339 (338 is next to it), then cross the Northern Courtyard to the King Fahd gate (20–22).'}
 };
 
 const map=$('#map'),city=$('#city'),sheet=$('#sheet'),sh=$('#sh'),main=$('main');
@@ -396,28 +403,30 @@ const BLD='M604.2 411.4L443.9 411.4L443.9 464.4L339.2 464.4L339.2 411.4L178.8 41
 map.innerHTML=`
 <defs><pattern id="tile" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14 14 0" stroke="currentColor" stroke-opacity=".06"/></pattern>
 <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c9a227"/></marker></defs>
-<g fill="var(--road)" stroke="var(--roadc)" stroke-width="2"><rect x="-140" y="-46" width="1000" height="26"/><rect x="-140" y="708" width="1000" height="24"/><rect x="788" y="-46" width="24" height="420"/><rect x="-140" y="462" width="160" height="20"/></g>
-<g font-size="10" font-weight="600" opacity=".6" text-anchor="middle"><text x="392" y="-29">King Fahd Road</text><text x="392" y="724">Abu Ayyub al-Ansari Road</text><text x="-62" y="476">As-Salam Rd</text><text transform="translate(804 170) rotate(90)">King Abdulaziz Road</text></g>
+<g fill="var(--road)" stroke="var(--roadc)" stroke-width="2"><rect x="-180" y="-46" width="1480" height="26"/><rect x="-180" y="708" width="940" height="24"/><rect x="788" y="-46" width="24" height="395"/><rect x="-140" y="462" width="160" height="20"/></g>
+<g font-size="10" font-weight="600" opacity=".6" text-anchor="middle"><text x="392" y="-29">King Fahd Road</text><text x="392" y="724">Abu Ayyub al-Ansari Road</text><text x="-90" y="476">As-Salam Rd</text><text transform="translate(804 170) rotate(90)">King Abdulaziz Road</text></g>
 <path d="M633.7 655.5L21.8 655.5L21.8 10.8L761.3 10.8L761.3 370.8L653.3 397L633.7 416.6Z" fill="url(#tile)" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="6 6"/>
 ${umb()}
 <g font-size="12" opacity=".6" text-anchor="middle" font-style="italic" style="paint-order:stroke;stroke:var(--sand);stroke-width:3px"><text x="392" y="70">Northern Courtyard</text><text x="300" y="625">Southern Courtyard</text><text transform="translate(80 300) rotate(-90)">Western Courtyard</text><text transform="translate(705 200) rotate(90)">Eastern Courtyard</text></g>
-<g class="lm" data-l="baqi" tabindex="0" role="button" aria-label="Jannat al-Baqi"><path d="M666 700L835 700L835 384L791 387L666 423Z" fill="#a89f88" fill-opacity=".4" stroke="#7d7461" stroke-opacity=".5"/><text x="750" y="556" text-anchor="middle" font-size="12" font-weight="700">Jannat</text><text x="750" y="571" text-anchor="middle" font-size="12" font-weight="700">al-Baqi</text></g>
+<g class="lm" data-l="baqi" tabindex="0" role="button" aria-label="Jannat al-Baqi"><path d="M769 657L769 628L748 628L712 564L650 552L651 404L858 342L1259 316L1276 324L1283 337L1275 446L1239 561L1216 603L1152 689L1072 768L936 667L884 659Z" fill="#a89f88" fill-opacity=".4" stroke="#7d7461" stroke-opacity=".5"/><text x="960" y="512" text-anchor="middle" font-size="16" font-weight="700">Jannat al-Baqi</text><text x="960" y="530" text-anchor="middle" font-size="10" opacity=".7">Cemetery of Madinah</text></g>
 <path d="${BLD}" fill="#0f4d3a" fill-opacity=".12" stroke="#0f4d3a" stroke-opacity=".6" stroke-width="1.5"/>
 <g fill="#b03a74" fill-opacity=".13"><rect x="450" y="155" width="172" height="121"/><rect x="162.5" y="155" width="104" height="125"/></g>
-<g font-size="9" font-weight="600" text-anchor="middle" style="fill:#b03a74"><text x="536" y="180">Women’s eastern section</text><text x="214" y="180">Women’s western section</text></g>
+<g font-size="9" font-weight="600" text-anchor="middle" style="fill:#b03a74"><text x="536" y="182">Women’s</text><text x="536" y="193">eastern section</text><text x="214" y="182">Women’s</text><text x="214" y="193">western section</text></g>
 <g fill="none" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 3"><rect x="353.6" y="295.5" width="68.7" height="42.5"/><rect x="353.6" y="361" width="68.7" height="42.5"/></g>
-<rect x="339.2" y="411.4" width="104.7" height="53" fill="#0f4d3a" fill-opacity=".16"/>
-<g text-anchor="middle" opacity=".6"><text x="391" y="423" font-size="9" font-weight="700">Old Mosque</text><text x="388" y="353" font-size="9">First Saudi expansion</text><text x="240" y="345" font-size="11">Western expansion</text><text x="540" y="345" font-size="11">Eastern expansion</text><text x="392" y="215" font-size="11">Northern expansion</text></g>
+<g class="lm" data-l="saudi1" tabindex="0" role="button" aria-label="First Saudi expansion"><rect x="339.2" y="256" width="104.7" height="92" fill="#2f6fb0" fill-opacity=".10" stroke="#2f6fb0" stroke-opacity=".35" stroke-dasharray="4 3"/></g>
+<g class="lm" data-l="ottoman" tabindex="0" role="button" aria-label="Ottoman mosque"><path d="M339.2 348H443.9V464.4H339.2Z" fill="#a8801a" fill-opacity=".16" stroke="#a8801a" stroke-opacity=".5" stroke-dasharray="4 3"/></g>
+<g class="lm" data-l="prophet" tabindex="0" role="button" aria-label="The Prophet's mosque, approximate outline"><rect x="370" y="398" width="51" height="54" fill="#fff" fill-opacity=".01" stroke="#0f4d3a" stroke-width="1.2" stroke-dasharray="2 2"/><text x="395.5" y="406" text-anchor="middle" font-size="6.5" font-weight="700">Prophet’s ﷺ mosque</text></g>
+<g text-anchor="middle" opacity=".7" style="pointer-events:none"><text x="391" y="358" font-size="8" font-weight="700">Ottoman mosque</text><text x="391" y="367" font-size="6.5">1849–1861</text><text x="391" y="268" font-size="8" font-weight="700">First Saudi expansion</text><text x="391" y="277" font-size="6.5">1951–1955</text></g><g class="lm" data-l="fahd" tabindex="0" role="button" aria-label="King Fahd expansion" text-anchor="middle" opacity=".7"><text x="240" y="340" font-size="11">Western expansion</text><text x="540" y="340" font-size="11">Eastern expansion</text><text x="392" y="215" font-size="11">Northern expansion</text><text x="240" y="352" font-size="7.5">King Fahd, 1985–1994</text><text x="540" y="352" font-size="7.5">King Fahd, 1985–1994</text><text x="392" y="227" font-size="7.5">King Fahd, 1985–1994</text></g>
 <g class="lm" data-l="rawdah" tabindex="0" role="button" aria-label="The Rawdah"><rect x="383" y="433" width="32" height="14" rx="2" fill="#c9a227" fill-opacity=".9"/><text x="399" y="443" text-anchor="middle" font-size="7.5" font-weight="700" style="fill:#2b2205">Rawdah</text></g>
 <g class="lm" data-l="dome" tabindex="0" role="button" aria-label="Green Dome"><circle cx="428" cy="440" r="7" fill="#3aa36f"/><path d="M424 442q4-9 8 0z" fill="#8fe0b4"/></g>
 <g class="lm" data-l="rentry" tabindex="0" role="button" aria-label="Rawdah entrance for men and women"><circle cx="488" cy="440" r="7" fill="#c9a227" stroke="var(--bg)" stroke-width="1.5"/><path d="M485 440h6m-3-3 3 3-3 3" stroke="#2b2205" stroke-width="1.4" fill="none"/><text x="498" y="443" font-size="8" font-weight="700">Rawdah entrance</text></g>
 <g class="lm" data-l="salam" tabindex="0" role="button" aria-label="Men's salam entrance"><rect x="355" y="539" width="86" height="18" rx="9" fill="#c9a227" fill-opacity=".25" stroke="#c9a227"/><text x="398" y="551" text-anchor="middle" font-size="8" font-weight="700">Men’s salam entrance</text></g>
-<g class="lm" data-l="ghamamah" tabindex="0" role="button" aria-label="Masjid al-Ghamamah"><circle cx="-70" cy="672" r="9" fill="#7d6a3a"/><text x="-58" y="676" font-size="10" font-weight="600">Ghamamah</text></g>
+<g class="lm" data-l="ghamamah" tabindex="0" role="button" aria-label="Masjid al-Ghamamah"><circle cx="-77" cy="643" r="9" fill="#7d6a3a"/><text x="-65" y="647" font-size="10" font-weight="600">Ghamamah</text></g><g class="lm" data-l="abubakrm" tabindex="0" role="button" aria-label="Masjid Abu Bakr"><circle cx="-112" cy="600" r="6" fill="#7d6a3a"/><text x="-102" y="603" font-size="9" font-weight="600">Abu Bakr mosque</text></g><g class="lm" data-l="alim" tabindex="0" role="button" aria-label="Masjid Ali ibn Abi Talib"><circle cx="-144" cy="505" r="6" fill="#7d6a3a"/><text x="-134" y="508" font-size="9" font-weight="600">Ali mosque</text></g>
 <g class="lm" data-l="seerah" tabindex="0" role="button" aria-label="Seerah museum"><rect x="160" y="676" width="12" height="12" rx="2" fill="#7d6a3a"/><text x="177" y="686" font-size="10" font-weight="600">Seerah museum</text></g>
-<g class="lm" data-l="hotel" tabindex="0" role="button" aria-label="Your hotel"><circle cx="576" cy="-62" r="10" fill="#b23a3a"/><path d="M571 -58v-6l5-3 5 3v6" fill="none" stroke="#fff" stroke-width="1.6"/><text x="590" y="-58" font-size="10" font-weight="700">Your hotel ↑ ~0.5 km</text></g>
+<path d="M596 -109L606 -20L612 8L470 128L424 150" fill="none" stroke="#b23a3a" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round" opacity=".8"/><text x="630" y="-62" font-size="9" font-weight="700" style="fill:#b23a3a">~7 min walk</text><g class="lm" data-l="hotel" tabindex="0" role="button" aria-label="Your hotel"><circle cx="596" cy="-109" r="10" fill="#b23a3a"/><path d="M591 -105v-6l5-3 5 3v6" fill="none" stroke="#fff" stroke-width="1.6"/><text x="610" y="-105" font-size="10" font-weight="700">Your hotel</text></g>
 ${Object.entries(OP).map(([n,[x,y]])=>`<g class="og" data-o="${n}" tabindex="0" role="button" aria-label="Outer gate ${n}"><rect x="${x-10}" y="${y-6}" width="20" height="12" rx="3" fill="${ocol[oside(+n)]}"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="7.5">${n}</text></g>`).join('')}
 <path id="route" class="ants" d="M398 539L336 500L333 470L345 455L436 455L444 456" fill="none" stroke="#c9a227" stroke-width="3.5" stroke-dasharray="8 6" marker-mid="url(#ar)" marker-end="url(#ar)" opacity="0"/>
-<g font-size="11" font-weight="700"><text x="-100" y="-62" text-anchor="middle">N</text><path d="M-100 -56 -106 -42 -100 -46 -94 -42z" fill="currentColor"/></g>
+<g font-size="11" font-weight="700"><text x="-140" y="-100" text-anchor="middle">N</text><path d="M-140 -94 -146 -80 -140 -84 -134 -80z" fill="currentColor"/></g>
 <text x="392" y="750" text-anchor="middle" font-size="10" opacity=".7">▼ Qibla (south) · simplified from the official courtyard map</text>`;
 map.insertAdjacentHTML('beforeend','<circle id="pulse" cx="0" cy="0" r="10"/>');
 gates.forEach((g,i)=>{const a=document.createElementNS(ns,'g');a.setAttribute('class','gd');a.setAttribute('tabindex','0');a.setAttribute('role','button');a.setAttribute('aria-label','Gate '+g.n+', '+g.name);a.dataset.i=i;
@@ -430,7 +439,7 @@ const pth=(pts,close=true)=>pts.map((p,i)=>{const[x,y]=P(p[0],p[1]);return(i?'L'
 const smooth=(pts,close=true)=>{const q=pts.map(p=>P(p[0],p[1]));let d=`M${q[0][0].toFixed(1)} ${q[0][1].toFixed(1)}`;const n=q.length;for(let i=0;i<(close?n:n-1);i++){const a=q[i],b=q[(i+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];d+=`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}return d+(close?'Z':'')};
 const ring=(lat,lon,rkm,ry=1,n=40)=>{const a=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;a.push([lat+Math.sin(t)*rkm*ry/110.6,lon+Math.cos(t)*rkm/101.3])}return a};
 const HARAM=[24.4683,39.6111];
-const HOTEL=[24.4727,39.6122];
+const HOTEL=[24.4722,39.6130];
 const km=(a,b)=>{const R=6371,dl=(b[0]-a[0])*Math.PI/180,dn=(b[1]-a[1])*Math.PI/180,x=Math.sin(dl/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const gm=(lat,lon,mode)=>`https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=${mode}`;
 const gq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
@@ -440,9 +449,9 @@ const places=[
  {id:'nabawi',name:'Masjid an-Nabawi',ll:[24.4683,39.6111],t:'haram',art:'nabawi',q:'Al Masjid an Nabawi',big:1,txt:'The Prophet\u2019s Mosque ﷺ, home of the Rawdah and the Green Dome. Switch to the gate map to find your entrance.'},
  {id:'hotel',name:'Grand Plaza Al Madina',short:'Your hotel',ll:HOTEL,t:'hotel',min:1000,art:'hotel',q:'Grand Plaza Al Madina Hotel Madinah',txt:'Your base: 5 Zayd bin Thabit St, in the north central area, listed about 0.6 km from the mosque. Guests mention courtyard gates 338/339 as the nearest way in. Pin is approximate; use Google Maps for the exact door.'},
  {id:'baqi',name:'Jannat al-Baqi',ll:[24.4672,39.6166],t:'haram',art:'baqi',q:'Jannat al-Baqi',min:900,txt:'The cemetery of Madinah: Companions, the Prophet\u2019s ﷺ wives and daughters, Uthman ibn Affan. Men can enter for short windows, usually after Fajr and after Asr.',duas:1},
- {id:'ghamamah',name:'Masjid al-Ghamamah',ll:[24.4659,39.6086],t:'haram',art:'ghamamah',q:'Masjid Al Ghamamah Madinah',min:420,txt:'Where the Prophet ﷺ prayed Eid and the rain prayer. The small mosques of Abu Bakr, Umar and Ali stand close by.'},
+ {id:'ghamamah',name:'Masjid al-Ghamamah',ll:[24.4658,39.6070],t:'haram',art:'ghamamah',q:'Masjid Al Ghamamah Madinah',min:420,txt:'Where the Prophet ﷺ prayed Eid and the rain prayer. The small mosques of Abu Bakr, Umar and Ali stand close by.'},
  {id:'safiyyah',name:'As-Safiyyah Museum & Park',ll:[24.4640,39.6106],t:'museum',art:'safiyyah',q:'Al Safiyyah Museum and Park Madinah',min:420,txt:'Garden and museum south of the Haram, home of the Khair al-Khalq museum on the Prophet\u2019s ﷺ life.'},
- {id:'abudharr',name:'Masjid Abu Dharr',ll:[24.4760,39.6143],t:'haram',art:'small',q:'Masjid Abu Dhar Madinah',min:600,txt:'Also called Masjid al-Sajdah, linked to a long prostration of the Prophet ﷺ. A short walk north of your hotel.'},
+ {id:'abudharr',name:'Masjid Abu Dharr',ll:[24.4757,39.6146],t:'haram',art:'small',q:'Masjid Abu Dhar Madinah',min:600,txt:'Also called Masjid al-Sajdah, linked to a long prostration of the Prophet ﷺ. A short walk north of your hotel.'},
  {id:'ijabah',name:'Masjid al-Ijabah',ll:[24.4714,39.6180],t:'haram',art:'small',q:'Masjid Al Ijabah Madinah',min:600,txt:'Where the Prophet ﷺ made three supplications, two of which were granted (Muslim 2890). North of al-Baqi.'},
  {id:'quba',name:'Masjid Quba',ll:[24.4392,39.6173],t:'ziyarat',art:'quba',q:'Quba Mosque',txt:'The first mosque in Islam. Two rak\u2019ahs after wudu at home equal an Umrah in reward (Ibn Majah 1412); the Prophet ﷺ visited it every Saturday. A pedestrian walkway runs here from the Haram.',duas:1},
  {id:'jumuah',name:'Masjid al-Jumu\u2019ah',ll:[24.4532,39.6094],t:'ziyarat',art:'jumuah',q:'Masjid Al Jumuah Madinah',min:900,txt:'Where the Prophet ﷺ led the first Friday prayer after leaving Quba during the Hijrah.'},
@@ -497,18 +506,32 @@ ${roads.map(r=>`<path d="${pth(r.p,false)}" fill="none" stroke="var(--road)" str
 <path d="${pth(walk,false)}" fill="none" stroke="#3aa36f" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
 <g id="haramArt">${haramDetail()}</g>`;
  return s}
-function haramDetail(){const r=(a,b,c,d)=>{const[x1,y1]=P(a,b),[x2,y2]=P(c,d);return{x:Math.min(x1,x2),y:Math.min(y1,y2),w:Math.abs(x2-x1),h:Math.abs(y2-y1)}};
- const pl=r(24.4720,39.6075,24.4646,39.6146),bd=r(24.4706,39.6094,24.4663,39.6129),old=r(24.4675,39.6105,24.4663,39.6129),bq=r(24.4689,39.6149,24.4655,39.6188);
- const[gx,gy]=P(24.4672,39.6124);let u='';for(let x=pl.x+2;x<pl.x+pl.w;x+=3.2)for(let y=pl.y+2;y<pl.y+pl.h;y+=3.2){if(x>bd.x-1&&x<bd.x+bd.w+1&&y>bd.y-1&&y<bd.y+bd.h+1)continue;u+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.25" fill="#fff" stroke="#cfc6b0" stroke-width=".25"/>`}
- const mins=[[bd.x,bd.y],[bd.x+bd.w,bd.y],[bd.x,bd.y+bd.h],[bd.x+bd.w,bd.y+bd.h],[bd.x+bd.w*.45,bd.y],[bd.x+bd.w*.55,bd.y]];
- return `<rect x="${pl.x}" y="${pl.y}" width="${pl.w}" height="${pl.h}" rx="2" fill="light-dark(#f7f4ec,#3a3d36)"/>${u}
- <rect x="${bd.x}" y="${bd.y}" width="${bd.w}" height="${bd.h}" fill="light-dark(#e9e4d8,#4a4e45)" stroke="light-dark(#bdb39b,#222)" stroke-width=".5"/>
- <g stroke="light-dark(#d6cfbd,#3a3d36)" stroke-width=".35">${Array.from({length:8},(_,i)=>`<line x1="${bd.x}" y1="${bd.y+bd.h*(i+1)/9}" x2="${bd.x+bd.w}" y2="${bd.y+bd.h*(i+1)/9}"/>`).join('')}${Array.from({length:6},(_,i)=>`<line x1="${bd.x+bd.w*(i+1)/7}" y1="${bd.y}" x2="${bd.x+bd.w*(i+1)/7}" y2="${bd.y+bd.h}"/>`).join('')}</g>
- <rect x="${old.x}" y="${old.y}" width="${old.w}" height="${old.h}" fill="light-dark(#d9d2c0,#565a50)"/>
- <circle cx="${gx}" cy="${gy}" r="1.8" fill="#3aa36f"/>
- ${mins.map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9" fill="#fff" stroke="#9a907a" stroke-width=".3"/>`).join('')}
- <rect x="${bq.x}" y="${bq.y}" width="${bq.w}" height="${bq.h}" rx="1" fill="light-dark(#d8ceb5,#3b3a32)" stroke="light-dark(#a39778,#555)" stroke-width=".6"/>
- <g fill="light-dark(#b9ad90,#5a5a4e)">${Array.from({length:40},(_,i)=>`<rect x="${(bq.x+2+(i%8)*bq.w/8.4).toFixed(1)}" y="${(bq.y+2+Math.floor(i/8)*bq.h/5.6).toFixed(1)}" width="1.2" height=".6"/>`).join('')}</g>`}
+/* Haram at city scale: same geometry as the gate map (U units), placed with the OpenStreetMap outline of the mosque */
+const U2L=(X,Y)=>[24.46996-(Y-154.8)/309.6*0.00263,39.60911+(X-162.5)/459.4*0.00412];
+const MU=(X,Y)=>P(...U2L(X,Y));
+const BLDLL=[[24.46996,39.61272],[24.46994,39.61215],[24.46996,39.61215],[24.46996,39.61205],[24.46987,39.61206],[24.46986,39.61142],[24.46996,39.61142],[24.46996,39.61134],[24.46993,39.61134],[24.46992,39.61095],[24.46995,39.61095],[24.46995,39.61085],[24.46987,39.61085],[24.46987,39.61081],[24.46984,39.61081],[24.46984,39.61025],[24.46992,39.61025],[24.46992,39.6103],[24.46996,39.6103],[24.46996,39.61014],[24.46993,39.61014],[24.46992,39.60973],[24.46995,39.60973],[24.46995,39.60957],[24.4699,39.60957],[24.4699,39.60961],[24.46986,39.60961],[24.46985,39.60926],[24.46979,39.60926],[24.46979,39.60913],[24.46933,39.60916],[24.46933,39.60912],[24.46914,39.60912],[24.46914,39.60922],[24.46903,39.60922],[24.46903,39.60911],[24.46876,39.60912],[24.46876,39.60923],[24.46861,39.60923],[24.46861,39.60911],[24.46843,39.60911],[24.46843,39.60915],[24.46807,39.60915],[24.46807,39.60912],[24.4679,39.60912],[24.4679,39.60923],[24.46785,39.60923],[24.46785,39.60972],[24.46775,39.60972],[24.46776,39.6101],[24.46786,39.6101],[24.46786,39.61066],[24.46733,39.61066],[24.46733,39.6116],[24.4678,39.6116],[24.4678,39.61155],[24.46784,39.61154],[24.46785,39.61231],[24.46777,39.61231],[24.46777,39.61265],[24.46784,39.61265],[24.46784,39.61302],[24.46781,39.61302],[24.46781,39.61311],[24.46803,39.61311],[24.46803,39.61323],[24.4681,39.61323],[24.4681,39.6132],[24.46846,39.6132],[24.46846,39.61323],[24.46857,39.61323],[24.46857,39.61309],[24.46875,39.61309],[24.46875,39.61321],[24.46899,39.6132],[24.46899,39.61309],[24.46915,39.61309],[24.46915,39.61319],[24.46922,39.61319],[24.46922,39.61316],[24.46975,39.61318],[24.46975,39.61312],[24.46979,39.61312],[24.46979,39.61305],[24.46987,39.61305],[24.46987,39.61272]];
+const BAQILL=[[24.46569,39.61455],[24.46594,39.61455],[24.46594,39.61436],[24.46648,39.61404],[24.46659,39.61348],[24.46784,39.61349],[24.46837,39.61535],[24.46859,39.61894],[24.46852,39.6191],[24.46841,39.61916],[24.46749,39.61909],[24.46651,39.61876],[24.46615,39.61856],[24.46542,39.61798],[24.46475,39.61727],[24.46561,39.61605],[24.46568,39.61558]];
+const PLAZA=[[633.7,655.5],[21.8,655.5],[21.8,10.8],[761.3,10.8],[761.3,370.8],[653.3,397],[633.7,416.6]];
+const WALK=[[596,-109],[606,-20],[612,8],[470,128],[424,150]];
+const upath=(pts,close=true)=>pts.map((p,i)=>{const[x,y]=MU(...p);return(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}).join('')+(close?'Z':'');
+const inPoly=(x,y,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const urect=(x0,y0,x1,y1,a)=>{const[ax,ay]=MU(x0,y0),[bx,by]=MU(x1,y1);return `<rect x="${ax.toFixed(2)}" y="${ay.toFixed(2)}" width="${(bx-ax).toFixed(2)}" height="${(by-ay).toFixed(2)}" ${a}/>`};
+function haramDetail(){
+ const bq=BAQILL.map(p=>P(...p));let u='',gr='';
+ for(let X=40;X<=750;X+=30)for(let Y=26;Y<=645;Y+=30){if(!inPoly(X,Y,PLAZA)||(X>150&&X<635&&Y>145&&Y<472))continue;const[x,y]=MU(X,Y);u+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.1" fill="#fff" stroke="#cfc6b0" stroke-width=".2"/>`}
+ const xs=bq.map(p=>p[0]),ys=bq.map(p=>p[1]);for(let x=Math.min(...xs)+1;x<Math.max(...xs);x+=2.4)for(let y=Math.min(...ys)+1;y<Math.max(...ys);y+=1.7)if(inPoly(x,y,bq))gr+=`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="1.1" height=".45"/>`;
+ const road=pts=>{const d=upath(pts,false);return `<path d="${d}" fill="none" stroke="var(--roadc)" stroke-width="3.4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--road)" stroke-width="2.6" stroke-linecap="round"/>`};
+ return `${road([[-180,-33],[1290,-33]])}${road([[800,-33],[800,350]])}${road([[-180,720],[700,720]])}${road([[-180,472],[21,472]])}
+ <path d="${upath(PLAZA)}" fill="light-dark(#f7f4ec,#3a3d36)"/>${u}
+ <path d="${pth(BAQILL)}" fill="light-dark(#d8ceb5,#3b3a32)" stroke="light-dark(#a39778,#555)" stroke-width=".5"/><g fill="light-dark(#b9ad90,#5a5a4e)">${gr}</g>
+ <path d="${pth(BLDLL)}" fill="light-dark(#e9e4d8,#4a4e45)" stroke="light-dark(#bdb39b,#222)" stroke-width=".4"/>
+ <g fill="#b03a74" fill-opacity=".14">${urect(450,155,622,276,'')}${urect(162.5,155,266,280,'')}</g>
+ ${urect(339.2,348,443.9,464.4,'fill="light-dark(#d9c9a0,#5a5340)"')}${urect(339.2,256,443.9,348,'fill="light-dark(#cfdcd2,#3f4d44)"')}
+ <g fill="none" stroke="light-dark(#a89f88,#777)" stroke-width=".25">${urect(353.6,295.5,422.3,338,'')}${urect(353.6,361,422.3,403.5,'')}</g>
+ ${(([x,y])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.5" fill="#3aa36f"/>`)(MU(428,440))}
+ ${Object.entries(OP).map(([n,[X,Y]])=>{const[x,y]=MU(X,Y);return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".5" fill="${ocol[oside(+n)]}"/>`}).join('')}
+ ${gates.map(g=>{const[x,y]=MU(g.x,g.y);return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".75" fill="${col[g.who]}" stroke="#fff" stroke-width=".2"/>`}).join('')}
+ <path d="${upath(WALK,false)}" fill="none" stroke="#b23a3a" stroke-width=".7" stroke-dasharray="1.6 1" stroke-linecap="round"/>`}
 city.innerHTML=cityArt()+`<g id="tl"></g><circle id="cpulse" cx="0" cy="0" r="16"/><g id="pins"></g>`;
 /* terrain labels (counter-scaled) */
 const tl=[
@@ -517,7 +540,11 @@ const tl=[
  {n:'Wadi al-Aqiq',ll:[24.455,39.5765],c:''},{n:'Quba palm groves',ll:[24.432,39.628],c:'',min:1500},
  {n:'King Faisal Rd · 1st ring',ll:[24.4752,39.6046],c:'rd',min:700},{n:'Second ring road',ll:[24.4683,39.6358],c:'rd'},
  {n:'Quba walkway',ll:[24.448,39.6175],c:'rd',min:900},
- ...roads.filter(r=>r.lbl).map(r=>({n:r.n,ll:r.lbl,c:'rd',min:1100}))
+ ...roads.filter(r=>r.lbl).map(r=>({n:r.n,ll:r.lbl,c:'rd',min:1100})),
+ {n:'King Fahd Rd',ll:U2L(250,-33),c:'rd',min:220},{n:'King Abdulaziz Rd',ll:U2L(800,120),c:'rd',min:220},{n:'Abu Ayyub al-Ansari Rd',ll:U2L(330,720),c:'rd',min:220},{n:'As-Salam Rd',ll:U2L(-90,472),c:'rd',min:220},
+ {n:'Northern Courtyard',ll:U2L(392,75),c:'',min:120},{n:'Southern Courtyard',ll:U2L(250,600),c:'',min:120},{n:'Jannat al-Baqi',ll:U2L(980,520),c:'',min:400},
+ {n:'Ottoman mosque',ll:U2L(391,430),c:'rd',min:75},{n:'First Saudi exp.',ll:U2L(391,280),c:'rd',min:75},{n:'Women\u2019s section',ll:U2L(536,215),c:'rd',min:75},{n:'Women\u2019s section',ll:U2L(214,215),c:'rd',min:75},
+ {n:'7 min walk',ll:U2L(640,-60),c:'rd',min:220}
 ];
 $('#tl').innerHTML=tl.map((t,i)=>{const[x,y]=P(...t.ll);return `<g class="tlg" data-x="${x}" data-y="${y}" data-min="${t.min||99999}"><text class="tlbl ${t.c}" text-anchor="middle">${t.n}</text></g>`}).join('');
 /* pins */
@@ -551,7 +578,7 @@ function Engine(svg,bounds,onSet){const E={svg,vb:{x:0,y:0,w:100,h:100},fid:0,mo
  return E}
 const [CX0,CY0]=P(24.56,39.548),[CX1,CY1]=P(24.425,39.712);
 const CE=Engine(city,[CX0,CY0,CX1,CY1],updCity);CE.minW=40;CE.maxW=2200;
-const ME=Engine(map,[-100,-60,830,740],null);ME.minW=110;ME.maxW=1400;
+const ME=Engine(map,[-170,-130,1150,780],null);ME.minW=110;ME.maxW=1700;
 const pinEls=[...city.querySelectorAll('.pin')],tlEls=[...city.querySelectorAll('.tlg')];
 function updCity(E){const s=E.vb.w/W(city);for(const el of pinEls){const m=+el.dataset.min;const hide=E.vb.w>m;el.classList.toggle('hide',hide);el.setAttribute('transform',`translate(${el.dataset.x} ${el.dataset.y}) scale(${s})`)}
  for(const el of tlEls){el.style.display=E.vb.w>+el.dataset.min?'none':'';el.setAttribute('transform',`translate(${el.dataset.x} ${el.dataset.y}) scale(${s})`)}
@@ -642,8 +669,8 @@ function gateHTML(i){const g=gates[i],vis=gates.filter(shownG),k=vis.indexOf(g);
  ${g.note?`<p class="small" style="margin:12px 0 0">${g.note}</p>`:'<p class="small muted" style="margin:12px 0 0">A regular entrance; follow the signs for men\u2019s and women\u2019s areas.</p>'}
  <div class="row2">${g.n==='1'||g.n==='41'?`<button class="btn pri press" data-route>Show salam route</button>`:''}${g.n==='37'||g.n==='24–26'?`<button class="btn pri press" data-tab="rawdah">Rawdah info</button>`:''}</div>
  <div class="nav2"><button class="btn press" data-step="-1" ${k<=0?'disabled style="opacity:.4"':''}>‹ Previous gate</button><button class="btn press" data-step="1" ${k>=vis.length-1?'disabled style="opacity:.4"':''}>Next gate ›</button></div>`}
-function lmHTML(k){const l=lms[k];const c=k==='dome'?'#3aa36f':k==='rawdah'||k==='rentry'||k==='salam'?'#c9a227':'#7d6a3a';
- const pa={dome:'nabawi',baqi:'baqi',ghamamah:'ghamamah',safiyyah:'safiyyah',hotel:'hotel'}[k];
+function lmHTML(k){const l=lms[k];const c=k==='dome'?'#3aa36f':k==='ottoman'?'#a8801a':k==='saudi1'?'#2f6fb0':k==='prophet'?'#0f4d3a':k==='rawdah'||k==='rentry'||k==='salam'?'#c9a227':'#7d6a3a';
+ const pa={dome:'nabawi',baqi:'baqi',ghamamah:'ghamamah',hotel:'hotel',fahd:'nabawi'}[k];
  return `${pa?artFor({art:pa},'l'+k):''}<div class="peek"><div class="sh-head">${pa?'':`<span class="badge" style="background:${c}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>`}<div style="flex:1"><h3 style="margin:0">${l.name}</h3><span class="tag tl">Landmark</span></div><button class="x press" data-close aria-label="Close">×</button></div></div>
  <p class="small" style="margin:12px 0 0">${l.txt}</p><div class="row2">${k==='dome'||k==='salam'?`<button class="btn pri press" data-route>Show salam route</button>`:''}${l.tab?`<button class="btn pri press" data-tab="${l.tab}">Rawdah info</button>`:''}${k==='dome'||k==='baqi'?`<button class="btn press" data-tab="rituals">Duas</button>`:''}</div>`}
 function paint(){map.querySelectorAll('.gd').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('dim',!shownG(gates[i]));e.classList.toggle('sel',sel===i)});
@@ -741,25 +768,93 @@ let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 
 /* ---------- rituals ---------- */
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function D(ar,tr,en,ref){return `<div class="dua"><div class="ar">${ar}</div><div class="tr">${esc(tr)}</div><div class="en">${en}${ref?` <span class="ref">· ${ref}</span>`:''}</div><button class="cp" data-c="${encodeURIComponent(ar+'\n'+tr+'\n'+en)}">Copy</button></div>`}
+/* one dua: ar, tr (transliteration), en, ms (Malay), ref; optional long:{...same, note} */
+function blk(o){return `<div class="blk"><div class="ar">${o.ar}</div><div class="tr">${esc(o.tr)}</div><div class="en">${o.en}</div><div class="ms" lang="ms">${o.ms}</div><div class="ref">Source: ${o.ref}</div>${o.note?`<div class="ref">${o.note}</div>`:''}<button class="cp">Copy</button></div>`}
+function D(o){return `<div class="dua">${blk(o)}${o.long?`<details class="lv"><summary>Longer version</summary>${blk(o.long)}</details>`:o.nolong?`<p class="ref" style="margin:8px 0 0">${o.nolong}</p>`:''}</div>`}
+const DU={
+ enter:{ar:"بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+  tr:"Bismillah, was-salatu was-salamu 'ala Rasulillah. Allahumma-ftah li abwaba rahmatik.",
+  en:"In the name of Allah, peace and blessings on the Messenger of Allah. O Allah, open for me the doors of Your mercy.",
+  ms:"Dengan nama Allah, selawat dan salam ke atas Rasulullah. Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.",
+  ref:"Muslim 713 (the dua); Abu Dawud 465 (greeting the Prophet ﷺ first)",
+  long:{ar:"أَعُوذُ بِاللَّهِ الْعَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ. بِسْمِ اللَّهِ، وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ اغْفِرْ لِي ذُنُوبِي، وَافْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+   tr:"A'udhu billahil-'Azim, wa bi-wajhihil-Karim, wa sultanihil-qadim, minash-shaytanir-rajim. Bismillah, was-salamu 'ala Rasulillah. Allahummaghfir li dhunubi, waftah li abwaba rahmatik.",
+   en:"I seek refuge in Allah the Almighty, in His noble Face and His eternal authority, from the accursed devil. In the name of Allah, and peace be on the Messenger of Allah. O Allah, forgive me my sins and open for me the doors of Your mercy.",
+   ms:"Aku berlindung dengan Allah Yang Maha Agung, dengan wajah-Nya Yang Maha Mulia dan kekuasaan-Nya Yang Sedia Kala, daripada syaitan yang direjam. Dengan nama Allah, dan salam ke atas Rasulullah. Ya Allah, ampunkanlah dosa-dosaku dan bukakanlah untukku pintu-pintu rahmat-Mu.",
+   ref:"Abu Dawud 466 (the refuge); Ibn Majah 771, from Fatimah (the rest)"}},
+ salam:{ar:"السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+  tr:"As-salamu 'alayka ya Rasulallah wa rahmatullahi wa barakatuh.",
+  en:"Peace be upon you, O Messenger of Allah, and the mercy of Allah and His blessings.",
+  ms:"Salam sejahtera ke atasmu wahai Rasulullah, serta rahmat Allah dan keberkatan-Nya.",
+  ref:"The practice of Ibn Umar at the grave, in al-Muwatta of Imam Malik; the full greeting follows the tashahhud (Bukhari 831)",
+  long:{ar:"السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ، السَّلَامُ عَلَيْكَ يَا نَبِيَّ اللَّهِ، السَّلَامُ عَلَيْكَ يَا خِيرَةَ اللَّهِ مِنْ خَلْقِهِ. أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّكَ عَبْدُهُ وَرَسُولُهُ. أَشْهَدُ أَنَّكَ قَدْ بَلَّغْتَ الرِّسَالَةَ، وَأَدَّيْتَ الْأَمَانَةَ، وَنَصَحْتَ الْأُمَّةَ، وَجَاهَدْتَ فِي اللَّهِ حَقَّ جِهَادِهِ",
+   tr:"As-salamu 'alayka ya Rasulallah, as-salamu 'alayka ya Nabiyyallah, as-salamu 'alayka ya khiyaratallahi min khalqih. Ash-hadu an la ilaha illallah, wa ash-hadu annaka 'abduhu wa rasuluh. Ash-hadu annaka qad ballaghtar-risalah, wa addaytal-amanah, wa nasahtal-ummah, wa jahadta fillahi haqqa jihadih.",
+   en:"Peace be upon you, O Messenger of Allah; peace be upon you, O Prophet of Allah; peace be upon you, O chosen one of Allah's creation. I bear witness that there is no god but Allah, and that you are His servant and Messenger. I bear witness that you conveyed the message, fulfilled the trust, counselled the ummah sincerely, and strove for Allah as He deserves.",
+   ms:"Salam sejahtera ke atasmu wahai Rasulullah; salam sejahtera ke atasmu wahai Nabi Allah; salam sejahtera ke atasmu wahai pilihan Allah daripada makhluk-Nya. Aku bersaksi bahawa tiada tuhan melainkan Allah, dan aku bersaksi bahawa engkau hamba-Nya dan rasul-Nya. Aku bersaksi bahawa engkau telah menyampaikan risalah, menunaikan amanah, menasihati umat dan berjihad di jalan Allah dengan sebenar-benar jihad.",
+   ref:"Wording from the classical ziyarah manuals, such as an-Nawawi's al-Adhkar and al-Idah",
+   note:"This is scholars' wording, not a hadith. Say it quietly and keep moving with the queue."}},
+ abubakr:{ar:"السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ، رَضِيَ اللَّهُ عَنْكَ",
+  tr:"As-salamu 'alayka ya Aba Bakr, radiyallahu 'ank.",
+  en:"Peace be upon you, O Abu Bakr; may Allah be pleased with you.",
+  ms:"Salam sejahtera ke atasmu wahai Abu Bakar; semoga Allah meredhaimu.",
+  ref:"The practice of Ibn Umar, in al-Muwatta of Imam Malik",
+  nolong:"No longer wording is reported from the Sunnah. You may add a dua for him in your own words."},
+ umar:{ar:"السَّلَامُ عَلَيْكَ يَا عُمَرُ، رَضِيَ اللَّهُ عَنْكَ",
+  tr:"As-salamu 'alayka ya 'Umar, radiyallahu 'ank.",
+  en:"Peace be upon you, O Umar; may Allah be pleased with you.",
+  ms:"Salam sejahtera ke atasmu wahai Umar; semoga Allah meredhaimu.",
+  ref:"The practice of Ibn Umar, in al-Muwatta of Imam Malik",
+  nolong:"No longer wording is reported from the Sunnah. You may add a dua for him in your own words."},
+ baqi:{ar:"السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلَاحِقُونَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ",
+  tr:"As-salamu 'alaykum ahlad-diyari minal-mu'minina wal-muslimin, wa inna in sha'Allahu bikum la-lahiqun, as'alullaha lana wa lakumul-'afiyah.",
+  en:"Peace be upon you, people of these dwellings, believers and Muslims. We will join you, if Allah wills. I ask Allah for well-being for us and for you.",
+  ms:"Salam sejahtera ke atas kamu wahai penghuni kubur ini daripada kalangan orang mukmin dan muslim. Sesungguhnya kami, insya-Allah, akan menyusuli kamu. Aku memohon kepada Allah keafiatan untuk kami dan untuk kamu.",
+  ref:"Muslim 975, from Buraydah",
+  long:{ar:"السَّلَامُ عَلَيْكُمْ دَارَ قَوْمٍ مُؤْمِنِينَ، وَأَتَاكُمْ مَا تُوعَدُونَ غَدًا مُؤَجَّلُونَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، اللَّهُمَّ اغْفِرْ لِأَهْلِ بَقِيعِ الْغَرْقَدِ",
+   tr:"As-salamu 'alaykum dara qawmin mu'minin, wa atakum ma tu'aduna ghadan mu'ajjalun, wa inna in sha'Allahu bikum lahiqun. Allahummaghfir li-ahli Baqi'il-Gharqad.",
+   en:"Peace be upon you, abode of a believing people. What you were promised has come to you, deferred until tomorrow, and we will join you, if Allah wills. O Allah, forgive the people of Baqi' al-Gharqad.",
+   ms:"Salam sejahtera ke atas kamu wahai penghuni negeri kaum mukminin. Telah datang kepada kamu apa yang dijanjikan, ditangguhkan hingga esok, dan sesungguhnya kami, insya-Allah, akan menyusuli kamu. Ya Allah, ampunkanlah penghuni Baqi' al-Gharqad.",
+   ref:"Muslim 974, from Aishah: what the Prophet ﷺ said at al-Baqi itself"}},
+ salawat:{ar:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+  tr:"Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.",
+  en:"O Allah, send prayers on Muhammad and the family of Muhammad, as You sent prayers on Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious.",
+  ms:"Ya Allah, limpahkanlah selawat ke atas Muhammad dan ke atas keluarga Muhammad, sebagaimana Engkau telah melimpahkan selawat ke atas Ibrahim dan ke atas keluarga Ibrahim; sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.",
+  ref:"Bukhari 3370, from Ka'b ibn Ujrah (first half)",
+  long:{ar:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+   tr:"Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid. Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.",
+   en:"O Allah, send prayers on Muhammad and the family of Muhammad, as You sent prayers on Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious.",
+   ms:"Ya Allah, limpahkanlah selawat ke atas Muhammad dan ke atas keluarga Muhammad, sebagaimana Engkau telah melimpahkan selawat ke atas Ibrahim dan ke atas keluarga Ibrahim; sesungguhnya Engkau Maha Terpuji lagi Maha Mulia. Ya Allah, berkatilah Muhammad dan keluarga Muhammad, sebagaimana Engkau telah memberkati Ibrahim dan keluarga Ibrahim; sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.",
+   ref:"Bukhari 3370, from Ka'b ibn Ujrah (complete Salawat Ibrahimiyyah)"}},
+ leave:{ar:"بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+  tr:"Bismillah, was-salatu was-salamu 'ala Rasulillah. Allahumma inni as'aluka min fadlik.",
+  en:"In the name of Allah, peace and blessings on the Messenger of Allah. O Allah, I ask You of Your bounty.",
+  ms:"Dengan nama Allah, selawat dan salam ke atas Rasulullah. Ya Allah, sesungguhnya aku memohon kepada-Mu daripada limpah kurnia-Mu.",
+  ref:"Muslim 713 (the dua); Abu Dawud 465 (greeting the Prophet ﷺ first)",
+  long:{ar:"بِسْمِ اللَّهِ، وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ اغْفِرْ لِي ذُنُوبِي، وَافْتَحْ لِي أَبْوَابَ فَضْلِكَ. اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ",
+   tr:"Bismillah, was-salamu 'ala Rasulillah. Allahummaghfir li dhunubi, waftah li abwaba fadlik. Allahumma'simni minash-shaytanir-rajim.",
+   en:"In the name of Allah, and peace be on the Messenger of Allah. O Allah, forgive me my sins and open for me the doors of Your bounty. O Allah, protect me from the accursed devil.",
+   ms:"Dengan nama Allah, dan salam ke atas Rasulullah. Ya Allah, ampunkanlah dosa-dosaku dan bukakanlah untukku pintu-pintu limpah kurnia-Mu. Ya Allah, peliharalah aku daripada syaitan yang direjam.",
+   ref:"Ibn Majah 771, from Fatimah; Ibn Majah 773, from Abu Hurairah (the last line)"}}
+};
 const R=[
  {t:'Before you go',b:`<p>Intend to visit the <strong>Prophet's Mosque</strong> and pray in it: journeys are made to three mosques, al-Haram, his mosque and al-Aqsa (Bukhari 1189). Greeting him ﷺ is part of the visit. Do wudu, wear clean clothes, and walk calmly.</p>`},
- {t:'Entering the mosque',b:`<p>Right foot first:</p>${D('بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ','Bismillah, was-salatu was-salamu \'ala Rasulillah. Allahumma-ftah li abwaba rahmatik.','In the name of Allah, peace and blessings on the Messenger of Allah. O Allah, open for me the doors of Your mercy.','Muslim 713')}<p>Then two rak'ahs of <strong>Tahiyyat al-Masjid</strong> before sitting.</p>`},
- {t:'Salam to the Prophet ﷺ (men)',b:`<p>Enter at <button class="lnk" data-go="1">Gate 1, Bab al-Salam</button> and walk east along the qibla wall to the brass grille. Calmly, with a low voice:</p>${D('السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ','As-salamu \'alayka ya Rasulallah wa rahmatullahi wa barakatuh.','Peace be upon you, O Messenger of Allah, and the mercy of Allah and His blessings.','')}<p>One step right, for Abu Bakr:</p>${D('السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ، رَضِيَ اللَّهُ عَنْكَ','As-salamu \'alayka ya Aba Bakr, radiyallahu \'ank.','Peace be upon you, O Abu Bakr; may Allah be pleased with you.','')}<p>One more step right, for Umar:</p>${D('السَّلَامُ عَلَيْكَ يَا عُمَرُ، رَضِيَ اللَّهُ عَنْكَ','As-salamu \'alayka ya \'Umar, radiyallahu \'ank.','Peace be upon you, O Umar; may Allah be pleased with you.','')}<p>Exit at <button class="lnk" data-go="41">Gate 41, Bab al-Baqi</button>. For a long dua, step away and face the qibla.</p>`},
- {t:'Salam for women',b:`<p>The grille corridor is for men. Women send salam from anywhere in the mosque, including during the women's Rawdah session: "Send blessings upon me, for your blessings reach me wherever you are" (Abu Dawud 2042).</p>`},
- {t:'Praying in the mosque',b:`<p>Join as many congregational prayers as you can: one prayer here is better than a thousand elsewhere except Masjid al-Haram (Bukhari 1190). Read Qur'an and sit in the study circles.</p><p class="small muted">Completing 40 consecutive prayers ("Arba'in") is common, but many scholars grade that narration weak, so don't distress yourself if you miss one.</p>`},
- {t:'Jannat al-Baqi',b:`<p>Men can enter for short windows, usually after Fajr and after Asr; women greet from outside the wall.</p>${D('السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلَاحِقُونَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ','As-salamu \'alaykum ahlad-diyari minal-mu\'minina wal-muslimin, wa inna in sha\'Allahu bikum la-lahiqun, as\'alullaha lana wa lakumul-\'afiyah.','Peace be upon you, people of these dwellings, believers and Muslims. We will join you, if Allah wills. I ask Allah for well-being for us and for you.','Muslim 975')}`},
+ {t:'Entering the mosque',b:`<p>Right foot first:</p>${D(DU.enter)}<p>Then two rak'ahs of <strong>Tahiyyat al-Masjid</strong> before sitting (Bukhari 444).</p>`},
+ {t:'Salam to the Prophet ﷺ (men)',b:`<p>Enter at <button class="lnk" data-go="1">Gate 1, Bab al-Salam</button> and walk east along the qibla wall to the brass grille. Calmly, with a low voice:</p>${D(DU.salam)}<p>One step right, for Abu Bakr:</p>${D(DU.abubakr)}<p>One more step right, for Umar:</p>${D(DU.umar)}<p>Exit at <button class="lnk" data-go="41">Gate 41, Bab al-Baqi</button>. For a long dua, step away and face the qibla.</p>`},
+ {t:'Salam for women',b:`<p>The grille corridor is for men. Women send salam from anywhere in the mosque, including during the women's Rawdah session: "Send blessings upon me, for your blessings reach me wherever you are" (Abu Dawud 2042). The greeting and the salawat in this tab can be said from anywhere.</p>`},
+ {t:'Praying in the mosque',b:`<p>Join as many congregational prayers as you can: one prayer here is better than a thousand elsewhere except Masjid al-Haram (Bukhari 1190). Read Qur'an and sit in the study circles.</p><p class="small muted">Completing 40 consecutive prayers ("Arba'in", Ahmad 12583) is common, but many scholars grade that narration weak, so don't distress yourself if you miss one.</p>`},
+ {t:'Jannat al-Baqi',b:`<p>Men can enter for short windows, usually after Fajr and after Asr; women greet from outside the wall.</p>${D(DU.baqi)}`},
  {t:'Masjid Quba',b:`<p>Do wudu at your hotel, then pray two rak'ahs in Quba: the reward is like an Umrah (Ibn Majah 1412). The Prophet ﷺ visited it every <strong>Saturday</strong> (Bukhari 1193).</p>`},
- {t:'Uhud & the martyrs',b:`<p>Greet Hamzah and the martyrs with the Baqi greeting, and see the Archers' Hill opposite. "Uhud is a mountain that loves us and we love it" (Muslim 1393).</p>`},
- {t:'Friday in Madinah',b:`<p>Read Surah al-Kahf, send salawat in abundance, and arrive hours early for Jumu'ah.</p>${D('اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ','Allahumma salli \'ala Muhammadin wa \'ala ali Muhammad, kama sallayta \'ala Ibrahima wa \'ala ali Ibrahim, innaka Hamidun Majid.','O Allah, send prayers on Muhammad and the family of Muhammad, as You sent prayers on Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious.','Bukhari 3370')}`},
- {t:'Leaving & farewell',b:`<p>Left foot first:</p>${D('بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ','Bismillah, was-salatu was-salamu \'ala Rasulillah. Allahumma inni as\'aluka min fadlik.','In the name of Allah, peace and blessings on the Messenger of Allah. O Allah, I ask You of Your bounty.','Muslim 713')}<p>There is no special farewell rite. On your last day, pray in the mosque, give salam once more, and ask Allah to let you return.</p>`}
+ {t:'Uhud & the martyrs',b:`<p>Greet Hamzah and the martyrs with the same graveyard greeting as al-Baqi (Muslim 975), and see the Archers' Hill opposite. "Uhud is a mountain that loves us and we love it" (Muslim 1393).</p>`},
+ {t:'Friday in Madinah',b:`<p>Read Surah al-Kahf (al-Hakim 3392), send salawat in abundance (Abu Dawud 1047), and arrive hours early for Jumu'ah (Bukhari 881).</p>${D(DU.salawat)}`},
+ {t:'Leaving & farewell',b:`<p>Left foot first:</p>${D(DU.leave)}<p>There is no special farewell rite. On your last day, pray in the mosque, give salam once more, and ask Allah to let you return.</p>`}
 ];
 
 $('#acc').innerHTML=R.map((r,i)=>`<details class="acc"${i===2?' open':''}><summary>${r.t}</summary><div class="in">${r.b}</div></details>`).join('');
-document.querySelectorAll('.acc summary').forEach(s=>s.addEventListener('click',e=>{if(RM)return;e.preventDefault();const d=s.parentElement,inn=d.querySelector('.in');
+document.querySelectorAll('.acc>summary').forEach(s=>s.addEventListener('click',e=>{if(RM)return;e.preventDefault();const d=s.parentElement,inn=d.querySelector('.in');
  if(d.open){const h=inn.offsetHeight;inn.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:240,easing:'ease-in-out'}).onfinish=()=>d.open=false}
  else{d.open=true;const h=inn.offsetHeight;inn.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:280,easing:'cubic-bezier(.22,.9,.24,1)'})}}));
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;try{await navigator.clipboard.writeText(decodeURIComponent(b.dataset.c));toast('Dua copied')}catch(_){toast('Copy not allowed here')}});
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const k=b.closest('.blk'),ms=document.body.classList.contains('ms-on');const txt=['.ar','.tr','.en',...(ms?['.ms']:[]),'.ref'].map(c=>k.querySelector(c)?.textContent||'').filter(Boolean).join('\n');try{await navigator.clipboard.writeText(txt);toast('Dua copied')}catch(_){toast('Copy not allowed here')}});
+{const t=$('#mstog');const set=on=>{document.body.classList.toggle('ms-on',on);t.setAttribute('aria-pressed',on);t.textContent=on?'Hide Malay translation':'Show Malay translation (Bahasa Melayu)'};let on=false;try{on=localStorage.getItem('mz-ms')==='1'}catch(_){}set(on);t.addEventListener('click',()=>{on=!on;set(on);buzz();try{localStorage.setItem('mz-ms',on?'1':'0')}catch(_){}})}
 
 /* ---------- places tab ---------- */
 const near=[
@@ -791,16 +886,6 @@ function drawPT(){const d=new Date(),m=d.getHours()*60+d.getMinutes();let nx=pts
 drawPT();setInterval(drawPT,60000);
 $('#pill').addEventListener('click',()=>go('more'));
 
-/* ---------- checklist ---------- */
-const items=['Saved the hotel pin and nearest gate','Set a family meeting gate','Prayed two rak\u2019ahs of Tahiyyat al-Masjid','Gave salam to the Prophet ﷺ, Abu Bakr and Umar','Booked the Rawdah permit on Nusuk','Prayed in the Rawdah','Visited Jannat al-Baqi','Prayed two rak\u2019ahs in Masjid Quba','Visited Uhud and the martyrs','Visited Masjid al-Qiblatain','Prayed Jumu\u2019ah in Masjid an-Nabawi','Read Surah al-Kahf on Friday','Visited a museum on the Seerah','Bought dates to take home','Farewell prayer and salam on the last day'];
-
-let done={};try{done=JSON.parse(localStorage.getItem('mz-check')||'{}')}catch(_){}
-const cl=$('#cl');
-function drawCL(){cl.innerHTML=items.map((t,i)=>`<li><label class="press"><input type="checkbox" id="ck${i}" ${done[i]?'checked':''}><span>${t}</span></label></li>`).join('');upd()}
-function upd(){const c=items.filter((_,i)=>done[i]).length;$('#cnt').textContent=`${c} of ${items.length} done · saved on this phone`;$('#bar').style.width=(c/items.length*100)+'%'}
-cl.addEventListener('change',e=>{const i=+e.target.id.slice(2);done[i]=e.target.checked;try{localStorage.setItem('mz-check',JSON.stringify(done))}catch(_){}upd();buzz();if(e.target.checked&&items.every((_,k)=>done[k]))toast('All done. May Allah accept it.')});
-$('#reset').addEventListener('click',()=>{done={};try{localStorage.removeItem('mz-check')}catch(_){}drawCL();toast('Ticks cleared')});
-drawCL();
 
 addEventListener('claude:export',e=>e.detail.setRows('#v-map',places.map(p=>({Place:p.name,Type:p.t,Distance:travel(p),About:p.txt,Map:gq(p.q)}))));
 $('#v-map').addEventListener('scroll',e=>{e.currentTarget.scrollTop=0;e.currentTarget.scrollLeft=0});
