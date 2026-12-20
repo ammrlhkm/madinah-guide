@@ -1,0 +1,50 @@
+# CLAUDE.md
+
+Context for working on this repo.
+
+## What this is
+
+`index.html` is the whole app: one self-contained page (inline CSS, SVG and plain JS, no build step, no dependencies besides Google Fonts). Keep it that way: no bundler, no frameworks, no remote images.
+
+It is published in two places, which must stay identical:
+
+1. **GitHub Pages**, from `main` at the repo root: https://ammrlhkm.github.io/madinah-guide/
+2. **The owner's claude.ai artifact** "Madinah Ziyarah guide", slug `73f79f6d-51e5-49bb-a94e-abb7afe83708`, shared with the organization.
+
+After changing `index.html`: syntax-check, commit, push, then republish the artifact from the file (`publish_files` with the live `base_version` and `shared_live: "org"`). Update the `<meta name="claude:search">` description when features change; keep it under 600 characters.
+
+## Layout of index.html
+
+Search for these comment markers:
+
+- `/* Masjid map: traced ...` defines the gate-map data and drawing: `GP` (gate positions), `GR` (gate names, sides, notes), `WOMEN`, `OP` (outer 300-series gates), `lms` (tappable landmarks, including the old-mosque detail items) and `map.innerHTML` (the gate-map SVG).
+- `/* ================= geography` covers the city map: `P(lat,lon)` projection, `places`, terrain and roads.
+- `/* Haram at city scale` draws the mosque on the city map from the same gate-map geometry.
+- `/* ================= map engine` handles pan and zoom (`Engine`). `CE` is the city engine; `ME` is the gate-map engine. Its callback toggles `#map.zoomed`, which shows the `.hi` detail layer and hides `.lo` labels.
+- `/* ---------- sheet` and `sheet renderers` hold the bottom sheet (`renderHome`, `pickGate`, `pickPlace`, `showLM`, `showOut`, `insideHTML`).
+- `/* ---------- illustrations` contains the SVG scene helpers (`frame`, `palm`, `minaret`, `dome`, `arches`, `umbrella`, `ground`, `ART`).
+- `/* ---------- mosque history` holds `ERAS` (11 eras with footprint, qibla line, minbar and mihrab markers and notes), `ERA_ART`, `drawEra`, `showEra`. The sheet is in `mode==='hist'` while it's open.
+- `/* ---------- rituals` has the duas in `DU` (`ar`, `tr`, `en`, `ms`, `ref`, optional `long` and `nolong`) and the sections in `R`. The Malay toggle is `body.ms-on`, stored in localStorage key `mz-ms`.
+
+## Coordinates
+
+- **Gate map units (U):** the official courtyard map, rotated north-up, roughly 1 unit ≈ 0.9 m. The building runs X 162.5–621.9 and Y 154.8–464.4, with the old-mosque section protruding at X 339–444, Y 411–464.
+- **U to lat/lon:** `U2L(X,Y) = [24.46996-(Y-154.8)/309.6*0.00263, 39.60911+(X-162.5)/459.4*0.00412]`. This was fitted to the OpenStreetMap mosque outline and agrees with it closely.
+- **City map units:** `P(lat,lon)`, where 1 unit = 10 m. `MU(X,Y)` converts gate-map units to city units.
+- **OpenStreetMap ways:** mosque `461699097`, al-Baqi `65541621`. Their simplified outlines are stored as `BLDLL` and `BAQILL`.
+
+## Checking changes
+
+There is no test suite. Before publishing:
+
+- Syntax-check the scripts:
+  `node -e "const s=require('fs').readFileSync('index.html','utf8');for(const x of s.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(x[1]);console.log('ok')"`
+- To eyeball a map, extract the SVG-building code, eval it in node with small stubs for `$`/`document`, write the SVG and rasterise it with ImageMagick (`convert`). ImageMagick ignores `fill-opacity`, `light-dark()` and CSS variables, so solid fills in those renders are expected.
+- No browser is available in this environment, so say so when reporting.
+
+## Content rules
+
+- Religious content must carry sources. Mark scholars' wording as not hadith, and mark approximate positions and dates as approximate. Don't invent hadith numbers; if unsure, cite the collection without a number or say it is uncertain.
+- Malay translations are the assistant's own, checked against the Arabic and English; the page says so.
+- Pictures are drawn SVG illustrations, captioned "Illustration". Remote images don't load inside the claude.ai artifact.
+- The page names the owner's hotel (Grand Plaza Al Madina); the owner knows the GitHub copy is public.
