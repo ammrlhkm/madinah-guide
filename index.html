@@ -104,18 +104,25 @@ main{position:relative;overflow:hidden}
 .seg button[aria-pressed=true]{color:#fff}
 .seg i{position:absolute;top:3px;left:3px;width:calc(50% - 3px);height:38px;border-radius:11px;background:var(--g);transition:transform .35s cubic-bezier(.22,.9,.24,1)}
 .seg.m i{transform:translateX(100%)}
-.search{position:relative}
+.srow{display:flex;gap:8px}.srow .search{flex:1;min-width:0}.search{position:relative}
+.fbtn{flex:none;height:44px;min-width:44px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,.12);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.fbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.fbtn.on{background:var(--g);color:#fff;border-color:var(--g)}
+.fmenu{justify-self:end;width:min(280px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:6px;display:grid}
+.fmenu[hidden],.fmenu [hidden]{display:none}
+.fh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);padding:10px 10px 4px}
+.fo{display:flex;align-items:center;width:100%;min-height:44px;padding:0 10px 0 36px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:15px;text-align:left;position:relative}
+.fo[aria-pressed]::before{content:'';position:absolute;left:12px;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.fo[aria-pressed=true]{font-weight:700}.fo[aria-pressed=true]::before{border:5px solid var(--g)}
+.fo[data-r][aria-pressed]::before{border-radius:4px}.fo[data-r][aria-pressed=true]::before{border:0;background:var(--g)}
+.fo.go::after{content:'›';position:absolute;right:12px;font-size:20px;color:var(--soft)}
+.fo:hover,.fo:focus-visible{background:var(--line)}
 .search input{width:100%;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 44px 0 42px;font-size:16px;box-shadow:0 2px 12px rgba(0,0,0,.12);transition:box-shadow .2s,border-color .2s}
 .search input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 30%,transparent)}
 .search input::-webkit-search-cancel-button{display:none}
 .search svg{position:absolute;left:13px;top:12px;width:20px;height:20px;stroke:var(--soft);fill:none;stroke-width:2;pointer-events:none}
 .search .clr{position:absolute;right:2px;top:2px;width:40px;height:40px;border:0;background:none;border-radius:10px;font-size:20px;color:var(--soft);opacity:0;pointer-events:none;transition:opacity .2s}
 .search.has .clr{opacity:1;pointer-events:auto}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips[hidden]{display:none}
-.chips button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;height:36px;font-size:14px;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.1);color:var(--ink)}
-.chips button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
 .zoom{position:absolute;right:12px;display:grid;gap:8px;z-index:1;transition:opacity .25s}
 .zoom.hide{opacity:0;pointer-events:none}
 .zoom button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-size:22px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.12);display:grid;place-items:center;color:var(--ink)}
@@ -125,7 +132,7 @@ main{position:relative;overflow:hidden}
 .sheet.anim{transition:transform .38s cubic-bezier(.22,.9,.24,1)}
 .grab{flex:none;padding:10px 0 6px;display:grid;place-items:center;touch-action:none;cursor:grab}
 .grab i{width:44px;height:5px;border-radius:9px;background:var(--line);display:block}
-.sh-in{flex:1;overflow:hidden;padding:0 16px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sh-in{flex:1;overflow:hidden;padding:0 16px calc(16px + env(safe-area-inset-bottom) + var(--hid,0px));overscroll-behavior:contain}
 .sheet.full .sh-in,.sheet.open .sh-in{overflow-y:auto}
 .peek{touch-action:none}
 .row2.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;margin-right:-16px;padding-right:16px}
@@ -167,22 +174,29 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 <section class="view" id="v-map" aria-label="Map">
  <svg id="city" class="mp" role="img" aria-label="Illustrated map of Madinah with Masjid an-Nabawi, north at top. Zoom in on the mosque for its gates."></svg>
  <div class="top" id="top">
-  <div class="search" id="sbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Search a place or gate number" aria-label="Search a place or gate number" autocomplete="off"><button class="clr" id="qclr" aria-label="Clear search">×</button></div>
-  <div class="chips" id="cchips" role="group" aria-label="City filters">
-   <button class="press" data-cf="all" aria-pressed="true">All places</button>
-   <button class="press" data-cf="haram" aria-pressed="false">Around the Haram</button>
-   <button class="press" data-cf="ziyarat" aria-pressed="false">Ziyarat</button>
-   <button class="press" data-cf="museum" aria-pressed="false">Museums</button>
+ <div class="srow">
+   <div class="search" id="sbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Search a place or gate number" aria-label="Search a place or gate number" autocomplete="off"><button class="clr" id="qclr" aria-label="Clear search">×</button></div>
+   <button class="fbtn press" id="fbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="flbl">All</span></button>
   </div>
-  <div class="chips" id="mchips" role="group" aria-label="Gate filters" hidden>
-   <button class="press" data-f="all" aria-pressed="true">All gates</button>
-   <button class="press" data-f="key" aria-pressed="false">Key gates</button>
-   <button class="press" data-f="m" aria-pressed="false">Men</button>
-   <button class="press" data-f="w" aria-pressed="false">Women</button>
-   <button class="press" data-r="1" aria-pressed="false">Salam route</button>
-   <button class="press" data-in="1">Old mosque</button>
-   <button class="press" data-h="1">History</button>
+  <div class="fmenu" id="fmenu" role="dialog" aria-label="Map filters" hidden>
+   <div id="cchips" role="group" aria-labelledby="fh1"><div class="fh" id="fh1">Show places</div>
+    <button class="fo press" data-cf="all" aria-pressed="true">All places</button>
+    <button class="fo press" data-cf="haram" aria-pressed="false">Around the Haram</button>
+    <button class="fo press" data-cf="ziyarat" aria-pressed="false">Ziyarat sites</button>
+    <button class="fo press" data-cf="museum" aria-pressed="false">Museums</button>
+   </div>
+   <div id="mchips" hidden><div role="group" aria-labelledby="fh2"><div class="fh" id="fh2">Show gates</div>
+    <button class="fo press" data-f="all" aria-pressed="true">All gates</button>
+    <button class="fo press" data-f="key" aria-pressed="false">Key gates</button>
+    <button class="fo press" data-f="m" aria-pressed="false">Men’s gates</button>
+    <button class="fo press" data-f="w" aria-pressed="false">Women’s gates</button>
+   </div><div role="group" aria-labelledby="fh3"><div class="fh" id="fh3">On the map</div>
+    <button class="fo press" data-r="1" aria-pressed="false">Salam route</button>
+    <button class="fo go press" data-in="1">Old mosque details</button>
+    <button class="fo go press" data-h="1">Mosque history</button>
+   </div></div>
   </div>
+ </div>
  </div>
  <div class="zoom" id="zoom"><button class="press" id="zin" aria-label="Zoom in">+</button><button class="press" id="zout" aria-label="Zoom out">−</button><button class="press" id="zfit" aria-label="Fit to screen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V3h4M17 7V3h-4M3 13v4h4M17 13v4h-4"/></svg></button><button class="press" id="zhot" aria-label="Show my hotel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V8l9-5 9 5v12M9 20v-6h6v6"/></svg></button></div>
  <div class="scale" id="scale"><span id="scl">1 km</span><i id="scb" style="width:60px"></i></div>
@@ -624,7 +638,7 @@ function updCity(E){const s=E.vb.w/W(city),w=E.vb.w;for(const el of pinEls){cons
  map.classList.toggle('z1',w<=MZ);map.classList.toggle('z2',w<=MO);map.classList.toggle('zoomed',w<=MD);
  const u=s/SX,kg=Math.min(2.2,7.5*u/8.5),ko=Math.min(2,1.1*u);for(const g of gsG)g.setAttribute('transform',`scale(${kg})`);for(const g of gsO)g.setAttribute('transform',`scale(${ko})`);
  const pu=$('#pulse');if(pu)pu.setAttribute('r',10*kg);
- const nv=w<=MZ?'masjid':'city';if(nv!==mview){mview=nv;$('#cchips').hidden=nv!=='city';$('#mchips').hidden=nv!=='masjid';if(mode==='home')renderHome(state==='full',false)}
+ const nv=w<=MZ?'masjid':'city';if(nv!==mview){mview=nv;$('#cchips').hidden=nv!=='city';$('#mchips').hidden=nv!=='masjid';fLabel();if(mode==='home')renderHome(state==='full',false)}
  // scale bar
  const m=s*10;const opts=[50,100,200,500,1000,2000,5000];let len=opts[0];for(const o of opts)if(o/m<=110)len=o;$('#scl').textContent=len>=1000?len/1000+' km':len+' m';$('#scb').style.width=Math.round(len/m)+'px'}
 let mview='city';
@@ -642,7 +656,7 @@ function miniVis(){const h=sh.querySelector('.sh-head');return(h?h.offsetHeight:
 function sheetVis(st){return st==='full'?sheetH():st==='open'?openVis():st==='mini'?Math.min(miniVis(),peekVis()):peekVis()}
 function ty(st){return sheetH()-sheetVis(st)}
 function snap(st,animate=true){state=st;sheet.classList.toggle('anim',animate&&!RM);sheet.classList.toggle('full',st==='full');sheet.classList.toggle('open',st==='open');sheet.classList.toggle('mini',st==='mini');
- sheet.style.transform=`translateY(${ty(st)}px)`;$('#scrim').classList.toggle('on',st==='full');$('#top').classList.toggle('hide',st==='full');{const z=$('#zoom');z.style.top=($('#top').offsetHeight+8)+'px';z.classList.toggle('hide',st==='full'||z.offsetTop+z.offsetHeight>main.clientHeight-sheetVis(st)-8)}
+ sheet.style.transform=`translateY(${ty(st)}px)`;sheet.style.setProperty('--hid',(st==='open'?Math.max(0,ty(st)):0)+'px');$('#scrim').classList.toggle('on',st==='full');$('#top').classList.toggle('hide',st==='full');{const z=$('#zoom');z.style.top=($('#top').offsetHeight+8)+'px';z.classList.toggle('hide',st==='full'||z.offsetTop+z.offsetHeight>main.clientHeight-sheetVis(st)-8)}
  $('#scale').style.bottom=(sheetVis(st)+10)+'px';$('#scale').style.opacity=st!=='full'?1:0;if(st!=='full')sh.scrollTop=0}
 let drag=null;
 function dStart(e){if(e.button>0||drag)return;addEventListener('pointermove',dMove);addEventListener('pointerup',dEnd);addEventListener('pointercancel',dEnd);drag={y:e.clientY,ty0:ty(state),cur:ty(state),v:0,lastY:e.clientY,lastT:performance.now(),moved:false,id:e.pointerId}}
@@ -733,8 +747,8 @@ function showLM(k){const ei={prophet:1,ottoman:7,saudi1:8,fahd:9}[k];if(ei!==und
 const INSIDE=[['Places','chamber','fatimah','wives','suffah','rawdah','muballigh'],['Minbar & mihrabs','minbar','mnabawi','muthmani','msulay','mtahajjud'],['Pillars of the Rawdah','p_hannanah','p_aishah','p_tawbah','p_sarir','p_haras','p_wufud']];
 function insideHTML(){return `<div class="peek"><div class="sh-head"><div style="flex:1"><h3 style="margin:0">Inside the old mosque</h3><div class="small muted">Zoom in to see the details · tap any item</div></div><button class="x press" data-close aria-label="Close">\u00d7</button></div></div>${INSIDE.map(([h,...ks])=>`<h3 style="margin:14px 0 0;font-size:16px">${h}</h3><div class="ilist">${ks.map(k=>`<button class="gi press" data-l="${k}"><span><strong>${lms[k].name}</strong><br><span class="small muted">${lms[k].sub||''}</span></span><span class="chev">\u203a</span></button>`).join('')}</div>`).join('')}<div class="row2"><button class="btn press" data-hist>Minbar & mihrab through the ages</button></div><p class="ref" style="margin-top:10px">Positions are schematic and approximate, after the classical descriptions of the mosque.</p>`}
 function closeDetail(){sel=null;psel=null;paint();renderHome(false);requestAnimationFrame(()=>snap(rest))}
-function setF(f,re=true){filt=f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));paint();if(re&&mode==='home')renderHome(state==='full');requestAnimationFrame(()=>snap(state))}
-function setCF(f,re=true){cf=f;document.querySelectorAll('[data-cf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cf===f));paint();if(re&&mode==='home')renderHome(state==='full');requestAnimationFrame(()=>snap(state));
+function setF(f,re=true){filt=f;fLabel();document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));paint();if(re&&mode==='home')renderHome(state==='full');requestAnimationFrame(()=>snap(state))}
+function setCF(f,re=true){cf=f;fLabel();document.querySelectorAll('[data-cf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cf===f));paint();if(re&&mode==='home')renderHome(state==='full');requestAnimationFrame(()=>snap(state));
  if(re){const vis=places.filter(shownP);if(f==='haram')CE.fly(cityFitHaram());else if(vis.length){const xs=vis.map(p=>P(...p.ll));CE.fly(CE.target(Math.min(...xs.map(a=>a[0]))-40,Math.min(...xs.map(a=>a[1]))-60,Math.max(...xs.map(a=>a[0]))+40,Math.max(...xs.map(a=>a[1]))+30))}}}
 function showRoute(){if(mview!=='masjid')switchView('masjid',true);route=true;paint();if(mode!=='home'){sel=null;paint();renderHome(false)}requestAnimationFrame(()=>{snap('peek');ME.fly(ME.target(310,425,480,565,'peek'))})}
 const cityFitAll=st=>{const[a,b]=P(24.524,39.566),[c,d]=P(24.435,39.664);return CE.target(a,b,c,d,st)};
@@ -815,8 +829,12 @@ function eraHTML(i){const e=ERAS[i];return `<div class="art">${frame(e.art(),'e'
  <dl class="eq"><dt>Qibla wall</dt><dd>${e.qb}</dd><dt>Minbar</dt><dd>${e.mb}</dd><dt>Mihrab</dt><dd>${e.mh}</dd></dl>
  <div class="nav2"><button class="btn press" data-era="${i-1}" ${i<=0?'disabled style="opacity:.4"':''}>‹ Earlier</button><button class="btn press" data-era="${i+1}" ${i>=ERAS.length-1?'disabled style="opacity:.4"':''}>Later ›</button></div>
  <p class="ref" style="margin-top:10px">Pictures are drawn impressions, not photographs. Sizes, outlines and positions before 1849 are approximate, after the historians of Madinah (as-Samhudi, Wafa’ al-Wafa) and published histories of the mosque.</p>`}
-function showEra(i){if(mview!=='masjid')switchView('masjid',true);const prev=era,was=mode==='hist';era=Math.max(0,Math.min(ERAS.length-1,i));sel=null;mode='hist';paint();map.classList.add('hist');drawEra(era);swapIn(eraHTML(era),was&&prev!==era?Math.sign(era-prev):0);buzz();
- requestAnimationFrame(()=>{snap('open');const t=sh.querySelector('[data-era][aria-pressed=true]');t&&t.scrollIntoView({inline:'center',block:'nearest',behavior:RM?'auto':'smooth'});const e=ERAS[era];ME.fly(e.plaza?ME.target(10,0,780,670,'open'):e.bld?masjidFit('open'):era<8?ME.target(340,372,452,468,'open'):ME.target(325,240,460,475,'open'))})}
+function showEra(i){if(mview!=='masjid')switchView('masjid',true);const prev=era,was=mode==='hist'&&sh.querySelector('.tline');era=Math.max(0,Math.min(ERAS.length-1,i));sel=null;mode='hist';paint();map.classList.add('hist');drawEra(era);buzz();
+ if(was){// keep the year strip where it is; refresh only the rest
+  const tl=sh.querySelector('.tline'),x=tl.scrollLeft;sh.innerHTML=`<div class="cnt">${eraHTML(era)}</div>`;const nt=sh.querySelector('.tline');nt.scrollLeft=x;
+  if(!RM)sh.querySelectorAll('.cnt>:not(.tline)').forEach(el=>el.animate([{opacity:0,transform:`translateX(${Math.sign(era-prev)*16}px)`},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,.9,.24,1)'}))}
+ else swapIn(eraHTML(era));
+ requestAnimationFrame(()=>{snap('open');const tl=sh.querySelector('.tline'),t=tl&&tl.querySelector('[aria-pressed=true]');if(t){const l=t.offsetLeft-tl.offsetLeft,r=l+t.offsetWidth;if(!was)tl.scrollLeft=Math.max(0,l-(tl.clientWidth-t.offsetWidth)/2);else if(l<tl.scrollLeft||r>tl.scrollLeft+tl.clientWidth)tl.scrollTo({left:Math.max(0,l-(tl.clientWidth-t.offsetWidth)/2),behavior:RM?'auto':'smooth'})}const e=ERAS[era];ME.fly(e.plaza?ME.target(10,0,780,670,'open'):e.bld?masjidFit('open'):era<8?ME.target(340,372,452,468,'open'):ME.target(325,240,460,475,'open'))})}
 function histOff(){map.classList.remove('hist');const g=$('#eras');if(g)g.innerHTML=''}
 
 /* ---------- switching city <-> masjid ---------- */
@@ -839,6 +857,13 @@ $('#zin').addEventListener('click',()=>zoomBtn(.6));
 $('#zout').addEventListener('click',()=>zoomBtn(1.6));
 $('#zfit').addEventListener('click',()=>CE.fly(mview==='masjid'?masjidFit():cityFitAll()));
 $('#zhot').addEventListener('click',()=>pickPlace(places.findIndex(p=>p.id==='hotel')));
+const FL={all:'All',key:'Key gates',m:'Men',w:'Women'},CL={all:'All',haram:'Haram',ziyarat:'Ziyarat',museum:'Museums'};
+function fLabel(){const b=$('#fbtn');if(!b)return;const on=mview==='masjid'?filt!=='all':cf!=='all';$('#flbl').textContent=mview==='masjid'?FL[filt]:CL[cf];b.classList.toggle('on',on);b.setAttribute('aria-label',(mview==='masjid'?'Gate filter: ':'Place filter: ')+$('#flbl').textContent)}
+function fOpen(v){const m=$('#fmenu'),b=$('#fbtn');m.hidden=!v;b.setAttribute('aria-expanded',v);if(v){const f=m.querySelector('div:not([hidden]) [aria-pressed=true]');f&&f.focus()}}
+$('#fbtn').addEventListener('click',()=>{buzz();fOpen($('#fmenu').hidden)});
+$('#fmenu').addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>fOpen(false),120)});
+addEventListener('pointerdown',e=>{if(!$('#fmenu').hidden&&!e.target.closest('#fmenu,#fbtn'))fOpen(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#fmenu').hidden){fOpen(false);$('#fbtn').focus()}});
 document.getElementById('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;buzz();
  if(b.dataset.h){showEra(era);return}
  if(b.dataset.in){showLM('inside');return}
