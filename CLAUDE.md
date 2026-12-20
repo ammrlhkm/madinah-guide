@@ -46,6 +46,12 @@ There is no test suite. Before publishing:
 - To eyeball a map, extract the SVG-building code, eval it in node with small stubs for `$`/`document`, write the SVG and rasterise it with ImageMagick (`convert`). ImageMagick ignores `fill-opacity`, `light-dark()` and CSS variables, so solid fills in those renders are expected.
 - No browser is available in this environment, so say so when reporting.
 
+## Colours and lines
+
+- Don't use CSS `light-dark()`: older iPhones don't support it. Every themed colour is a variable defined three times near the top of the first `<style>`: in `:root`, in `@media (prefers-color-scheme:dark)`, and in `:root[data-theme=dark]`. Add new ones to all three blocks.
+- Map labels and fills that must stay readable in dark mode use the named variables `--lg`, `--br`, `--pk`, `--rd`, `--umb`, `--umbs`, `--p1`, `--p2`, `--p3`, `--bldc` and `--grill`, not fixed hex colours.
+- Gate-map strokes use `vector-effect: non-scaling-stroke`, so `stroke-width` is in screen pixels at every zoom. Dash patterns are unified in CSS. Historic or approximate outlines are dashed brown (`--br`); real structures are solid.
+
 ## Content rules
 
 - Religious content must carry sources. Mark scholars' wording as not hadith, and mark approximate positions and dates as approximate. Don't invent hadith numbers; if unsure, cite the collection without a number or say it is uncertain.
