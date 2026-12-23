@@ -22,7 +22,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fade:rgba(11,23,19,.88);--ld0:#0b1713;--ld1:#e9efe9;--ld2:#a9b8b0;--ld3:#16301f;--ld4:#d8b54a;--ld5:#25402f;--ld6:#11231b;--ld7:#14201b;--ld8:#1a1d17;--ld9:#0c0c0b;--ld10:#7a4a33;--ld11:#2f5a35;--ld12:#3a3f38;--ld13:#111;--ld14:#22261f;--ld15:#2a2f27;--ld16:#9a9a88;--ld17:#d39a78;--ld18:#2b5248;--ld19:#4a4a3a;--ld20:#3a3d36;--ld21:#3b3a32;--ld22:#555;--ld23:#5a5a4e;--ld24:#4a4e45;--ld25:#222;--ld26:#5a5340;--ld27:#3f4d44;--ld28:#777;--lg:#7fd3a6;--br:#d9b98a;--pk:#ec9ac2;--rd:#f29090;--umb:#2c322b;--umbs:#4a5145;--p1:#4d4636;--p2:#3a3f37;--p3:#5a5340;--bldc:#5fbf8f;--grill:#d8b54a;--plz:#2e322b}}
 :root[data-theme=dark]{--fade:rgba(11,23,19,.88);--ld0:#0b1713;--ld1:#e9efe9;--ld2:#a9b8b0;--ld3:#16301f;--ld4:#d8b54a;--ld5:#25402f;--ld6:#11231b;--ld7:#14201b;--ld8:#1a1d17;--ld9:#0c0c0b;--ld10:#7a4a33;--ld11:#2f5a35;--ld12:#3a3f38;--ld13:#111;--ld14:#22261f;--ld15:#2a2f27;--ld16:#9a9a88;--ld17:#d39a78;--ld18:#2b5248;--ld19:#4a4a3a;--ld20:#3a3d36;--ld21:#3b3a32;--ld22:#555;--ld23:#5a5a4e;--ld24:#4a4e45;--ld25:#222;--ld26:#5a5340;--ld27:#3f4d44;--ld28:#777;--lg:#7fd3a6;--br:#d9b98a;--pk:#ec9ac2;--rd:#f29090;--umb:#2c322b;--umbs:#4a5145;--p1:#4d4636;--p2:#3a3f37;--p3:#5a5340;--bldc:#5fbf8f;--grill:#d8b54a;--plz:#2e322b}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,Amiri,sans-serif;overflow:hidden}
 h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .4em}
 h2{font-size:30px}h3{font-size:20px}
@@ -36,7 +36,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <body>
 
 <style>
-.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;max-width:760px;margin:0 auto;position:relative}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:fixed;top:0;left:0;right:0;bottom:0;max-width:760px;margin:0 auto}
 header.bar{background:var(--g);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:4}
 header.bar h1{font-size:21px;margin:0;color:#fff}
 .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:0 12px;height:36px;font-size:13px;font-weight:600;white-space:nowrap;color:#f4e6b5;display:inline-flex;align-items:center;gap:6px;transition:background .2s}
@@ -196,7 +196,6 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
     <button class="fo go press" data-h="1">Mosque history</button>
    </div></div>
   </div>
- </div>
  </div>
  <div class="zoom" id="zoom"><button class="press" id="zin" aria-label="Zoom in">+</button><button class="press" id="zout" aria-label="Zoom out">−</button><button class="press" id="zfit" aria-label="Fit to screen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V3h4M17 7V3h-4M3 13v4h4M17 13v4h-4"/></svg></button><button class="press" id="zhot" aria-label="Show my hotel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V8l9-5 9 5v12M9 20v-6h6v6"/></svg></button></div>
  <div class="scale" id="scale"><span id="scl">1 km</span><i id="scb" style="width:60px"></i></div>
@@ -629,7 +628,7 @@ function Engine(svg,bounds,onSet){const E={svg,vb:{x:0,y:0,w:100,h:100},fid:0,mo
  return E}
 const [CX0,CY0]=P(24.56,39.548),[CX1,CY1]=P(24.425,39.712);
 const CE=Engine(city,[CX0,CY0,CX1,CY1],updCity);CE.minW=2.5;CE.maxW=2200;
-const ME={focus:(x,y,span,st)=>{const[a,b]=U2C(x,y);return CE.focus(a,b,span*SX,st)},target:(x0,y0,x1,y1,st)=>{const[a,b]=U2C(x0,y0),[c,d]=U2C(x1,y1);return CE.target(a,b,c,d,st)},fly:(e,d)=>CE.fly(e,d)};
+const ME={at:(x,y,w,st)=>{const[a,b]=U2C(x,y),R=region(st,city),k=w/W(city);return{x:a-(R.l+R.r)/2*k,y:b-(R.t+R.b)/2*k,w,h:H(city)*k}},focus:(x,y,span,st)=>{const[a,b]=U2C(x,y);return CE.focus(a,b,span*SX,st)},target:(x0,y0,x1,y1,st)=>{const[a,b]=U2C(x0,y0),[c,d]=U2C(x1,y1);return CE.target(a,b,c,d,st)},fly:(e,d)=>CE.fly(e,d)};
 const pinEls=[...city.querySelectorAll('.pin')],tlEls=[...city.querySelectorAll('.tlg')];
 function updCity(E){const s=E.vb.w/W(city),w=E.vb.w;for(const el of pinEls){const m=+el.dataset.min;const hide=w>m||w<+el.dataset.max;el.classList.toggle('hide',hide);el.setAttribute('transform',`translate(${el.dataset.x} ${el.dataset.y}) scale(${s})`)}
  for(const el of tlEls){el.style.display=E.vb.w>+el.dataset.min?'none':'';el.setAttribute('transform',`translate(${el.dataset.x} ${el.dataset.y}) scale(${s})`)}
@@ -756,7 +755,8 @@ const cityFitHaram=st=>{const[a,b]=P(24.4775,39.6045),[c,d]=P(24.4625,39.6195);r
 const masjidFit=st=>ME.target(150,140,640,475,st);
 function showOut(n){if(mview!=='masjid')switchView('masjid',true);sel=null;mode='lm';paint();const[x,y]=OP[n],sd=oside(n);const p=$('#pulse');p.setAttribute('cx',x);p.setAttribute('cy',y);p.classList.add('on');buzz();
  swapIn(`<div class="peek"><div class="sh-head"><span class="badge" style="background:${ocol[sd]}">${n}</span><div style="flex:1"><h3 style="margin:0">Gate ${n}</h3><span class="small muted">Outer gate \u00B7 ${sd} courtyard edge</span></div><button class="x press" data-close aria-label="Close">\u00D7</button></div></div><p class="small" style="margin:12px 0 0">A three-digit gate into the outer courtyards. Cross the courtyard to the nearest numbered building gate (1\u201342).${n===338||n===339?' Guests at your hotel say this is the closest way in; head south to the King Fahd gate (20\u201322).':''}</p>`);
- requestAnimationFrame(()=>{snap('open');ME.fly(ME.focus(x,y,320,'open'))})}
+ // stay narrower than MO so the courtyard gates (.og) remain visible, with the tapped one centred above the sheet
+ requestAnimationFrame(()=>{snap('open');const t=ME.focus(x,y,320,'open');ME.fly(t.w>MO*.85?ME.at(x,y,MO*.85,'open'):t)})}
 
 /* ---------- mosque history: eras, highlighted on the gate map ---------- */
 const OLDR=[339.2,348,443.9,464.4];
@@ -1045,6 +1045,9 @@ requestAnimationFrame(()=>{$('#zoom').style.top=($('#top').offsetHeight+8)+'px';
  if(!RM){sheet.style.transform='translateY(100%)';const t=cityFitHaram('peek');setTimeout(()=>{snap(rest);CE.fly(t,1400)},350)}else{CE.vb=cityFitHaram('peek');CE.set()}});
 }
 </script>
-<script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
+/* keep the app pinned after the keyboard closes or the app resumes */
+{const fix=()=>{if(window.scrollY||window.scrollX||document.documentElement.scrollTop)window.scrollTo(0,0)};addEventListener('scroll',fix,{passive:true});window.visualViewport&&visualViewport.addEventListener('resize',()=>setTimeout(fix,60));document.addEventListener('focusout',()=>setTimeout(fix,120));addEventListener('pageshow',fix);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(fix,60)})}
+</script>
 </body>
 </html>

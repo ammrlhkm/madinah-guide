@@ -44,7 +44,8 @@ There is no test suite. Before publishing:
 - Syntax-check the scripts:
   `node -e "const s=require('fs').readFileSync('index.html','utf8');for(const x of s.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(x[1]);console.log('ok')"`
 - To eyeball a map, extract the SVG-building code, eval it in node with small stubs for `$`/`document`, write the SVG and rasterise it with ImageMagick (`convert`). ImageMagick ignores `fill-opacity`, `light-dark()` and CSS variables, so solid fills in those renders are expected.
-- No browser is available in this environment, so say so when reporting.
+- Test layout at phone size in a browser (for example headless Chromium through Playwright at 412×860), not only by rendering the map: check the header is at the top, the tabs at the bottom and `window.scrollY` stays 0. Map renders miss page-level bugs such as a stray closing tag.
+- If no browser can be run, say so when reporting.
 
 ## Colours and lines
 
